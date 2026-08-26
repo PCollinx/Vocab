@@ -5,6 +5,7 @@
  */
 
 import { WordCategory } from '../types';
+import { FALLBACK_WORD_SET } from './fallbackWords';
 
 export interface WordEntry {
   word: string;
@@ -483,8 +484,12 @@ export function getWordsByDifficulty(difficulty: 'easy' | 'medium' | 'hard'): Wo
 
 export function getRandomWords(count: number, excludeWords: string[] = []): WordEntry[] {
   const available = CURATED_WORDS.filter(w => !excludeWords.includes(w.word));
-  const shuffled = [...available].sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, count);
+  // Prefer words with a bundled offline definition first — if the live
+  // dictionary API is down, these are the only ones guaranteed to resolve.
+  const withFallback = available.filter(w => FALLBACK_WORD_SET.has(w.word.toLowerCase()));
+  const withoutFallback = available.filter(w => !FALLBACK_WORD_SET.has(w.word.toLowerCase()));
+  const shuffle = <T,>(arr: T[]) => [...arr].sort(() => Math.random() - 0.5);
+  return [...shuffle(withFallback), ...shuffle(withoutFallback)].slice(0, count);
 }
 
 /** Deterministic word for a given date — cycles through the full list */

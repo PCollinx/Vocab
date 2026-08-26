@@ -200,6 +200,13 @@ const initialState = {
   userAge: null,
 };
 
+// Guards appendDailyWords against overlapping calls — it's triggered from two
+// separate effects (all-learned, near-end-of-carousel) that can fire close
+// together. Without this, multiple concurrent getWords() chains hit the
+// dictionary API's host at once, which is exactly what causes Android/iOS to
+// cancel in-flight fetch requests.
+let isAppendingDailyWords = false;
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -339,14 +346,16 @@ export const useAppStore = create<AppState>()(
       },
 
       appendDailyWords: async () => {
-        const { dailyWords, learnedWords } = get();
-        const exclude = [
-          ...dailyWords.map(w => w.word),
-          ...learnedWords.map(w => w.wordId),
-        ];
-        const candidates = getRandomWords(15, exclude).slice(0, 14);
-        if (candidates.length === 0) return;
+        if (isAppendingDailyWords || get().isLoadingDailyWords) return;
+        isAppendingDailyWords = true;
         try {
+          const { dailyWords, learnedWords } = get();
+          const exclude = [
+            ...dailyWords.map(w => w.word),
+            ...learnedWords.map(w => w.wordId),
+          ];
+          const candidates = getRandomWords(15, exclude).slice(0, 14);
+          if (candidates.length === 0) return;
           const fetched = await getWords(
             candidates.map(e => ({ word: e.word, category: e.category, difficulty: e.difficulty }))
           );
@@ -354,7 +363,10 @@ export const useAppStore = create<AppState>()(
           if (newWords.length > 0) {
             set({ dailyWords: [...get().dailyWords, ...newWords] });
           }
-        } catch {}
+        } catch {
+        } finally {
+          isAppendingDailyWords = false;
+        }
       },
 
       setCurrentWordIndex: (index: number) => {

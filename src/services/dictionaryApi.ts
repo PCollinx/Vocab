@@ -12,6 +12,17 @@ const API_BASE_URL = 'https://api.dictionaryapi.dev/api/v2/entries/en';
 // In-memory cache — prevents re-fetching the same word within a session
 const wordCache = new Map<string, Word>();
 
+// Circuit breaker: api.dictionaryapi.dev's origin occasionally goes down while
+// Cloudflare keeps serving cached words instantly — every uncached word then
+// hangs for the full timeout with no response at all. After a couple of back-
+// to-back network failures, stop hitting the network for a cooldown period and
+// fall straight through to the bundled fallback words instead of chaining
+// timeouts across every remaining word in a batch.
+const CIRCUIT_TRIP_THRESHOLD = 2;
+const CIRCUIT_COOLDOWN_MS = 30000;
+let consecutiveNetworkFailures = 0;
+let circuitOpenUntil = 0;
+
 /**
  * Fetch raw API response for a word
  */
@@ -19,8 +30,10 @@ async function fetchWordFromAPI(
   word: string,
   attempt = 0,
 ): Promise<DictionaryAPIResponse[] | null> {
+  if (Date.now() < circuitOpenUntil) return null;
+
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
 
   try {
     const response = await fetch(
@@ -30,18 +43,24 @@ async function fetchWordFromAPI(
     clearTimeout(timeoutId);
 
     if (!response.ok) {
+      consecutiveNetworkFailures = 0; // server responded — it's reachable
       if (response.status === 404) return null;
-      // Retry server errors (5xx) up to 2 more times with back-off
-      if (response.status >= 500 && attempt < 2) {
-        await new Promise(r => setTimeout(r, 1000 * (attempt + 1)));
+      // Retry server errors (5xx) once more with a short back-off
+      if (response.status >= 500 && attempt < 1) {
+        await new Promise(r => setTimeout(r, 1000));
         return fetchWordFromAPI(word, attempt + 1);
       }
       return null;
     }
 
+    consecutiveNetworkFailures = 0;
     return await response.json() as DictionaryAPIResponse[];
   } catch (error) {
     clearTimeout(timeoutId);
+    consecutiveNetworkFailures += 1;
+    if (consecutiveNetworkFailures >= CIRCUIT_TRIP_THRESHOLD) {
+      circuitOpenUntil = Date.now() + CIRCUIT_COOLDOWN_MS;
+    }
     if (__DEV__) console.error(`[Dictionary] fetch failed for "${word}":`, error);
     return null;
   }
@@ -156,12 +175,19 @@ export async function getWord(
  * iOS New Architecture (Expo SDK 57) cancels fetches when concurrent requests
  * pile up against the same host — sequential is the safe path.
  * Failed / missing words are silently skipped.
+ *
+ * Bounded by an overall time budget so a slow/flaky connection can never
+ * leave a caller (e.g. the daily-words loading screen) waiting forever —
+ * whatever has been fetched by the deadline is returned as-is.
  */
 export async function getWords(
-  words: { word: string; category?: WordCategory; difficulty?: 'easy' | 'medium' | 'hard' }[]
+  words: { word: string; category?: WordCategory; difficulty?: 'easy' | 'medium' | 'hard' }[],
+  budgetMs = 20000,
 ): Promise<Word[]> {
+  const deadline = Date.now() + budgetMs;
   const results: Word[] = [];
   for (const { word, category, difficulty } of words) {
+    if (Date.now() >= deadline) break;
     const result = await getWord(word, category, difficulty);
     if (result) results.push(result);
   }

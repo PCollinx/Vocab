@@ -5,7 +5,7 @@
 
 import { useEffect, useRef } from 'react';
 import { Alert } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useRouter, useRootNavigationState } from 'expo-router';
 import { initSentry } from '../src/services/sentry';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -31,6 +31,28 @@ export default function RootLayout() {
   const router = useRouter();
   const { loadUserData, addNotificationToHistory } = useAppStore();
   const cleanupNotifications = useRef<(() => void) | null>(null);
+
+  // The navigator isn't necessarily mounted the instant this layout is, so a
+  // notification tap that fires early (e.g. a cold-start relaunch) can call
+  // router.replace() before it's ready. Track readiness and defer until it is.
+  const rootNavigationState = useRootNavigationState();
+  const isNavReadyRef = useRef(false);
+  useEffect(() => {
+    isNavReadyRef.current = !!rootNavigationState?.key;
+  }, [rootNavigationState]);
+
+  const replaceWhenReady = (path: string) => {
+    if (isNavReadyRef.current) {
+      router.replace(path as any);
+      return;
+    }
+    const interval = setInterval(() => {
+      if (isNavReadyRef.current) {
+        clearInterval(interval);
+        router.replace(path as any);
+      }
+    }, 50);
+  };
 
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
@@ -79,7 +101,7 @@ export default function RootLayout() {
                 definition: data.definition ?? '',
               });
               useAppStore.setState({ pendingNotificationWord: data.word });
-              router.replace('/(tabs)/');
+              replaceWhenReady('/(tabs)/');
             }
           } catch (error) {
             if (__DEV__) console.error('Error handling notification response:', error);
@@ -118,7 +140,7 @@ export default function RootLayout() {
               if (!alreadyHandled) {
                 addNotificationToHistory({ id, word: data.word, definition: data.definition ?? '' });
                 useAppStore.setState({ pendingNotificationWord: data.word });
-                setTimeout(() => router.replace('/(tabs)/'), 300);
+                replaceWhenReady('/(tabs)/');
               }
             }
           }

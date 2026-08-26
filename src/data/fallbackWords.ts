@@ -156,6 +156,11 @@ const FALLBACK_MAP = new Map<string, Word>(
   FALLBACK_WORDS.map(word => [word.word.toLowerCase(), word])
 );
 
+// Words with a bundled offline definition — picking daily words from this set
+// first means the carousel still fills up even if the live dictionary API is
+// down or unreachable.
+export const FALLBACK_WORD_SET = new Set(FALLBACK_MAP.keys());
+
 export function getFallbackWord(
   word: string,
   category?: Word['category'],

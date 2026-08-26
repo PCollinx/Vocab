@@ -1,4 +1,5 @@
 import { Redirect } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { useAppStore } from '../src/store/appStore';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { useTheme } from '../src/context/ThemeContext';
@@ -7,7 +8,13 @@ export default function Index() {
   const { colors } = useTheme();
   const { hasCompletedOnboarding, isLoggedIn, isLoading } = useAppStore();
 
-  if (isLoading) {
+  // Auth/rehydration state can resolve within the very first render pass —
+  // before the navigator has finished mounting this screen. Waiting for our
+  // own mount effect guarantees the Redirect never fires ahead of it.
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => setHasMounted(true), []);
+
+  if (!hasMounted || isLoading) {
     return (
       <View style={[styles.loading, { backgroundColor: colors.background }]}>
         <ActivityIndicator size="large" color={colors.primary} />
