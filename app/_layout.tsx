@@ -100,7 +100,13 @@ export default function RootLayout() {
                 word: data.word,
                 definition: data.definition ?? '',
               });
-              useAppStore.setState({ pendingNotificationWord: data.word });
+              useAppStore.setState({
+                pendingNotification: {
+                  word: data.word,
+                  slotIndex: data.slotIndex != null ? Number(data.slotIndex) : null,
+                  dateKey: data.dateKey ?? null,
+                },
+              });
               replaceWhenReady('/(tabs)/');
             }
           } catch (error) {
@@ -139,7 +145,13 @@ export default function RootLayout() {
               const alreadyHandled = useAppStore.getState().notificationHistory.some(h => h.id === id);
               if (!alreadyHandled) {
                 addNotificationToHistory({ id, word: data.word, definition: data.definition ?? '' });
-                useAppStore.setState({ pendingNotificationWord: data.word });
+                useAppStore.setState({
+                  pendingNotification: {
+                    word: data.word,
+                    slotIndex: data.slotIndex != null ? Number(data.slotIndex) : null,
+                    dateKey: data.dateKey ?? null,
+                  },
+                });
                 replaceWhenReady('/(tabs)/');
               }
             }

@@ -110,6 +110,7 @@ export default function ProfileScreen() {
     isDarkMode,
     toggleDarkMode,
     dailyWords,
+    dailyWordsDate,
     userBio,
   } = useAppStore();
 
@@ -288,7 +289,12 @@ export default function ProfileScreen() {
     reminderTime,
     reminderEnabled,
     notificationInterval,
-    dailyWords.length,
+    // dailyWordsDate (not dailyWords.length) — the carousel usually stays the
+    // same size day to day, so length never changes and this effect would
+    // never reschedule with fresh content. The store also resyncs reminders
+    // right after fetching, but this covers the case where the user changes
+    // a reminder setting without dailyWords itself changing.
+    dailyWordsDate,
   ]);
 
   const handlePickImage = async (useCamera: boolean) => {

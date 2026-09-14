@@ -19,6 +19,7 @@ import {
   RefreshControl,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  Alert,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -346,6 +347,7 @@ export default function HomeScreen() {
     isWordBookmarked,
     notificationHistory,
     dailyWords,
+    dailyWordsDate,
     currentWordIndex,
     isLoadingDailyWords,
     dailyWordsError,
@@ -355,7 +357,7 @@ export default function HomeScreen() {
     setCurrentWordIndex,
     learnedWords,
     markWordLearned,
-    pendingNotificationWord,
+    pendingNotification,
   } = useAppStore();
 
   const todayKey = new Date().toISOString().split('T')[0];
@@ -426,16 +428,31 @@ export default function HomeScreen() {
 
   // When the app opens from a notification tap, scroll to that word once
   // daily words are loaded (handles both same-day cache hit and cross-day fetch).
+  // Notifications are DAILY-repeating triggers, so their baked-in word can be
+  // stale if the app wasn't reopened the day the daily words last changed —
+  // prefer the slot index (exact, if it's for today's set), fall back to a
+  // text match, and otherwise let the user know before landing on today's set.
   useEffect(() => {
-    if (!pendingNotificationWord || isLoadingDailyWords || N === 0) return;
-    const idx = dailyWords.findIndex(
-      w => w.word.toLowerCase() === pendingNotificationWord.toLowerCase()
-    );
+    if (!pendingNotification || isLoadingDailyWords || N === 0) return;
+    const { word, slotIndex, dateKey } = pendingNotification;
+
+    let idx = -1;
+    if (dateKey && dateKey === dailyWordsDate && slotIndex != null && dailyWords[slotIndex]) {
+      idx = slotIndex;
+    } else {
+      idx = dailyWords.findIndex(w => w.word.toLowerCase() === word.toLowerCase());
+    }
+
     if (idx !== -1) {
       setCurrentWordIndex(idx);
+    } else {
+      Alert.alert(
+        "That word has moved on",
+        `"${word}" isn't in today's set anymore, so here's what's current instead.`
+      );
     }
-    useAppStore.setState({ pendingNotificationWord: null });
-  }, [pendingNotificationWord, isLoadingDailyWords, N]);
+    useAppStore.setState({ pendingNotification: null });
+  }, [pendingNotification, isLoadingDailyWords, N, dailyWordsDate]);
 
   const handleScrollBeginDrag = useCallback(() => {
     userScrolling.current = true;
@@ -596,7 +613,7 @@ export default function HomeScreen() {
         </View>
 
         {/* Word Carousel */}
-        {isLoadingDailyWords && (N === 0 || !!pendingNotificationWord) ? (
+        {isLoadingDailyWords && (N === 0 || !!pendingNotification) ? (
           <Card style={styles.singleCard}>
             <View style={styles.loadingContainer}>
               <BonusFlashcard />

@@ -467,9 +467,15 @@ export default function AuthScreen() {
         animationType="slide"
         onRequestClose={closeForgotPassword}
       >
+        {/* Android Modals render in their own native window and don't get the
+            activity's keyboard-resize handling, so behavior="height" here (like
+            the outer screen uses) becomes the only thing driving layout as the
+            keyboard opens — and it re-measures on every keystroke, which looks
+            like the sheet repeatedly reopening/flickering. Only iOS needs this
+            view to do anything; Android's own resize handles it. */}
         <KeyboardAvoidingView
           style={styles.modalOverlay}
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
           <TouchableOpacity style={styles.modalBackdrop} activeOpacity={1} onPress={closeForgotPassword} />
           <View style={[styles.modalSheet, { backgroundColor: colors.surface }]}>

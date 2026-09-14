@@ -6,6 +6,7 @@
 
 import { Word, WordMeaning, DictionaryAPIResponse, WordCategory } from '../types';
 import { getFallbackWord } from '../data/fallbackWords';
+import { getCachedWord, cacheWordRemotely } from './wordCache';
 
 const API_BASE_URL = 'https://api.dictionaryapi.dev/api/v2/entries/en';
 
@@ -141,7 +142,9 @@ export function transformAPIResponse(
 
 /**
  * Fetch and return a fully enriched Word.
- * Results are cached in memory for the session lifetime.
+ * Checked in order: in-memory cache (this session) → shared Firestore cache
+ * (every user who's ever requested this word) → the live dictionary API,
+ * which — on success — gets written back to the shared cache for next time.
  */
 export async function getWord(
   word: string,
@@ -149,15 +152,20 @@ export async function getWord(
   difficulty?: 'easy' | 'medium' | 'hard'
 ): Promise<Word | null> {
   const cacheKey = word.toLowerCase();
+  const applyOverrides = (base: Word): Word => ({
+    ...base,
+    ...(category && { category }),
+    ...(difficulty && { difficulty }),
+  });
 
   if (wordCache.has(cacheKey)) {
-    const cached = wordCache.get(cacheKey)!;
-    // Apply caller-supplied category/difficulty if provided
-    return {
-      ...cached,
-      ...(category && { category }),
-      ...(difficulty && { difficulty }),
-    };
+    return applyOverrides(wordCache.get(cacheKey)!);
+  }
+
+  const shared = await getCachedWord(cacheKey);
+  if (shared) {
+    wordCache.set(cacheKey, shared);
+    return applyOverrides(shared);
   }
 
   const apiResponse = await fetchWordFromAPI(word);
@@ -167,6 +175,7 @@ export async function getWord(
 
   const result = transformAPIResponse(apiResponse[0], category, difficulty);
   wordCache.set(cacheKey, result);
+  cacheWordRemotely(cacheKey, result);
   return result;
 }
 

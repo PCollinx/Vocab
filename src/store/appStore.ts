@@ -22,6 +22,7 @@ import {
   getRandomWords,
 } from "../data/wordList";
 import { generateQuizQuestions } from "../utils/quizGenerator";
+import { scheduleWordReminders } from "../services/notificationService";
 
 function firebaseAuthError(code: string): string {
   switch (code) {
@@ -63,7 +64,7 @@ interface AppState {
   currentWordIndex: number;
   isLoadingDailyWords: boolean;
   dailyWordsError: boolean;
-  pendingNotificationWord: string | null;
+  pendingNotification: { word: string; slotIndex: number | null; dateKey: string | null } | null;
 
   // Word Library
   fetchedWords: Word[];
@@ -179,7 +180,7 @@ const initialState = {
   currentWordIndex: 0,
   isLoadingDailyWords: false,
   dailyWordsError: false,
-  pendingNotificationWord: null,
+  pendingNotification: null,
   fetchedWords: [],
   bookmarkedWords: [],
   learnedWords: [],
@@ -206,6 +207,18 @@ const initialState = {
 // dictionary API's host at once, which is exactly what causes Android/iOS to
 // cancel in-flight fetch requests.
 let isAppendingDailyWords = false;
+
+// Notification reminders bake specific words into DAILY-repeating triggers,
+// so they go stale the moment the daily word set changes unless rescheduled
+// with fresh content. Calling this right after a successful fetch/refresh —
+// which happens on every app open — keeps reminders in sync with what's
+// actually in the carousel without depending on the user visiting Settings.
+function resyncNotificationsIfEnabled(get: () => AppState, words: Word[]) {
+  const { reminderEnabled, reminderTime, notificationInterval } = get();
+  if (reminderEnabled) {
+    scheduleWordReminders(words, reminderTime, notificationInterval).catch(() => {});
+  }
+}
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -315,6 +328,7 @@ export const useAppStore = create<AppState>()(
           const words = fetched.slice(0, goal);
           if (words.length === 0) throw new Error('No words returned');
           set({ dailyWords: words, dailyWordsDate: today, currentWordIndex: 0, isLoadingDailyWords: false, dailyWordsError: false });
+          resyncNotificationsIfEnabled(get, words);
         } catch (error) {
           if (__DEV__) console.error('Error fetching daily words:', error);
           set({ isLoadingDailyWords: false, dailyWordsError: true });
@@ -339,6 +353,7 @@ export const useAppStore = create<AppState>()(
           if (words.length === 0) throw new Error('No words returned');
           const today = new Date().toISOString().split('T')[0];
           set({ dailyWords: words, dailyWordsDate: today, currentWordIndex: 0, isLoadingDailyWords: false, dailyWordsError: false });
+          resyncNotificationsIfEnabled(get, words);
         } catch (error) {
           if (__DEV__) console.error('Error refreshing daily words:', error);
           set({ isLoadingDailyWords: false, dailyWordsError: true });

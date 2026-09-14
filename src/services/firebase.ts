@@ -1,5 +1,6 @@
 import { initializeApp, getApps } from "firebase/app";
 import { initializeAuth, getAuth } from "firebase/auth";
+import { initializeFirestore, getFirestore } from "firebase/firestore";
 import ReactNativeAsyncStorage from "@react-native-async-storage/async-storage";
 
 const firebaseConfig = {
@@ -24,3 +25,12 @@ export const auth = isNew
       persistence: getReactNativePersistence(ReactNativeAsyncStorage),
     })
   : getAuth(app);
+
+// ignoreUndefinedProperties: cached Word objects carry optional fields
+// (audioUrl, example, etc.) that are often undefined — Firestore otherwise
+// rejects writes containing them outright. initializeFirestore throws if
+// called twice on the same app (e.g. Fast Refresh re-evaluating this
+// module), so only call it the first time, same as the auth setup above.
+export const db = isNew
+  ? initializeFirestore(app, { ignoreUndefinedProperties: true })
+  : getFirestore(app);

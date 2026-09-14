@@ -96,6 +96,12 @@ export async function scheduleWordReminders(
     const SLOTS = Math.min(words.length, 5);
     const spacingMinutes = intervalHours * 60;
     const notificationIds: string[] = [];
+    // These are DAILY-repeating triggers — their content is fixed at schedule
+    // time and won't update on its own as the app's daily word set changes.
+    // Tagging each slot with the date it was scheduled for and its position
+    // lets the tap handler tell a same-day slot (safe to jump to by index)
+    // from a stale one left over from a day the app wasn't reopened.
+    const dateKey = new Date().toISOString().split('T')[0];
 
     for (let i = 0; i < SLOTS; i++) {
       const totalMinutes = startHour * 60 + startMinute + i * spacingMinutes;
@@ -116,7 +122,7 @@ export async function scheduleWordReminders(
             title,
             body,
             data: word
-              ? { word: word.word, definition: word.definition }
+              ? { word: word.word, definition: word.definition, slotIndex: i, dateKey }
               : {},
           },
           trigger: Platform.OS === 'android'
