@@ -23,9 +23,10 @@ import {
   getWordForDate,
   getRandomWords,
 } from "../data/wordList";
+import * as FileSystem from "expo-file-system/legacy";
 import { generateQuizQuestions } from "../utils/quizGenerator";
 import { localDateKey, shiftDateKey } from "../utils/date";
-import { scheduleWordReminders } from "../services/notificationService";
+import { scheduleWordReminders, cancelAllNotifications } from "../services/notificationService";
 
 function firebaseAuthError(code: string): string {
   switch (code) {
@@ -162,7 +163,7 @@ interface AppState {
   signup: (name: string, email: string, age: number, password: string) => Promise<{ success: boolean; error?: string }>;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
-  updateProfile: (updates: { name?: string; bio?: string; age?: number; newPassword?: string; currentPassword: string }) => Promise<{ success: boolean; error?: string }>;
+  updateProfile: (updates: { name?: string; bio?: string; age?: number; newPassword?: string; currentPassword?: string }) => Promise<{ success: boolean; error?: string }>;
   deleteAccount: (password?: string) => Promise<{ success: boolean; error?: string }>;
 }
 
@@ -721,10 +722,14 @@ export const useAppStore = create<AppState>()(
 
       updateProfile: async ({ name, bio, age, newPassword, currentPassword }) => {
         const user = auth.currentUser;
-        if (!user || !user.email) return { success: false, error: 'Not logged in.' };
+        if (!user) return { success: false, error: 'Not logged in.' };
         try {
-          const credential = EmailAuthProvider.credential(user.email, currentPassword);
-          await reauthenticateWithCredential(user, credential);
+          // Only a password change needs a fresh sign-in; name/bio/age don't.
+          if (newPassword) {
+            if (!user.email || !currentPassword) return { success: false, error: 'Enter your current password to change it.' };
+            const credential = EmailAuthProvider.credential(user.email, currentPassword);
+            await reauthenticateWithCredential(user, credential);
+          }
           if (name !== undefined) {
             await firebaseUpdateProfile(user, { displayName: name });
           }
@@ -762,6 +767,11 @@ export const useAppStore = create<AppState>()(
             await reauthenticateWithCredential(user, credential);
           }
           await deleteUser(user);
+          await cancelAllNotifications();
+          const { userAvatar } = get();
+          if (userAvatar) {
+            FileSystem.deleteAsync(userAvatar, { idempotent: true }).catch(() => {});
+          }
           set({ ...initialState, isLoading: false, hasCompletedOnboarding: true });
           return { success: true };
         } catch (error: any) {

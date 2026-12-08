@@ -93,6 +93,7 @@ export default function ProfileScreen() {
     userAge,
     totalWordsLearned,
     currentStreak,
+    longestStreak,
     resetOnboarding,
     userAvatar,
     setUserAvatar,
@@ -174,15 +175,15 @@ export default function ProfileScreen() {
       return setEditError("New password must be at least 6 characters.");
     if (editNewPassword && editNewPassword !== editConfirmPassword)
       return setEditError("Passwords do not match.");
-    if (!editCurrentPassword)
-      return setEditError("Enter your current password to save changes.");
+    if (editNewPassword && !editCurrentPassword)
+      return setEditError("Enter your current password to change it.");
 
     const result = await updateProfile({
       name: editName.trim(),
       bio: editBio.trim() || undefined,
       age: editAge ? Number(editAge) : undefined,
       newPassword: editNewPassword || undefined,
-      currentPassword: editCurrentPassword,
+      currentPassword: editCurrentPassword || undefined,
     });
     if (!result.success) return setEditError(result.error ?? "Update failed.");
     setEditSuccess(true);
@@ -228,14 +229,14 @@ export default function ProfileScreen() {
       id: "1",
       icon: "star" as IconName,
       name: "First Word",
-      unlocked: true,
+      unlocked: totalWordsLearned >= 1,
       color: colors.streak,
     },
     {
       id: "2",
       icon: "flame" as IconName,
       name: "7-Day Streak",
-      unlocked: currentStreak >= 7,
+      unlocked: longestStreak >= 7,
       color: colors.accent,
     },
     {
@@ -893,6 +894,8 @@ export default function ProfileScreen() {
                 />
               </View>
 
+              {isPasswordUser && (
+              <>
               <Text variant="label" color="muted" style={styles.editLabel}>
                 New Password (optional)
               </Text>
@@ -975,6 +978,8 @@ export default function ProfileScreen() {
                 </>
               )}
 
+              {!!editNewPassword && (
+              <>
               <View
                 style={[
                   styles.editDivider,
@@ -983,7 +988,7 @@ export default function ProfileScreen() {
               />
 
               <Text variant="label" color="muted" style={styles.editLabel}>
-                Current Password (required to save)
+                Current Password (required to change password)
               </Text>
               <View
                 style={[
@@ -1023,6 +1028,10 @@ export default function ProfileScreen() {
                   />
                 </TouchableOpacity>
               </View>
+              </>
+              )}
+              </>
+              )}
 
               <TouchableOpacity
                 style={[
