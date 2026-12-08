@@ -141,8 +141,10 @@ export default function ProfileScreen() {
   const [deletePassword, setDeletePassword] = useState("");
   const [showDeletePw, setShowDeletePw] = useState(false);
   const [deleteError, setDeleteError] = useState("");
-  const isGoogleUser =
-    auth.currentUser?.providerData[0]?.providerId === "google.com";
+  const providerId = auth.currentUser?.providerData[0]?.providerId;
+  const isGoogleUser = providerId === "google.com";
+  const isAppleUser = providerId === "apple.com";
+  const isPasswordUser = !isGoogleUser && !isAppleUser;
 
   const iconBg = isDark ? colors.surfaceElevated : "#EDEEF2";
   const dangerIconBg = isDark ? colors.wrongLight : "#FEF0EE";
@@ -210,10 +212,10 @@ export default function ProfileScreen() {
 
   const handleDeleteAccount = async () => {
     setDeleteError("");
-    if (!isGoogleUser && !deletePassword)
+    if (isPasswordUser && !deletePassword)
       return setDeleteError("Enter your password to confirm.");
     const result = await deleteAccount(
-      isGoogleUser ? undefined : deletePassword,
+      isPasswordUser ? deletePassword : undefined,
     );
     if (!result.success)
       return setDeleteError(result.error ?? "Deletion failed.");
@@ -1102,14 +1104,15 @@ export default function ProfileScreen() {
                 </View>
               )}
 
-              {isGoogleUser ? (
+              {!isPasswordUser ? (
                 <Text
                   variant="bodySmall"
                   color="muted"
                   style={{ marginBottom: spacing[4] }}
                 >
-                  You'll be asked to sign in with Google to confirm your
-                  identity before deletion.
+                  You'll be asked to sign in with{" "}
+                  {isAppleUser ? "Apple" : "Google"} to confirm your identity
+                  before deletion.
                 </Text>
               ) : (
                 <>

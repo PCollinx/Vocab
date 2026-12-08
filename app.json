@@ -12,7 +12,8 @@
       "bundleIdentifier": "com.wordwise.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.wordwise.app",
@@ -46,7 +47,8 @@
         }
       ],
       "expo-font",
-      "expo-asset"
+      "expo-asset",
+      "expo-apple-authentication"
     ],
     "extra": {
       "privacyPolicyUrl": "https://pcollinx.github.io/wordwise-privacy/",

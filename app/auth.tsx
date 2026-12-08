@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   View,
   StyleSheet,
@@ -13,8 +13,10 @@ import {
 import { useRouter } from "expo-router";
 import { Ionicons, AntDesign } from "@expo/vector-icons";
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
-import { GoogleAuthProvider, signInWithCredential, sendPasswordResetEmail } from "firebase/auth";
+import * as AppleAuthentication from "expo-apple-authentication";
+import { GoogleAuthProvider, signInWithCredential, sendPasswordResetEmail, updateProfile } from "firebase/auth";
 import { auth } from "../src/services/firebase";
+import { getAppleCredential, isAppleCancel, isAppleSignInAvailable } from "../src/services/appleAuth";
 import { Text, Button } from "../src/components";
 import { spacing, borderRadius } from "../src/constants";
 import { useTheme } from "../src/context/ThemeContext";
@@ -32,7 +34,7 @@ GoogleSignin.configure({
 export default function AuthScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { signup, login, hasCompletedOnboarding } = useAppStore();
+  const { signup, login, hasCompletedOnboarding, isDarkMode } = useAppStore();
 
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
@@ -45,6 +47,8 @@ export default function AuthScreen() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [appleLoading, setAppleLoading] = useState(false);
+  const [appleAvailable, setAppleAvailable] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const [resetLoading, setResetLoading] = useState(false);
@@ -54,6 +58,36 @@ export default function AuthScreen() {
   const switchMode = (next: "login" | "signup") => {
     setMode(next);
     setError("");
+  };
+
+  useEffect(() => {
+    isAppleSignInAvailable().then(setAppleAvailable);
+  }, []);
+
+  const handleAppleSignIn = async () => {
+    if (appleLoading) return;
+    setAppleLoading(true);
+    setError("");
+    try {
+      const { credential, fullName } = await getAppleCredential();
+      const result = await signInWithCredential(auth, credential);
+      if (fullName && !result.user.displayName) {
+        await updateProfile(result.user, { displayName: fullName });
+      }
+      const name = result.user.displayName ?? fullName;
+      useAppStore.setState({
+        isLoggedIn: true,
+        userEmail: result.user.email ?? null,
+        ...(name && { userName: name }),
+      });
+      router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
+    } catch (err: any) {
+      if (isAppleCancel(err)) return;
+      if (__DEV__) console.error("Apple sign-in error:", err?.code, err?.message, err);
+      setError("Apple sign-in failed. Please try again.");
+    } finally {
+      setAppleLoading(false);
+    }
   };
 
   const handleGoogleSignIn = async () => {
@@ -437,6 +471,20 @@ export default function AuthScreen() {
             />
           </View>
 
+          {appleAvailable && (
+            <AppleAuthentication.AppleAuthenticationButton
+              buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+              buttonStyle={
+                isDarkMode
+                  ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
+                  : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
+              }
+              cornerRadius={borderRadius.lg}
+              style={styles.appleBtn}
+              onPress={handleAppleSignIn}
+            />
+          )}
+
           {/* Google Sign-In */}
           <TouchableOpacity
             style={[
@@ -669,6 +717,7 @@ const styles = StyleSheet.create({
     alignItems: "center", justifyContent: "center",
     paddingHorizontal: spacing[10],
   },
+  appleBtn: { height: 50, marginTop: spacing[4] },
   googleBtn: {
     flexDirection: "row",
     alignItems: "center",

@@ -11,9 +11,11 @@ import {
   GoogleAuthProvider,
   updatePassword,
   deleteUser,
+  revokeAccessToken,
 } from 'firebase/auth';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { auth } from '../services/firebase';
+import { getAppleCredential } from '../services/appleAuth';
 import { Word, WordProgress, QuizSession } from "../types";
 import { getWord, getWords, searchWords } from "../services/dictionaryApi";
 import {
@@ -748,7 +750,11 @@ export const useAppStore = create<AppState>()(
         if (!user) return { success: false, error: 'Not logged in.' };
         try {
           const provider = user.providerData[0]?.providerId;
-          if (provider === 'google.com') {
+          if (provider === 'apple.com') {
+            const { credential, authorizationCode } = await getAppleCredential();
+            await reauthenticateWithCredential(user, credential);
+            if (authorizationCode) await revokeAccessToken(auth, authorizationCode);
+          } else if (provider === 'google.com') {
             await GoogleSignin.hasPlayServices();
             await GoogleSignin.signIn();
             const { idToken } = await GoogleSignin.getTokens();
