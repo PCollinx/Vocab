@@ -33,8 +33,8 @@ GoogleSignin.configure({
 
 export default function AuthScreen() {
   const router = useRouter();
-  const { colors } = useTheme();
-  const { signup, login, hasCompletedOnboarding, isDarkMode, continueAsGuest } = useAppStore();
+  const { colors, isDark } = useTheme();
+  const { signup, login, hasCompletedOnboarding, continueAsGuest } = useAppStore();
 
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
@@ -480,7 +480,7 @@ export default function AuthScreen() {
             <AppleAuthentication.AppleAuthenticationButton
               buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
               buttonStyle={
-                isDarkMode
+                isDark
                   ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
                   : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
               }

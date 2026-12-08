@@ -1,4 +1,5 @@
 import React, { createContext, useContext } from 'react';
+import { useColorScheme } from 'react-native';
 import { useAppStore } from '../store/appStore';
 import { colors as lightColors, darkColors, Colors } from '../constants/colors';
 
@@ -13,9 +14,11 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const isDarkMode = useAppStore((s) => s.isDarkMode);
+  const preference = useAppStore((s) => s.isDarkMode);
+  const systemScheme = useColorScheme();
+  const isDark = preference ?? systemScheme === 'dark';
   return (
-    <ThemeContext.Provider value={{ colors: isDarkMode ? darkColors : lightColors, isDark: isDarkMode }}>
+    <ThemeContext.Provider value={{ colors: isDark ? darkColors : lightColors, isDark }}>
       {children}
     </ThemeContext.Provider>
   );

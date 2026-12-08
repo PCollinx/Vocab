@@ -12,7 +12,7 @@ import { StatusBar } from 'expo-status-bar';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../src/services/firebase';
 import { useAppStore } from '../src/store/appStore';
-import { ThemeProvider } from '../src/context/ThemeContext';
+import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
 import { ErrorBoundary } from '../src/components';
 import {
   getNotificationPermissionStatus,
@@ -23,8 +23,8 @@ import {
 initSentry();
 
 function AppStatusBar() {
-  const isDarkMode = useAppStore((s) => s.isDarkMode);
-  return <StatusBar style={isDarkMode ? 'light' : 'dark'} />;
+  const { isDark } = useTheme();
+  return <StatusBar style={isDark ? 'light' : 'dark'} />;
 }
 
 export default function RootLayout() {

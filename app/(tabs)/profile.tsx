@@ -108,8 +108,7 @@ export default function ProfileScreen() {
     deleteAccount,
     logout,
     isGuest,
-    isDarkMode,
-    toggleDarkMode,
+    setDarkMode,
     dailyWords,
     dailyWordsDate,
     userBio,
@@ -254,16 +253,6 @@ export default function ProfileScreen() {
       color: colors.correct,
     },
   ];
-
-  useEffect(() => {
-    (async () => {
-      const { status } =
-        await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (status !== "granted") {
-        if (__DEV__) console.log("Permission to access media library denied");
-      }
-    })();
-  }, []);
 
   const scheduleNotifications = async () => {
     if (dailyWords.length === 0) return;
@@ -632,13 +621,13 @@ export default function ProfileScreen() {
                 </Text>
               </View>
               <Switch
-                value={isDarkMode}
-                onValueChange={toggleDarkMode}
+                value={isDark}
+                onValueChange={setDarkMode}
                 trackColor={{
                   false: colors.border,
                   true: colors.primaryLight,
                 }}
-                thumbColor={isDarkMode ? colors.primary : colors.textMuted}
+                thumbColor={isDark ? colors.primary : colors.textMuted}
               />
             </View>
           </View>

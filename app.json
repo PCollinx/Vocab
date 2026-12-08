@@ -6,9 +6,9 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "com.wordwise.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -22,9 +22,14 @@
         "backgroundColor": "#378ADD"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": [
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS"
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "permissions": [
+        "android.permission.CAMERA"
       ]
     },
     "web": {
@@ -48,7 +53,15 @@
       ],
       "expo-font",
       "expo-asset",
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "WordWise uses your photo library so you can choose a profile picture.",
+          "cameraPermission": "WordWise uses the camera so you can take a profile picture.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "extra": {
       "privacyPolicyUrl": "https://pcollinx.github.io/wordwise-privacy/",

@@ -99,7 +99,7 @@ interface AppState {
   }[];
 
   // Theme
-  isDarkMode: boolean;
+  isDarkMode: boolean | null; // null = follow the system setting
 
   // Auth
   isLoggedIn: boolean;
@@ -155,7 +155,7 @@ interface AppState {
   addNotificationToHistory: (item: { id: string; word: string; definition: string }) => void;
 
   // Theme actions
-  toggleDarkMode: () => void;
+  setDarkMode: (dark: boolean) => void;
 
   // Auth actions
   continueAsGuest: () => void;
@@ -199,7 +199,7 @@ const initialState = {
   reminderTime: '09:00',
   notificationInterval: 2,
   notificationHistory: [],
-  isDarkMode: false,
+  isDarkMode: null,
   isLoggedIn: false,
   isGuest: false,
   userEmail: null,
@@ -697,8 +697,8 @@ export const useAppStore = create<AppState>()(
         });
       },
 
-      toggleDarkMode: () => {
-        set({ isDarkMode: !get().isDarkMode });
+      setDarkMode: (dark: boolean) => {
+        set({ isDarkMode: dark });
       },
 
       continueAsGuest: () => {
@@ -784,6 +784,15 @@ export const useAppStore = create<AppState>()(
     {
       name: "wordwise-storage",
       storage: createJSONStorage(() => AsyncStorage),
+      version: 1,
+      migrate: (persisted: any, version) => {
+        // v0 stored isDarkMode as a plain boolean defaulting to false, so
+        // "false" can't be told apart from "never chosen" — follow the system.
+        if (version < 1 && persisted?.isDarkMode === false) {
+          persisted.isDarkMode = null;
+        }
+        return persisted;
+      },
       onRehydrateStorage: () => (state) => {
         if (state) state.isLoading = false;
       },
