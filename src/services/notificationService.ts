@@ -11,6 +11,7 @@
 import { Platform } from 'react-native';
 import type * as NotificationsType from 'expo-notifications';
 import { Word } from '../types';
+import { localDateKey } from '../utils/date';
 
 // Runtime reference — null when not available (Expo Go on Android)
 let Notifications: typeof NotificationsType | null = null;
@@ -101,7 +102,7 @@ export async function scheduleWordReminders(
     // Tagging each slot with the date it was scheduled for and its position
     // lets the tap handler tell a same-day slot (safe to jump to by index)
     // from a stale one left over from a day the app wasn't reopened.
-    const dateKey = new Date().toISOString().split('T')[0];
+    const dateKey = localDateKey();
 
     for (let i = 0; i < SLOTS; i++) {
       const totalMinutes = startHour * 60 + startMinute + i * spacingMinutes;

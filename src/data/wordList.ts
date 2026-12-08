@@ -483,7 +483,8 @@ export function getWordsByDifficulty(difficulty: 'easy' | 'medium' | 'hard'): Wo
 }
 
 export function getRandomWords(count: number, excludeWords: string[] = []): WordEntry[] {
-  const available = CURATED_WORDS.filter(w => !excludeWords.includes(w.word));
+  const excluded = new Set(excludeWords.map(w => w.toLowerCase()));
+  const available = CURATED_WORDS.filter(w => !excluded.has(w.word.toLowerCase()));
   // Prefer words with a bundled offline definition first — if the live
   // dictionary API is down, these are the only ones guaranteed to resolve.
   const withFallback = available.filter(w => FALLBACK_WORD_SET.has(w.word.toLowerCase()));

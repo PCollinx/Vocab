@@ -27,6 +27,7 @@ import * as Speech from "expo-speech";
 import { Container, Text, Card, Badge } from "../../src/components";
 import { spacing, borderRadius } from "../../src/constants";
 import { useTheme } from "../../src/context/ThemeContext";
+import { localDateKey } from "../../src/utils/date";
 import { useAppStore } from "../../src/store/appStore";
 import { Word } from "../../src/types";
 import { randomBonusCard } from "../../src/data/bonusFlashcards";
@@ -360,9 +361,9 @@ export default function HomeScreen() {
     pendingNotification,
   } = useAppStore();
 
-  const todayKey = new Date().toISOString().split('T')[0];
+  const todayKey = localDateKey();
   const todayLearnedCount = learnedWords.filter(
-    w => w.lastReviewed?.startsWith(todayKey)
+    w => w.lastReviewed && localDateKey(new Date(w.lastReviewed)) === todayKey
   ).length;
 
   const learnedSet = useMemo(

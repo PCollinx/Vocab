@@ -24,6 +24,7 @@ import {
   getRandomWords,
 } from "../data/wordList";
 import { generateQuizQuestions } from "../utils/quizGenerator";
+import { localDateKey, shiftDateKey } from "../utils/date";
 import { scheduleWordReminders } from "../services/notificationService";
 
 function firebaseAuthError(code: string): string {
@@ -52,7 +53,6 @@ interface AppState {
   longestStreak: number;
   totalWordsLearned: number;
   lastActiveDate: string | null;
-  weeklyActivity: boolean[];
 
   // Word of the Day
   todayWord: Word | null;
@@ -174,7 +174,6 @@ const initialState = {
   longestStreak: 0,
   totalWordsLearned: 0,
   lastActiveDate: null,
-  weeklyActivity: [false, false, false, false, false, false, false],
   todayWord: null,
   todayWordDate: null,
   todayWordCompleted: false,
@@ -252,7 +251,7 @@ export const useAppStore = create<AppState>()(
 
       // ========== Word of the Day ==========
       fetchTodayWord: async () => {
-        const today = new Date().toISOString().split("T")[0];
+        const today = localDateKey();
         const { todayWordDate, todayWord } = get();
 
         // Already have today's word
@@ -307,13 +306,13 @@ export const useAppStore = create<AppState>()(
         const { todayWord } = get();
         set({ todayWordCompleted: true });
         if (todayWord) {
-          get().markWordLearned(todayWord.id);
+          get().markWordLearned(todayWord.word);
         }
       },
 
       // ========== Daily Carousel ==========
       fetchDailyWords: async () => {
-        const today = new Date().toISOString().split('T')[0];
+        const today = localDateKey();
         const { dailyWordsDate, dailyWords, dailyGoal, learnedWords, isLoadingDailyWords } = get();
 
         if (dailyWordsDate === today && dailyWords.length > 0) return;
@@ -356,7 +355,7 @@ export const useAppStore = create<AppState>()(
           );
           const words = fetched.slice(0, goal);
           if (words.length === 0) throw new Error('No words returned');
-          const today = new Date().toISOString().split('T')[0];
+          const today = localDateKey();
           set({ dailyWords: words, dailyWordsDate: today, currentWordIndex: 0, isLoadingDailyWords: false, dailyWordsError: false });
           resyncNotificationsIfEnabled(get, words);
         } catch (error) {
@@ -433,7 +432,8 @@ export const useAppStore = create<AppState>()(
         return words;
       },
 
-      markWordLearned: (wordId: string) => {
+      markWordLearned: (rawWordId: string) => {
+        const wordId = rawWordId.toLowerCase();
         const { learnedWords, totalWordsLearned } = get();
 
         const existingIndex = learnedWords.findIndex(
@@ -617,17 +617,14 @@ export const useAppStore = create<AppState>()(
 
       // ========== Streak ==========
       updateStreak: () => {
-        const today = new Date().toISOString().split("T")[0];
-        const { lastActiveDate, currentStreak, longestStreak, weeklyActivity } =
-          get();
+        const today = localDateKey();
+        const { lastActiveDate, currentStreak, longestStreak } = get();
 
         if (lastActiveDate === today) {
           return;
         }
 
-        const yesterday = new Date();
-        yesterday.setDate(yesterday.getDate() - 1);
-        const yesterdayStr = yesterday.toISOString().split("T")[0];
+        const yesterdayStr = shiftDateKey(-1);
 
         let newStreak = currentStreak;
 
@@ -637,15 +634,10 @@ export const useAppStore = create<AppState>()(
           newStreak = 1;
         }
 
-        const dayOfWeek = new Date().getDay();
-        const newWeeklyActivity = [...weeklyActivity];
-        newWeeklyActivity[dayOfWeek === 0 ? 6 : dayOfWeek - 1] = true;
-
         set({
           currentStreak: newStreak,
           longestStreak: Math.max(newStreak, longestStreak),
           lastActiveDate: today,
-          weeklyActivity: newWeeklyActivity,
         });
       },
 
@@ -654,11 +646,7 @@ export const useAppStore = create<AppState>()(
 
         if (!lastActiveDate) return;
 
-        const yesterday = new Date();
-        yesterday.setDate(yesterday.getDate() - 1);
-        const yesterdayStr = yesterday.toISOString().split("T")[0];
-
-        if (lastActiveDate < yesterdayStr) {
+        if (lastActiveDate < shiftDateKey(-1)) {
           set({ currentStreak: 0 });
         }
       },
@@ -784,8 +772,17 @@ export const useAppStore = create<AppState>()(
     {
       name: "wordwise-storage",
       storage: createJSONStorage(() => AsyncStorage),
-      version: 1,
+      version: 2,
       migrate: (persisted: any, version) => {
+        if (version < 2 && persisted) {
+          delete persisted.weeklyActivity;
+          if (Array.isArray(persisted.learnedWords)) {
+            persisted.learnedWords = persisted.learnedWords.map((w: WordProgress) => ({
+              ...w,
+              wordId: w.wordId.toLowerCase(),
+            }));
+          }
+        }
         // v0 stored isDarkMode as a plain boolean defaulting to false, so
         // "false" can't be told apart from "never chosen" — follow the system.
         if (version < 1 && persisted?.isDarkMode === false) {
@@ -803,7 +800,6 @@ export const useAppStore = create<AppState>()(
         longestStreak: state.longestStreak,
         totalWordsLearned: state.totalWordsLearned,
         lastActiveDate: state.lastActiveDate,
-        weeklyActivity: state.weeklyActivity,
         todayWord: state.todayWord,
         todayWordDate: state.todayWordDate,
         todayWordCompleted: state.todayWordCompleted,

@@ -84,8 +84,7 @@ export interface WordProgress {
 export interface StreakData {
   currentStreak: number;
   longestStreak: number;
-  lastActiveDate: string; // ISO date
-  weeklyActivity: boolean[]; // 7 days, starting from Monday
+  lastActiveDate: string; // local YYYY-MM-DD
 }
 
 // User profile
