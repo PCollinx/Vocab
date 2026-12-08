@@ -6,7 +6,7 @@ import { useTheme } from '../src/context/ThemeContext';
 
 export default function Index() {
   const { colors } = useTheme();
-  const { hasCompletedOnboarding, isLoggedIn, isLoading } = useAppStore();
+  const { hasCompletedOnboarding, isLoggedIn, isGuest, isLoading } = useAppStore();
 
   // Auth/rehydration state can resolve within the very first render pass —
   // before the navigator has finished mounting this screen. Waiting for our
@@ -22,7 +22,7 @@ export default function Index() {
     );
   }
 
-  if (!isLoggedIn) return <Redirect href="/auth" />;
+  if (!isLoggedIn && !isGuest) return <Redirect href="/auth" />;
   if (!hasCompletedOnboarding) return <Redirect href="/onboarding" />;
   return <Redirect href="/(tabs)" />;
 }

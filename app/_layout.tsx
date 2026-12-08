@@ -59,6 +59,7 @@ export default function RootLayout() {
       const current = useAppStore.getState();
       useAppStore.setState({
         isLoggedIn: !!user,
+        ...(user && { isGuest: false }),
         userEmail: user?.email ?? current.userEmail,
         userName: user?.displayName ?? current.userName,
       });

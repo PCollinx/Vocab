@@ -103,6 +103,7 @@ interface AppState {
 
   // Auth
   isLoggedIn: boolean;
+  isGuest: boolean;
   userEmail: string | null;
   userAge: number | null;
 
@@ -157,6 +158,7 @@ interface AppState {
   toggleDarkMode: () => void;
 
   // Auth actions
+  continueAsGuest: () => void;
   signup: (name: string, email: string, age: number, password: string) => Promise<{ success: boolean; error?: string }>;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
@@ -199,6 +201,7 @@ const initialState = {
   notificationHistory: [],
   isDarkMode: false,
   isLoggedIn: false,
+  isGuest: false,
   userEmail: null,
   userAge: null,
 };
@@ -698,6 +701,10 @@ export const useAppStore = create<AppState>()(
         set({ isDarkMode: !get().isDarkMode });
       },
 
+      continueAsGuest: () => {
+        set({ isGuest: true });
+      },
+
       signup: async (name, email, age, password) => {
         try {
           const credential = await createUserWithEmailAndPassword(auth, email, password);
@@ -806,6 +813,7 @@ export const useAppStore = create<AppState>()(
         notificationHistory: state.notificationHistory,
         isDarkMode: state.isDarkMode,
         isLoggedIn: state.isLoggedIn,
+        isGuest: state.isGuest,
         userEmail: state.userEmail,
         userAge: state.userAge,
       }),

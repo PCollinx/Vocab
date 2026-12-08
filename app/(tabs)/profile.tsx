@@ -107,6 +107,7 @@ export default function ProfileScreen() {
     updateProfile,
     deleteAccount,
     logout,
+    isGuest,
     isDarkMode,
     toggleDarkMode,
     dailyWords,
@@ -647,20 +648,33 @@ export default function ProfileScreen() {
             ACCOUNT
           </Text>
           <View style={[styles.card, { backgroundColor: colors.surface }]}>
-            <MenuRow
-              icon="person-outline"
-              label="Edit Profile"
-              onPress={openEditProfile}
-              iconBg={iconBg}
-              colors={colors}
-            />
+            {isGuest ? (
+              <MenuRow
+                icon="person-add-outline"
+                label="Sign in to back up progress"
+                onPress={() => router.push("/auth")}
+                iconBg={iconBg}
+                colors={colors}
+              />
+            ) : (
+              <MenuRow
+                icon="person-outline"
+                label="Edit Profile"
+                onPress={openEditProfile}
+                iconBg={iconBg}
+                colors={colors}
+              />
+            )}
             <MenuRow
               icon="refresh-outline"
               label="Reset Onboarding"
               onPress={resetOnboarding}
               iconBg={iconBg}
               colors={colors}
+              last={isGuest}
             />
+            {!isGuest && (
+            <>
             <TouchableOpacity
               style={[
                 styles.menuRow,
@@ -720,6 +734,8 @@ export default function ProfileScreen() {
                 color={colors.wrong}
               />
             </TouchableOpacity>
+            </>
+            )}
           </View>
 
           {isSchedulingNotifications && (

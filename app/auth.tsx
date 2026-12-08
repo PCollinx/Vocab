@@ -34,7 +34,7 @@ GoogleSignin.configure({
 export default function AuthScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { signup, login, hasCompletedOnboarding, isDarkMode } = useAppStore();
+  const { signup, login, hasCompletedOnboarding, isDarkMode, continueAsGuest } = useAppStore();
 
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
@@ -149,6 +149,11 @@ export default function AuthScreen() {
       if (!result.success) return setError(result.error ?? "Login failed.");
       router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
     }
+  };
+
+  const handleContinueAsGuest = () => {
+    continueAsGuest();
+    router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
   };
 
   const handleForgotPassword = async () => {
@@ -508,6 +513,17 @@ export default function AuthScreen() {
             </Text>
           </TouchableOpacity>
         </View>
+
+        <TouchableOpacity
+          style={styles.guestBtn}
+          onPress={handleContinueAsGuest}
+          disabled={loading || googleLoading || appleLoading}
+          accessibilityRole="button"
+        >
+          <Text variant="body" color="muted" style={styles.guestBtnText}>
+            Continue without an account
+          </Text>
+        </TouchableOpacity>
       </ScrollView>
       <Modal
         visible={showForgotPassword}
@@ -717,6 +733,8 @@ const styles = StyleSheet.create({
     alignItems: "center", justifyContent: "center",
     paddingHorizontal: spacing[10],
   },
+  guestBtn: { alignSelf: "center", paddingVertical: spacing[4], marginTop: spacing[2] },
+  guestBtnText: { textDecorationLine: "underline" },
   appleBtn: { height: 50, marginTop: spacing[4] },
   googleBtn: {
     flexDirection: "row",
