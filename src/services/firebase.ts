@@ -1,6 +1,6 @@
 import { initializeApp, getApps } from "firebase/app";
-import { initializeAuth, getAuth } from "firebase/auth";
-import { initializeFirestore, getFirestore } from "firebase/firestore";
+import { initializeAuth, getAuth, connectAuthEmulator } from "firebase/auth";
+import { initializeFirestore, getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 import ReactNativeAsyncStorage from "@react-native-async-storage/async-storage";
 
 const firebaseConfig = {
@@ -34,3 +34,11 @@ export const auth = isNew
 export const db = isNew
   ? initializeFirestore(app, { ignoreUndefinedProperties: true })
   : getFirestore(app);
+
+// Dev-only: point at the local Firebase emulators so sync and rules can be
+// exercised without touching production. Enable with
+// EXPO_PUBLIC_FIREBASE_EMULATOR=1 when starting Metro.
+if (__DEV__ && isNew && process.env.EXPO_PUBLIC_FIREBASE_EMULATOR === "1") {
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+}

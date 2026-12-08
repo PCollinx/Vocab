@@ -39,6 +39,50 @@ service cloud.firestore {
         && (!('audioUrl' in w) || (w.audioUrl is string && w.audioUrl.matches('https://.*')));
     }
 
+    // Per-user progress (see src/services/userSync.ts). Only the owner can
+    // read or write, and only the known collections and fields.
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidProfile(request.resource.data);
+
+      match /learned/{wordId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && isValidProgress(request.resource.data);
+      }
+
+      match /bookmarks/{wordId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.word is string
+          && request.resource.data.word.size() <= 64
+          && request.resource.data.id is string;
+      }
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isValidProfile(p) {
+      return p.keys().hasOnly([
+          'name', 'bio', 'age', 'currentStreak', 'longestStreak',
+          'totalWordsLearned', 'lastActiveDate', 'dailyGoal', 'quizHistory',
+          'updatedAt'
+        ])
+        && (!('bio' in p) || (p.bio is string && p.bio.size() <= 300))
+        && (!('name' in p) || p.name == null || (p.name is string && p.name.size() <= 100))
+        && (!('quizHistory' in p) || (p.quizHistory is list && p.quizHistory.size() <= 50));
+    }
+
+    function isValidProgress(w) {
+      return w.keys().hasOnly([
+          'wordId', 'learned', 'masteryLevel', 'lastReviewed', 'timesReviewed',
+          'timesCorrect', 'nextReview'
+        ])
+        && w.wordId is string
+        && w.wordId.size() <= 64;
+    }
+
     // No other collection is exposed to clients.
     match /{document=**} {
       allow read, write: if false;

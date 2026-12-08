@@ -137,7 +137,7 @@ export default function AuthScreen() {
       setLoading(false);
 
       if (!result.success) return setError(result.error ?? "Sign up failed.");
-      router.replace("/onboarding");
+      router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
     } else {
       if (!email.trim()) return setError("Please enter your email.");
       if (!password) return setError("Please enter your password.");

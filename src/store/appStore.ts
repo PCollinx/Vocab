@@ -105,6 +105,7 @@ interface AppState {
   // Auth
   isLoggedIn: boolean;
   isGuest: boolean;
+  syncedUid: string | null; // account whose data is on this device (see userSync)
   userEmail: string | null;
   userAge: number | null;
 
@@ -162,7 +163,7 @@ interface AppState {
   continueAsGuest: () => void;
   signup: (name: string, email: string, age: number, password: string) => Promise<{ success: boolean; error?: string }>;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
-  logout: () => void;
+  logout: () => Promise<void>;
   updateProfile: (updates: { name?: string; bio?: string; age?: number; newPassword?: string; currentPassword?: string }) => Promise<{ success: boolean; error?: string }>;
   deleteAccount: (password?: string) => Promise<{ success: boolean; error?: string }>;
 }
@@ -202,9 +203,35 @@ const initialState = {
   isDarkMode: null,
   isLoggedIn: false,
   isGuest: false,
+  syncedUid: null,
   userEmail: null,
   userAge: null,
 };
+
+// Everything that belongs to a person rather than the device. Cleared on
+// logout once it's safely in the cloud, so the next person on this phone
+// starts fresh.
+const USER_DATA_RESET = {
+  userName: null,
+  userBio: 'Vocabulary enthusiast',
+  userAge: null,
+  userAvatar: null,
+  userEmail: null,
+  currentStreak: 0,
+  longestStreak: 0,
+  totalWordsLearned: 0,
+  lastActiveDate: null,
+  todayWordCompleted: false,
+  bookmarkedWords: [],
+  learnedWords: [],
+  quizHistory: [],
+  notificationHistory: [],
+  currentQuiz: null,
+  syncedUid: null,
+};
+
+// userSync imports this store, so load it lazily to avoid a require cycle.
+const userSync = () => require('../services/userSync') as typeof import('../services/userSync');
 
 // Guards appendDailyWords against overlapping calls — it's triggered from two
 // separate effects (all-learned, near-end-of-carousel) that can fire close
@@ -715,9 +742,17 @@ export const useAppStore = create<AppState>()(
         }
       },
 
-      logout: () => {
-        signOut(auth);
-        set({ isLoggedIn: false });
+      logout: async () => {
+        const sync = userSync();
+        await sync.flushSync();
+        sync.stopSync();
+        await signOut(auth).catch(() => {});
+        await cancelAllNotifications();
+        const { userAvatar } = get();
+        if (userAvatar) {
+          FileSystem.deleteAsync(userAvatar, { idempotent: true }).catch(() => {});
+        }
+        set({ ...USER_DATA_RESET, isLoggedIn: false, isGuest: false });
       },
 
       updateProfile: async ({ name, bio, age, newPassword, currentPassword }) => {
@@ -766,6 +801,7 @@ export const useAppStore = create<AppState>()(
             const credential = EmailAuthProvider.credential(user.email, password);
             await reauthenticateWithCredential(user, credential);
           }
+          await userSync().deleteRemoteUserData(user.uid);
           await deleteUser(user);
           await cancelAllNotifications();
           const { userAvatar } = get();
@@ -829,6 +865,7 @@ export const useAppStore = create<AppState>()(
         isDarkMode: state.isDarkMode,
         isLoggedIn: state.isLoggedIn,
         isGuest: state.isGuest,
+        syncedUid: state.syncedUid,
         userEmail: state.userEmail,
         userAge: state.userAge,
       }),

@@ -11,6 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../src/services/firebase';
+import { startSync, stopSync } from '../src/services/userSync';
 import { useAppStore } from '../src/store/appStore';
 import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
 import { ErrorBoundary } from '../src/components';
@@ -63,6 +64,8 @@ export default function RootLayout() {
         userEmail: user?.email ?? current.userEmail,
         userName: user?.displayName ?? current.userName,
       });
+      if (user) startSync(user.uid);
+      else stopSync();
     });
     return () => unsubscribeAuth();
   }, []);
