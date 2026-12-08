@@ -4,20 +4,39 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // Shared dictionary cache, keyed by lowercase word. Content is public
-    // (plain dictionary definitions), so reads are open to anyone. Writes
-    // require sign-in and a basic shape check so a bad actor can't overwrite
-    // entries with garbage or unrelated content.
+    // (plain dictionary definitions), so reads are open to anyone.
+    //
+    // Writes are create-only: a signed-in client may add a word nobody has
+    // cached yet, but can never change or delete an existing entry, so one
+    // bad actor can't rewrite definitions every other user is served.
+    // Corrections go through the Firebase console / Admin SDK, which bypass
+    // these rules.
     match /words/{wordId} {
       allow read: if true;
 
-      allow create, update: if request.auth != null
-        && request.resource.data.word is string
-        && request.resource.data.word.lower() == wordId
-        && request.resource.data.definition is string
-        && request.resource.data.definition.size() > 0
-        && request.resource.data.definition.size() < 2000;
+      allow create: if request.auth != null && isValidWord(wordId, request.resource.data);
+      allow update, delete: if false;
+    }
 
-      allow delete: if false;
+    function isValidWord(wordId, w) {
+      return w.keys().hasOnly([
+          'id', 'word', 'partOfSpeech', 'pronunciation', 'audioUrl',
+          'definition', 'example', 'synonyms', 'antonyms', 'meanings',
+          'category', 'difficulty', 'dateAdded', 'isBookmarked', 'isLearned',
+          'cachedAt'
+        ])
+        && w.keys().hasAll(['word', 'definition', 'cachedAt'])
+        && w.word is string
+        && w.word.lower() == wordId
+        && w.word.size() <= 64
+        && w.definition is string
+        && w.definition.size() > 0
+        && w.definition.size() < 2000
+        && w.cachedAt == request.time
+        && (!('synonyms' in w) || (w.synonyms is list && w.synonyms.size() <= 20))
+        && (!('antonyms' in w) || (w.antonyms is list && w.antonyms.size() <= 20))
+        && (!('meanings' in w) || (w.meanings is list && w.meanings.size() <= 30))
+        && (!('audioUrl' in w) || (w.audioUrl is string && w.audioUrl.matches('https://.*')));
     }
 
     // No other collection is exposed to clients.
