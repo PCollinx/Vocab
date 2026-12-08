@@ -29,10 +29,6 @@ export default function CategoryScreen() {
   const categoryInfo = CATEGORY_INFO[category as keyof typeof CATEGORY_INFO];
   const categoryWords = CURATED_WORDS.filter(w => w.category === category);
 
-  useEffect(() => {
-    loadWords(true);
-  }, [category, selectedDifficulty]);
-
   const getFiltered = () => {
     if (!selectedDifficulty) return categoryWords;
     return categoryWords.filter(w => w.difficulty === selectedDifficulty);
@@ -72,6 +68,10 @@ export default function CategoryScreen() {
       else { setIsLoadingMore(false); }
     }
   };
+
+  useEffect(() => {
+    loadWords(true);
+  }, [category, selectedDifficulty]);
 
   const difficulties = ['easy', 'medium', 'hard'] as const;
   const difficultyCounts = difficulties.reduce((acc, diff) => {
@@ -221,7 +221,7 @@ export default function CategoryScreen() {
                       <View style={[styles.exampleContainer, { borderLeftColor: colors.border }]}>
                         <Ionicons name="chatbubble-outline" size={14} color={colors.textMuted} />
                         <Text variant="caption" color="muted" numberOfLines={1} style={{ flex: 1 }}>
-                          "{word.example}"
+                          “{word.example}”
                         </Text>
                       </View>
                     )}

@@ -102,6 +102,28 @@ To build an installable Android APK with EAS:
 eas build -p android --profile preview
 ```
 
+## Testing
+
+```bash
+npm run typecheck      # TypeScript (app + emulator tests)
+npm run lint           # ESLint
+npm test               # Jest unit tests (store, streaks, dates, quiz, dictionary parsing)
+npm run test:firebase  # Firestore rules + cloud sync against the Firebase emulators (needs Java 21)
+```
+
+CI (`.github/workflows/ci.yml`) runs all four on every push and pull request.
+
+End-to-end flows live in `.maestro/` and run with [Maestro](https://maestro.dev) on a development build:
+
+```bash
+# Terminal 1: emulators, needed for the account-sync flow
+npx firebase emulators:start --project demo-wordwise --only auth,firestore
+# Terminal 2: Metro pointed at the emulators
+EXPO_PUBLIC_FIREBASE_EMULATOR=1 npx expo start --dev-client
+# Terminal 3
+npm run test:e2e       # or: maestro --device <simulator UDID> test .maestro
+```
+
 ---
 
 ## Credits

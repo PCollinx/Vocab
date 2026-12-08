@@ -197,7 +197,7 @@ export function setupNotificationHandlers(
 ): () => void {
   if (!notificationsAvailable || !Notifications) return () => {};
 
-  const subscriptions: Array<{ remove: () => void }> = [];
+  const subscriptions: { remove: () => void }[] = [];
 
   try {
     if (onResponseCallback) {

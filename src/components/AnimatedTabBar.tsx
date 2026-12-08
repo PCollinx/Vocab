@@ -93,6 +93,10 @@ export function AnimatedTabBar({ state, navigation }: any) {
           <Pressable
             key={route.key}
             onPress={onPress}
+            testID={`tab-${tab.name}`}
+            accessibilityRole="tab"
+            accessibilityLabel={tab.label}
+            accessibilityState={{ selected: isFocused }}
             style={[
               styles.tabButton,
               { borderTopColor: isFocused ? colors.primary : 'transparent' },

@@ -1,0 +1,8 @@
+appId: com.wordwise.app
+---
+# Daily words come from the dictionary API, so allow time on a cold start.
+- extendedWaitUntil:
+    visible: "Mark as Learned"
+    timeout: 30000
+- tapOn: "Mark as Learned"
+- assertVisible: "Learned"

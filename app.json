@@ -11,7 +11,9 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.wordwise.app",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "EXDevMenuIsOnboardingFinished": true,
+        "EXDevMenuShowsAtLaunch": false
       },
       "usesAppleSignIn": true
     },
@@ -61,7 +63,8 @@
           "cameraPermission": "WordWise uses the camera so you can take a profile picture.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "extra": {
       "privacyPolicyUrl": "https://pcollinx.github.io/wordwise-privacy/",

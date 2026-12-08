@@ -1,0 +1,3 @@
+# Run all flows: npm run test:e2e   (one simulator: maestro --device <UDID> test .maestro)
+flows:
+  - "*.yaml"

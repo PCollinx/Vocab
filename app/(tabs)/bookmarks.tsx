@@ -20,10 +20,7 @@ export default function BookmarksScreen() {
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(20);
 
-  const resetVisible = () => setVisibleCount(20);
-
   const filteredBookmarks = useMemo(() => {
-    resetVisible();
     const normalized = query.trim().toLowerCase();
     if (!normalized) return bookmarkedWords;
     return bookmarkedWords.filter((word) =>
@@ -80,10 +77,10 @@ export default function BookmarksScreen() {
             placeholder="Filter saved words..."
             placeholderTextColor={colors.textMuted}
             value={query}
-            onChangeText={setQuery}
+            onChangeText={(text) => { setQuery(text); setVisibleCount(20); }}
           />
           {query.length > 0 && (
-            <TouchableOpacity onPress={() => setQuery("")}>
+            <TouchableOpacity onPress={() => { setQuery(""); setVisibleCount(20); }}>
               <Ionicons name="close-circle" size={18} color={colors.textMuted} />
             </TouchableOpacity>
           )}

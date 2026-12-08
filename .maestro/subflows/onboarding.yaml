@@ -1,0 +1,9 @@
+appId: com.wordwise.app
+---
+- extendedWaitUntil:
+    visible: "Next"
+    timeout: 15000
+- tapOn: "Next"
+- tapOn: "Next"
+- tapOn: "Next"
+- tapOn: "Start Learning"

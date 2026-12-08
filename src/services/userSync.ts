@@ -73,7 +73,7 @@ function profileFromState(s: State): RemoteProfile {
   };
 }
 
-async function commitInChunks(ops: Array<(b: ReturnType<typeof writeBatch>) => void>) {
+async function commitInChunks(ops: ((b: ReturnType<typeof writeBatch>) => void)[]) {
   for (let i = 0; i < ops.length; i += BATCH_LIMIT) {
     const batch = writeBatch(db);
     ops.slice(i, i + BATCH_LIMIT).forEach(op => op(batch));
@@ -218,7 +218,7 @@ export async function pullAndMerge(uid: string): Promise<void> {
   // Push whatever the account was missing.
   const remoteLearnedById = new Map(remoteLearned.map(w => [w.wordId, w]));
   const remoteBookmarkIds = new Set(remoteBookmarks.map(w => w.id));
-  const ops: Array<(b: ReturnType<typeof writeBatch>) => void> = [];
+  const ops: ((b: ReturnType<typeof writeBatch>) => void)[] = [];
   learnedWords.forEach(w => {
     if (remoteLearnedById.get(w.wordId) !== w) {
       ops.push(b => b.set(doc(learnedCol(uid), docId(w.wordId)), clean(w)));
@@ -264,7 +264,7 @@ export async function deleteRemoteUserData(uid: string): Promise<void> {
     getDocs(learnedCol(uid)),
     getDocs(bookmarksCol(uid)),
   ]);
-  const ops: Array<(b: ReturnType<typeof writeBatch>) => void> = [];
+  const ops: ((b: ReturnType<typeof writeBatch>) => void)[] = [];
   learnedSnap.docs.forEach(d => ops.push(b => b.delete(d.ref)));
   bookmarkSnap.docs.forEach(d => ops.push(b => b.delete(d.ref)));
   ops.push(b => b.delete(userDoc(uid)));

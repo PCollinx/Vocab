@@ -405,7 +405,7 @@ export default function ProfileScreen() {
 
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
-              <Text style={styles.statNum}>{totalWordsLearned}</Text>
+              <Text style={styles.statNum} testID="stat-words">{totalWordsLearned}</Text>
               <Text style={styles.statLabel}>Words</Text>
             </View>
             <View style={styles.statDivider} />
@@ -675,6 +675,9 @@ export default function ProfileScreen() {
               ]}
               onPress={handleLogout}
               activeOpacity={0.7}
+              testID="logout-button"
+              accessibilityRole="button"
+              accessibilityLabel="Log out of your account"
             >
               <View style={styles.menuLeft}>
                 <View
@@ -1124,7 +1127,7 @@ export default function ProfileScreen() {
                   color="muted"
                   style={{ marginBottom: spacing[4] }}
                 >
-                  You'll be asked to sign in with{" "}
+                  You’ll be asked to sign in with{" "}
                   {isAppleUser ? "Apple" : "Google"} to confirm your identity
                   before deletion.
                 </Text>

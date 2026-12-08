@@ -165,7 +165,7 @@ export default function AuthScreen() {
     try {
       await sendPasswordResetEmail(auth, resetEmail.toLowerCase().trim());
       setResetSent(true);
-    } catch (err: any) {
+    } catch {
       setResetError("No account found with that email.");
     } finally {
       setResetLoading(false);
@@ -379,6 +379,8 @@ export default function AuthScreen() {
             />
             <TouchableOpacity
               onPress={() => setShowPassword(!showPassword)}
+              accessibilityRole="button"
+              accessibilityLabel={showPassword ? "Hide password" : "Show password"}
               style={styles.eyeBtn}
             >
               <Ionicons
@@ -421,6 +423,8 @@ export default function AuthScreen() {
               />
               <TouchableOpacity
                 onPress={() => setShowConfirm(!showConfirm)}
+                accessibilityRole="button"
+                accessibilityLabel={showConfirm ? "Hide confirmed password" : "Show confirmed password"}
                 style={styles.eyeBtn}
               >
                 <Ionicons
@@ -554,7 +558,7 @@ export default function AuthScreen() {
                 </View>
                 <Text variant="body" color="heading" style={styles.resetSentTitle}>Check your email</Text>
                 <Text variant="bodySmall" color="muted" style={styles.resetSentSubtext}>
-                  We've sent a password reset link to {resetEmail}
+                  We’ve sent a password reset link to {resetEmail}
                 </Text>
                 <TouchableOpacity
                   style={[styles.resetDoneBtn, { backgroundColor: colors.primary }]}
@@ -566,7 +570,7 @@ export default function AuthScreen() {
             ) : (
               <>
                 <Text variant="bodySmall" color="muted" style={styles.modalSubtext}>
-                  Enter your email address and we'll send you a link to reset your password.
+                  Enter your email address and we’ll send you a link to reset your password.
                 </Text>
 
                 {!!resetError && (

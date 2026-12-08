@@ -1,0 +1,20 @@
+appId: com.wordwise.app
+name: Guest can learn a word without an account
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- extendedWaitUntil:
+    visible: "Continue without an account"
+    timeout: 20000
+- tapOn: "Continue without an account"
+- runFlow: subflows/onboarding.yaml
+- runFlow: subflows/learn-a-word.yaml
+- tapOn:
+    id: "tab-profile"
+- assertVisible:
+    id: "stat-words"
+    text: "1"
+- scrollUntilVisible:
+    element: ".*Sign in to back up progress.*"
+- assertNotVisible:
+    id: "logout-button"

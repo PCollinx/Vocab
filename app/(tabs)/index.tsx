@@ -163,7 +163,7 @@ const CarouselCard = React.memo(
                 color="muted"
                 style={styles.definition}
               >
-                "{item.definition}"
+                “{item.definition}”
               </Text>
             </View>
 
@@ -188,7 +188,7 @@ const CarouselCard = React.memo(
                   color="muted"
                   style={styles.example}
                 >
-                  "{item.example}"
+                  “{item.example}”
                 </Text>
               </View>
             )}
@@ -252,6 +252,9 @@ const CarouselCard = React.memo(
                 ]}
                 onPress={onMarkLearned}
                 disabled={isLearned}
+                accessibilityRole="button"
+                accessibilityLabel={isLearned ? "Learned" : "Mark as Learned"}
+                accessibilityState={{ disabled: isLearned }}
               >
                 <Ionicons
                   name={
@@ -282,6 +285,7 @@ const CarouselCard = React.memo(
     );
   },
 );
+CarouselCard.displayName = "CarouselCard";
 
 // ─── Bonus Flashcard (loading state) ──────────────────────────────────────────
 
@@ -599,7 +603,7 @@ export default function HomeScreen() {
 
           <View style={styles.heroTextWrap}>
             <Text variant="h1" color="white" style={styles.heroTitle}>
-              Today's{" "}
+              Today’s{" "}
               <Text style={[styles.heroTitleAccent, { color: colors.streak }]}>
                 Words!
               </Text>
@@ -661,7 +665,7 @@ export default function HomeScreen() {
                 All caught up!
               </Text>
               <Text variant="body" color="muted" style={{ marginTop: spacing[2], textAlign: "center" }}>
-                You've learned {todayLearnedCount} words today. Come back tomorrow for more!
+                You’ve learned {todayLearnedCount} words today. Come back tomorrow for more!
               </Text>
             </View>
           </Card>
@@ -741,7 +745,7 @@ export default function HomeScreen() {
                 color="muted"
                 style={styles.quizSubtext}
               >
-                Test your brain in seconds — let's go
+                Test your brain in seconds — let’s go
               </Text>
             </View>
           </View>

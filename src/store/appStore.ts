@@ -230,6 +230,28 @@ const USER_DATA_RESET = {
   syncedUid: null,
 };
 
+export const PERSIST_VERSION = 2;
+
+/** Upgrades data saved by older app versions. Bump PERSIST_VERSION with each schema change. */
+export function migratePersistedState(persisted: any, version: number) {
+  if (!persisted) return persisted;
+  // v0 stored isDarkMode as a plain boolean defaulting to false, so "false"
+  // can't be told apart from "never chosen" — follow the system instead.
+  if (version < 1 && persisted.isDarkMode === false) {
+    persisted.isDarkMode = null;
+  }
+  if (version < 2) {
+    delete persisted.weeklyActivity;
+    if (Array.isArray(persisted.learnedWords)) {
+      persisted.learnedWords = persisted.learnedWords.map((w: WordProgress) => ({
+        ...w,
+        wordId: w.wordId.toLowerCase(),
+      }));
+    }
+  }
+  return persisted;
+}
+
 // userSync imports this store, so load it lazily to avoid a require cycle.
 const userSync = () => require('../services/userSync') as typeof import('../services/userSync');
 
@@ -818,24 +840,8 @@ export const useAppStore = create<AppState>()(
     {
       name: "wordwise-storage",
       storage: createJSONStorage(() => AsyncStorage),
-      version: 2,
-      migrate: (persisted: any, version) => {
-        if (version < 2 && persisted) {
-          delete persisted.weeklyActivity;
-          if (Array.isArray(persisted.learnedWords)) {
-            persisted.learnedWords = persisted.learnedWords.map((w: WordProgress) => ({
-              ...w,
-              wordId: w.wordId.toLowerCase(),
-            }));
-          }
-        }
-        // v0 stored isDarkMode as a plain boolean defaulting to false, so
-        // "false" can't be told apart from "never chosen" — follow the system.
-        if (version < 1 && persisted?.isDarkMode === false) {
-          persisted.isDarkMode = null;
-        }
-        return persisted;
-      },
+      version: PERSIST_VERSION,
+      migrate: migratePersistedState,
       onRehydrateStorage: () => (state) => {
         if (state) state.isLoading = false;
       },

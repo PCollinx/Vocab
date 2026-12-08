@@ -1,0 +1,83 @@
+appId: com.wordwise.app
+name: Progress survives logout and login (needs Firebase emulators)
+tags: [emulator]
+# Start the emulators (npx firebase emulators:start --project demo-wordwise --only auth,firestore)
+# and Metro with EXPO_PUBLIC_FIREBASE_EMULATOR=1 before running this flow.
+---
+- evalScript: ${output.email = 'e2e' + Date.now() + '@test.dev'}
+- runFlow: subflows/launch.yaml
+- extendedWaitUntil:
+    visible: "Sign Up"
+    timeout: 20000
+- tapOn: "Sign Up"
+- tapOn: "Full name"
+- inputText: "Maestro Tester"
+- tapOn: "Email address"
+- inputText: ${output.email}
+- tapOn: "Age"
+- inputText: "30"
+- tapOn: "WordWise"   # number pad has no return key
+# Secure fields can drop automated keystrokes on iOS, so reveal them first.
+- tapOn: "Show password"
+- tapOn: "Password"
+- inputText: "secret123"
+- tapOn: "WordWise"
+- tapOn: "Show confirmed password"
+- tapOn: "Confirm password"
+- inputText: "secret123"
+- tapOn: "WordWise"   # dismiss the keyboard
+- tapOn: "Create Account"
+- extendedWaitUntil:
+    visible: '(Save Password\?|Next)'
+    timeout: 20000
+- runFlow: subflows/dismiss-save-password.yaml
+- runFlow: subflows/onboarding.yaml
+- runFlow: subflows/learn-a-word.yaml
+
+# Log out: the device is wiped.
+- tapOn:
+    id: "tab-profile"
+- scrollUntilVisible:
+    element:
+      id: "logout-button"
+    centerElement: true
+- tapOn:
+    id: "logout-button"
+- extendedWaitUntil:
+    visible: 'Are you sure you want to log out\?'
+    timeout: 5000
+- tapOn:   # the alert's confirm button
+    text: "Log Out"
+    rightOf: "Cancel"
+    below: 'Are you sure you want to log out\?'
+- extendedWaitUntil:
+    visible: "Continue without an account"
+    timeout: 15000
+
+# Log back in: progress comes back from the cloud.
+- tapOn: "Email address"
+- inputText: ${output.email}
+- tapOn: "Show password"
+- tapOn: "Password"
+- inputText: "secret123"
+- tapOn: "WordWise"   # dismiss the keyboard
+- tapOn:
+    text: "Log In"
+    index: 1
+- extendedWaitUntil:
+    visible: '(Save Password\?|Profile)'
+    timeout: 20000
+- runFlow: subflows/dismiss-save-password.yaml
+- extendedWaitUntil:
+    visible:
+      id: "tab-profile"
+    timeout: 20000
+- tapOn:
+    id: "tab-profile"
+- assertVisible:
+    id: "stat-words"
+    text: "1"
+- scrollUntilVisible:
+    element:
+      id: "logout-button"
+    centerElement: true

@@ -32,10 +32,10 @@ export interface DictionaryAPIResponse {
 // All meanings returned by the dictionary API for a word
 export interface WordMeaning {
   partOfSpeech: string;
-  definitions: Array<{
+  definitions: {
     definition: string;
     example?: string;
-  }>;
+  }[];
   synonyms: string[];
   antonyms: string[];
 }

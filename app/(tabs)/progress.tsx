@@ -1,6 +1,6 @@
 import { View, StyleSheet, ScrollView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Container, Text, Card, ProgressBar, ScreenHeader } from "../../src/components";
+import { Container, Text, Card, ScreenHeader } from "../../src/components";
 import { blue, spacing, borderRadius } from "../../src/constants";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useAppStore } from "../../src/store/appStore";
