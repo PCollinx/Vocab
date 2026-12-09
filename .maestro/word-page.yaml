@@ -1,0 +1,43 @@
+appId: com.wordwise.app
+name: Word page opens from links, Saved and synonyms
+tags: [smoke]
+---
+- runFlow: subflows/launch.yaml
+- extendedWaitUntil:
+    visible: "Continue without an account"
+    timeout: 20000
+- tapOn: "Continue without an account"
+- runFlow: subflows/onboarding.yaml
+- extendedWaitUntil:
+    visible: "Mark as Learned"
+    timeout: 30000
+- openLink: wordwise:///word/happy
+- extendedWaitUntil:
+    visible: "I know this word"
+    timeout: 20000
+- tapOn: "Save word"
+- assertVisible: "Remove from saved"
+- tapOn: "I know this word"
+- assertVisible: "Learned"
+- scrollUntilVisible:
+    element: "Open cheerful"
+- assertNotVisible: "Open orgasmic"
+- tapOn: "Open cheerful"
+- extendedWaitUntil:
+    visible: "I know this word"
+    timeout: 20000
+- tapOn: "Back"
+- assertVisible: "Remove from saved"
+- tapOn: "Back"
+- tapOn:
+    id: "tab-bookmarks"
+- tapOn: ".*[Hh]appy.*"
+- extendedWaitUntil:
+    visible: "Remove from saved"
+    timeout: 10000
+- openLink: wordwise:///nowhere/at-all
+- extendedWaitUntil:
+    visible: "This page wandered off"
+    timeout: 10000
+- tapOn: "Back to today’s words"
+- assertVisible: "Mark as Learned"

@@ -39,8 +39,8 @@ export default function BookmarksScreen() {
     [learnedWords],
   );
 
-  const openWord = (id: string) => {
-    router.push(`/word/${id}`);
+  const openWord = (word: string) => {
+    router.push(`/word/${encodeURIComponent(word.toLowerCase())}`);
   };
 
   return (
@@ -95,7 +95,7 @@ export default function BookmarksScreen() {
               </Text>
               <Text variant="bodySmall" color="muted" style={styles.emptySubtext}>
                 {bookmarkedWords.length === 0
-                  ? "Save words from Home and Word Details to find them here."
+                  ? "Tap the bookmark on any word to keep it here."
                   : "Try searching by word, definition, or category."}
               </Text>
               {bookmarkedWords.length === 0 && (
@@ -118,7 +118,7 @@ export default function BookmarksScreen() {
                   key={word.id}
                   style={[styles.wordCard, { backgroundColor: colors.surface }]}
                   activeOpacity={0.85}
-                  onPress={() => openWord(word.id)}
+                  onPress={() => openWord(word.word)}
                 >
                   <View style={styles.wordTopRow}>
                     <Text variant="h4" color="heading" style={styles.wordTitle}>

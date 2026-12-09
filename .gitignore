@@ -43,3 +43,6 @@ sentry.properties
 
 # firebase emulators
 *-debug.log
+
+# impeccable design tooling (critique snapshots, mockups, local config)
+.impeccable/

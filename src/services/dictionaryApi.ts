@@ -7,6 +7,7 @@
 import { Word, WordMeaning, DictionaryAPIResponse, WordCategory } from '../types';
 import { getFallbackWord } from '../data/fallbackWords';
 import { getCachedWord, cacheWordRemotely } from './wordCache';
+import { withCleanRelated } from '../utils/wordFilter';
 
 const API_BASE_URL = 'https://api.dictionaryapi.dev/api/v2/entries/en';
 
@@ -58,6 +59,12 @@ async function fetchWordFromAPI(
     return await response.json() as DictionaryAPIResponse[];
   } catch (error) {
     clearTimeout(timeoutId);
+    // iOS cancels a request that overlaps others to the same host; that isn't
+    // our timeout, so give it one more go before counting it as a failure.
+    if (!controller.signal.aborted && attempt < 1) {
+      await new Promise(r => setTimeout(r, 600));
+      return fetchWordFromAPI(word, attempt + 1);
+    }
     consecutiveNetworkFailures += 1;
     if (consecutiveNetworkFailures >= CIRCUIT_TRIP_THRESHOLD) {
       circuitOpenUntil = Date.now() + CIRCUIT_COOLDOWN_MS;
@@ -152,7 +159,7 @@ export async function getWord(
   difficulty?: 'easy' | 'medium' | 'hard'
 ): Promise<Word | null> {
   const cacheKey = word.toLowerCase();
-  const applyOverrides = (base: Word): Word => ({
+  const applyOverrides = (base: Word): Word => withCleanRelated({
     ...base,
     ...(category && { category }),
     ...(difficulty && { difficulty }),
@@ -173,7 +180,7 @@ export async function getWord(
     return getFallbackWord(word, category, difficulty);
   }
 
-  const result = transformAPIResponse(apiResponse[0], category, difficulty);
+  const result = withCleanRelated(transformAPIResponse(apiResponse[0], category, difficulty));
   wordCache.set(cacheKey, result);
   cacheWordRemotely(cacheKey, result);
   return result;

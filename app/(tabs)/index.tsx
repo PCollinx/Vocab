@@ -30,6 +30,7 @@ import { useTheme } from "../../src/context/ThemeContext";
 import { localDateKey } from "../../src/utils/date";
 import { useAppStore } from "../../src/store/appStore";
 import { Word } from "../../src/types";
+import { cleanRelated } from "../../src/utils/wordFilter";
 import { randomBonusCard } from "../../src/data/bonusFlashcards";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
@@ -193,7 +194,7 @@ const CarouselCard = React.memo(
               </View>
             )}
 
-            {item.synonyms && item.synonyms.length > 0 && (
+            {cleanRelated(item.synonyms).length > 0 && (
               <View style={styles.meaningSection}>
                 <View style={styles.sectionLabelRow}>
                   <Ionicons name="swap-horizontal" size={16} color={colors.correct} />
@@ -202,14 +203,14 @@ const CarouselCard = React.memo(
                   </Text>
                 </View>
                 <View style={styles.tagContainer}>
-                  {item.synonyms.slice(0, 6).map((synonym) => (
+                  {cleanRelated(item.synonyms).slice(0, 6).map((synonym) => (
                     <Badge key={synonym} label={synonym} variant="correct" />
                   ))}
                 </View>
               </View>
             )}
 
-            {item.antonyms && item.antonyms.length > 0 && (
+            {cleanRelated(item.antonyms).length > 0 && (
               <View style={styles.meaningSection}>
                 <View style={styles.sectionLabelRow}>
                   <Ionicons name="code" size={16} color={colors.accent} />
@@ -218,7 +219,7 @@ const CarouselCard = React.memo(
                   </Text>
                 </View>
                 <View style={styles.tagContainer}>
-                  {item.antonyms.slice(0, 6).map((antonym) => (
+                  {cleanRelated(item.antonyms).slice(0, 6).map((antonym) => (
                     <Badge key={antonym} label={antonym} variant="accent" />
                   ))}
                 </View>

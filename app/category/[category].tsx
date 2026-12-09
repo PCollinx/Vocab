@@ -179,12 +179,12 @@ export default function CategoryScreen() {
           ) : (
             words.map((word, index) => {
               const curatedWord = categoryWords.find(w => w.word === word.word);
-              const isBookmarked = isWordBookmarked(word.word);
+              const isBookmarked = isWordBookmarked(word.id);
 
               return (
                 <TouchableOpacity
                   key={word.word}
-                  onPress={() => router.push(`/word/${word.word}`)}
+                  onPress={() => router.push(`/word/${encodeURIComponent(word.word.toLowerCase())}`)}
                   activeOpacity={0.7}
                 >
                   <Card style={[styles.wordCard, index === 0 && styles.firstCard]}>
