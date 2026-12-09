@@ -1,4 +1,6 @@
 appId: com.wordwise.app
+env:
+  REMINDER_CHOICE: Not now
 ---
 - extendedWaitUntil:
     visible: "Next"
@@ -6,4 +8,6 @@ appId: com.wordwise.app
 - tapOn: "Next"
 - tapOn: "Next"
 - tapOn: "Next"
-- tapOn: "Start Learning"
+- tapOn: "Next"
+- assertVisible: "words arrive?"
+- tapOn: ${REMINDER_CHOICE}

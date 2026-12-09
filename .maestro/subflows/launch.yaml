@@ -7,12 +7,6 @@ appId: com.wordwise.app
     permissions:
       notifications: allow
 - openLink: wordwise://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081
-# The notification pre-prompt is a modal, which hides the screen below from Maestro.
 - extendedWaitUntil:
-    visible: "(Not Now|Expand your vocabulary, one word at a time)"
+    visible: "Expand your vocabulary, one word at a time"
     timeout: 90000
-- runFlow:
-    when:
-      visible: "Not Now"
-    commands:
-      - tapOn: "Not Now"

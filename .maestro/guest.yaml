@@ -7,7 +7,10 @@ tags: [smoke]
     visible: "Continue without an account"
     timeout: 20000
 - tapOn: "Continue without an account"
-- runFlow: subflows/onboarding.yaml
+- runFlow:
+    file: subflows/onboarding.yaml
+    env:
+      REMINDER_CHOICE: "Remind me at 8:00 AM"
 - runFlow: subflows/learn-a-word.yaml
 - tapOn:
     id: "tab-profile"

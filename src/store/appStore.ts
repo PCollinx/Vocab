@@ -196,7 +196,7 @@ const initialState = {
   isSearching: false,  userAvatar: null,
   userBio: 'Vocabulary enthusiast',
   dailyGoal: 5,
-  reminderEnabled: true,
+  reminderEnabled: false, // off until the person opts in (onboarding or Profile)
   reminderTime: '09:00',
   notificationInterval: 2,
   notificationHistory: [],

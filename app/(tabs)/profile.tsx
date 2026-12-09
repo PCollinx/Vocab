@@ -12,6 +12,7 @@ import {
   Alert,
   TextInput,
   KeyboardAvoidingView,
+  Linking,
   Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -28,6 +29,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   scheduleWordReminders,
   cancelAllNotifications,
+  requestNotificationPermission,
 } from "../../src/services/notificationService";
 import type { Colors } from "../../src/constants/colors";
 
@@ -254,6 +256,19 @@ export default function ProfileScreen() {
       color: colors.correct,
     },
   ];
+
+  const toggleReminders = async (on: boolean) => {
+    if (!on) return setReminderEnabled(false);
+    if (await requestNotificationPermission()) return setReminderEnabled(true);
+    Alert.alert(
+      "Notifications are off",
+      "Allow notifications for WordWise in Settings to get your daily word reminders.",
+      [
+        { text: "Cancel", style: "cancel" },
+        { text: "Open Settings", onPress: () => Linking.openSettings() },
+      ],
+    );
+  };
 
   const scheduleNotifications = async () => {
     if (dailyWords.length === 0) return;
@@ -587,7 +602,7 @@ export default function ProfileScreen() {
               </View>
               <Switch
                 value={reminderEnabled}
-                onValueChange={setReminderEnabled}
+                onValueChange={toggleReminders}
                 trackColor={{
                   false: colors.border,
                   true: colors.primaryLight,

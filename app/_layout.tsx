@@ -4,7 +4,6 @@
  */
 
 import { useEffect, useRef } from 'react';
-import { Alert } from 'react-native';
 import { Stack, useRouter, useRootNavigationState } from 'expo-router';
 import { initSentry } from '../src/services/sentry';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -17,7 +16,6 @@ import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
 import { ErrorBoundary } from '../src/components';
 import {
   getNotificationPermissionStatus,
-  requestNotificationPermission,
   setupNotificationHandlers,
 } from '../src/services/notificationService';
 
@@ -74,25 +72,19 @@ export default function RootLayout() {
     loadUserData();
 
     try {
-      getNotificationPermissionStatus().then(status => {
-        if (status === 'undetermined') {
-          Alert.alert(
-            'Stay on Track 🔔',
-            'WordWise can send you daily word reminders to help build your vocabulary streak. You can change this anytime in Settings.',
-            [
-              { text: 'Not Now', style: 'cancel' },
-              {
-                text: 'Allow Notifications',
-                onPress: () => requestNotificationPermission().catch(error => {
-                  if (__DEV__) console.error('Error requesting notification permissions:', error);
-                }),
-              },
-            ]
-          );
+      // Reminders are offered once, in onboarding (or from Profile). Here we only
+      // make sure the setting matches reality: if permission was revoked in
+      // Settings, show reminders as off rather than silently never firing.
+      // Wait for saved settings to load first, or they would overwrite the fix.
+      const syncReminderSetting = () => getNotificationPermissionStatus().then(status => {
+        if (status && status !== 'granted' && useAppStore.getState().reminderEnabled) {
+          useAppStore.getState().setReminderEnabled(false);
         }
       }).catch(error => {
         if (__DEV__) console.error('Error checking notification permission status:', error);
       });
+      if (useAppStore.persist.hasHydrated()) syncReminderSetting();
+      else useAppStore.persist.onFinishHydration(syncReminderSetting);
 
       cleanupNotifications.current = setupNotificationHandlers(
         (response) => {
