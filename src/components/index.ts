@@ -8,3 +8,4 @@ export { Badge } from "./Badge";
 export { ProgressBar } from "./ProgressBar";
 export { ScreenHeader } from "./ScreenHeader";
 export { AnimatedTabBar } from "./AnimatedTabBar";
+export { GoalRing } from "./GoalRing";

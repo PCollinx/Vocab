@@ -1,83 +1,58 @@
+import { useMemo } from "react";
 import { View, StyleSheet, ScrollView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Container, Text, Card, ScreenHeader } from "../../src/components";
-import { blue, spacing, borderRadius } from "../../src/constants";
+import { Container, Text, Card, ScreenHeader, GoalRing } from "../../src/components";
+import { amber, blue, green, spacing, borderRadius } from "../../src/constants";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useAppStore } from "../../src/store/appStore";
-import { WordProgress } from "../../src/types";
+import { localDateKey } from "../../src/utils/date";
+import {
+  countsByDay,
+  currentWeekKeys,
+  dayStatus,
+  monthCells,
+  DayStatus,
+} from "../../src/utils/progressStats";
 
-const weekDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const WEEK_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 
-const getWeekStart = (date: Date = new Date()) => {
-  const d = new Date(date);
-  const day = d.getDay();
-  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-  d.setDate(diff);
-  d.setHours(0, 0, 0, 0);
-  return d;
-};
-
-const getWeeklyWordCounts = (learnedWords: WordProgress[]) => {
-  const counts = [0, 0, 0, 0, 0, 0, 0];
-  const weekStart = getWeekStart();
-  learnedWords.forEach((word) => {
-    const reviewedDate = new Date(word.lastReviewed);
-    if (reviewedDate >= weekStart) {
-      const dayOfWeek = reviewedDate.getDay();
-      const dayIndex = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-      counts[dayIndex]++;
-    }
-  });
-  return counts;
-};
-
-const getLastLearnedDate = (learnedWords: WordProgress[]) => {
-  if (learnedWords.length === 0) return null;
-  const sortedByDate = [...learnedWords].sort(
-    (a, b) => new Date(b.lastReviewed).getTime() - new Date(a.lastReviewed).getTime(),
-  );
-  return new Date(sortedByDate[0].lastReviewed);
-};
-
-const getFourWeeksWordCounts = (learnedWords: WordProgress[]) => {
-  const weeks = [
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0],
-  ];
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  learnedWords.forEach((word) => {
-    const reviewedDate = new Date(word.lastReviewed);
-    reviewedDate.setHours(0, 0, 0, 0);
-    const daysAgo = Math.floor(
-      (today.getTime() - reviewedDate.getTime()) / (1000 * 60 * 60 * 24),
-    );
-    if (daysAgo >= 0 && daysAgo < 28) {
-      const weekIndex = Math.floor(daysAgo / 7);
-      const dayOfWeek = reviewedDate.getDay();
-      const dayIndex = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-      weeks[3 - weekIndex][dayIndex]++;
-    }
-  });
-  return weeks;
-};
+function headline(count: number, goal: number) {
+  const remaining = goal - count;
+  if (remaining > 0) return `${remaining} more ${remaining === 1 ? "word" : "words"} to hit today’s goal`;
+  return count > goal ? `Goal smashed: ${count} words today` : "Daily goal met!";
+}
 
 export default function ProgressScreen() {
   const { colors } = useTheme();
-  const { currentStreak, longestStreak, totalWordsLearned, learnedWords } = useAppStore();
+  const { currentStreak, longestStreak, totalWordsLearned, learnedWords, dailyGoal } = useAppStore();
 
-  const today = new Date().toLocaleDateString("en-US", {
-    month: "long", day: "numeric", year: "numeric",
-  });
+  const now = new Date();
+  const todayKey = localDateKey(now);
+  const goal = Math.max(1, dailyGoal);
+  const counts = useMemo(() => countsByDay(learnedWords), [learnedWords]);
+  const countOn = (key: string) => counts.get(key) ?? 0;
 
-  const weeklyWordCounts = getWeeklyWordCounts(learnedWords);
-  const lastLearnedDate = getLastLearnedDate(learnedWords);
-  const lastLearnedDay = lastLearnedDate
-    ? lastLearnedDate.getDate().toString()
-    : new Date().getDate().toString();
-  const fourWeeksData = getFourWeeksWordCounts(learnedWords);
+  const todayCount = countOn(todayKey);
+  const weekKeys = currentWeekKeys(now);
+  const weekTotal = weekKeys.reduce((sum, key) => sum + countOn(key), 0);
+  const cells = monthCells(now);
+  const monthName = now.toLocaleDateString("en-US", { month: "long" });
+  const todayLabel = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+
+  const dotStyle = (key: string) => {
+    const status = dayStatus(key, todayKey, countOn(key), goal);
+    if (status === "goal") return styles.dotMet;
+    if (key === todayKey) return styles.dotToday;
+    if (status === "future") return styles.dotFuture;
+    return status === "some" ? styles.dotSome : styles.dotNone;
+  };
+
+  const cellColors: Record<DayStatus, { bg: string; fg: string }> = {
+    goal: { bg: green[600], fg: "#FFFFFF" },
+    some: { bg: blue[100], fg: blue[800] },
+    none: { bg: "transparent", fg: colors.textBody }, // no shaming for quiet days
+    future: { bg: "transparent", fg: colors.textBody },
+  };
 
   return (
     <Container>
@@ -94,128 +69,165 @@ export default function ProgressScreen() {
           count={totalWordsLearned}
           countLabel="learned"
         >
-          <Text variant="caption" color="muted">{today}</Text>
+          <Text variant="caption" color="muted">{todayLabel}</Text>
         </ScreenHeader>
 
-        {/* Stats Grid */}
-        <View style={styles.statsGrid}>
-          <Card style={[styles.statCard, { backgroundColor: colors.primaryLight }]}>
-            <Ionicons name="book" size={28} color={colors.primary} />
-            <Text variant="h2" color="heading">{totalWordsLearned}</Text>
-            <Text variant="caption" color="muted">Total Learned</Text>
-          </Card>
-
-          <Card style={[styles.statCard, { backgroundColor: colors.streakLight }]}>
-            <Ionicons name="flame" size={28} color={colors.streak} />
-            <Text variant="h2" color="heading">{currentStreak}</Text>
-            <Text variant="caption" color="muted">Current Streak</Text>
-          </Card>
-
-          <Card style={[styles.statCard, { backgroundColor: colors.correctLight }]}>
-            <Ionicons name="trophy" size={28} color={colors.correct} />
-            <Text variant="h2" color="heading">{longestStreak}</Text>
-            <Text variant="caption" color="muted">Longest Streak</Text>
-          </Card>
-
-          <Card style={[styles.statCard, { backgroundColor: colors.accentLight }]}>
-            <Ionicons name="calendar" size={28} color={colors.accent} />
-            <Text variant="h2" color="heading">{lastLearnedDay}</Text>
-            <Text variant="caption" color="muted">Last Learned</Text>
-          </Card>
-        </View>
-
-        {/* Weekly Progress */}
-        <Card style={styles.weeklyCard}>
-          <View style={styles.weeklyHeader}>
-            <Text variant="h4" color="heading">Weekly Progress</Text>
-            <Text variant="caption" color="muted">Goal: 5 words/day</Text>
+        {/* Today: goal ring, streak and this week */}
+        <View style={styles.hero}>
+          <View style={styles.heroTop}>
+            <GoalRing
+              progress={todayCount / goal}
+              color="#FFFFFF"
+              trackColor="rgba(255,255,255,0.22)"
+              accessibilityLabel={`${todayCount} of ${goal} words learned today`}
+            >
+              <Text style={styles.ringValue}>{todayCount}/{goal}</Text>
+              <Text style={styles.ringLabel}>today</Text>
+            </GoalRing>
+            <View style={styles.heroText}>
+              <Text style={styles.heroTitle} accessibilityRole="header">
+                {headline(todayCount, goal)}
+              </Text>
+              <View style={styles.streakRow}>
+                <Ionicons name="flame" size={18} color={amber[100]} />
+                <Text style={styles.streakText}>
+                  {currentStreak > 0 ? `${currentStreak}-day streak` : "Learn a word to start a streak"}
+                </Text>
+              </View>
+            </View>
           </View>
 
-          <View style={styles.chartContainer}>
-            {weeklyWordCounts.map((value, index) => {
-              const maxValue = 25;
-              const percentage = Math.min((value / maxValue) * 100, 100);
-              const isMetGoal = value >= 5;
-
+          <View style={styles.weekRow}>
+            {weekKeys.map((key, i) => {
+              const met = dayStatus(key, todayKey, countOn(key), goal) === "goal";
               return (
-                <View key={index} style={styles.barContainer}>
-                  <View style={[styles.barBackground, { backgroundColor: colors.border }]}>
-                    <View
-                      style={[
-                        styles.bar,
-                        { height: `${percentage}%`, backgroundColor: isMetGoal ? colors.correct : colors.primary },
-                      ]}
-                    />
+                <View key={key} style={styles.weekDay}>
+                  <View style={[styles.dot, dotStyle(key)]}>
+                    {met && <Ionicons name="checkmark" size={18} color={blue[600]} />}
                   </View>
-                  <Text variant="caption" color="muted" style={styles.barValue}>{value}</Text>
-                  <Text variant="caption" color="muted" style={styles.dayLabel}>{weekDays[index]}</Text>
+                  <Text style={styles.weekLetter}>{WEEK_LETTERS[i]}</Text>
                 </View>
               );
             })}
           </View>
-        </Card>
+        </View>
 
-        {/* Learning Consistency */}
+        {/* Totals */}
+        <View style={styles.tiles}>
+          {[
+            { value: weekTotal, label: "This week" },
+            { value: totalWordsLearned, label: "All time" },
+            { value: longestStreak, label: "Best streak" },
+          ].map((tile) => (
+            <Card key={tile.label} style={styles.tile}>
+              <Text style={[styles.tileValue, { color: colors.textHeading }]}>{tile.value}</Text>
+              <Text style={[styles.tileLabel, { color: colors.textBody }]}>{tile.label}</Text>
+            </Card>
+          ))}
+        </View>
+
+        {/* This month against the daily goal */}
         <Card>
-          <View style={styles.consistencyHeader}>
-            <Text variant="h4" color="heading">Learning Consistency</Text>
-            <View style={styles.legendContainer}>
-              <Text variant="caption" color="muted">Less</Text>
-              <View style={styles.legendColors}>
-                {[colors.primaryLight, blue[100], blue[200], colors.primary].map((color, i) => (
-                  <View key={i} style={[styles.legendBox, { backgroundColor: color }]} />
-                ))}
-              </View>
-              <Text variant="caption" color="muted">More</Text>
+          <Text variant="h4" color="heading" style={styles.monthTitle}>{monthName}</Text>
+          <View style={styles.calendar}>
+            {WEEK_LETTERS.map((letter, i) => (
+              <Text key={`h${i}`} style={[styles.calendarHead, { color: colors.textBody }]}>{letter}</Text>
+            ))}
+            {cells.map((cell, i) => {
+              if (!cell) return <View key={`pad${i}`} style={styles.calendarCell} />;
+              const count = countOn(cell.key);
+              const status = dayStatus(cell.key, todayKey, count, goal);
+              const isToday = cell.key === todayKey;
+              const { bg, fg } = isToday && status !== "goal" ? cellColors.some : cellColors[status];
+              return (
+                <View
+                  key={cell.key}
+                  style={[
+                    styles.calendarCell,
+                    { backgroundColor: bg },
+                    isToday && status !== "goal" && styles.calendarToday,
+                  ]}
+                  accessible
+                  accessibilityLabel={`${monthName} ${cell.day}${isToday ? ", today" : ""}: ${count} ${count === 1 ? "word" : "words"}${status === "goal" ? ", goal met" : ""}`}
+                >
+                  <Text style={[styles.calendarDay, { color: fg }]}>{cell.day}</Text>
+                </View>
+              );
+            })}
+          </View>
+          <View style={styles.legend}>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendSwatch, { backgroundColor: green[600] }]} />
+              <Text variant="caption" style={{ color: colors.textBody }}>Goal met</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendSwatch, { backgroundColor: blue[100] }]} />
+              <Text variant="caption" style={{ color: colors.textBody }}>Learned some</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendSwatch, styles.calendarToday]} />
+              <Text variant="caption" style={{ color: colors.textBody }}>Today</Text>
             </View>
           </View>
-
-          <View style={styles.heatmapContainer}>
-            {weekDays.map((day, dayIndex) => (
-              <View key={day} style={styles.heatmapRow}>
-                <Text variant="caption" color="muted" style={styles.heatmapDayLabel}>{day}</Text>
-                {fourWeeksData.map((week, weekIndex) => {
-                  const value = week[dayIndex];
-                  let bgColor: string = colors.primaryLight;
-                  if (value >= 15) bgColor = colors.primary;
-                  else if (value >= 10) bgColor = blue[200];
-                  else if (value >= 5) bgColor = blue[100];
-
-                  return (
-                    <View key={weekIndex} style={[styles.heatmapCell, { backgroundColor: bgColor }]} />
-                  );
-                })}
-              </View>
-            ))}
-          </View>
         </Card>
-
-        <View style={styles.bottomSpacer} />
       </ScrollView>
     </Container>
   );
 }
 
+const DOT = 34;
+
 const styles = StyleSheet.create({
   scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 20 },
-  statsGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing[3], marginBottom: spacing[4] },
-  statCard: { width: "47%", alignItems: "center", paddingVertical: spacing[4] },
-  weeklyCard: { marginBottom: spacing[4] },
-  weeklyHeader: { marginBottom: spacing[4] },
-  chartContainer: { flexDirection: "row", justifyContent: "space-between", height: 150, paddingTop: spacing[2] },
-  barContainer: { flex: 1, alignItems: "center" },
-  barBackground: { flex: 1, width: 24, borderRadius: borderRadius.md, justifyContent: "flex-end", overflow: "hidden" },
-  bar: { width: "100%", borderRadius: borderRadius.md },
-  barValue: { marginTop: spacing[1], fontWeight: "600" },
-  dayLabel: { marginTop: spacing[2] },
-  consistencyHeader: { marginBottom: spacing[4] },
-  legendContainer: { flexDirection: "row", alignItems: "center", gap: spacing[2] },
-  legendColors: { flexDirection: "row", gap: spacing[1] },
-  legendBox: { width: 16, height: 16, borderRadius: borderRadius.sm },
-  heatmapContainer: { gap: spacing[2] },
-  heatmapRow: { flexDirection: "row", alignItems: "center", gap: spacing[2] },
-  heatmapDayLabel: { width: 32 },
-  heatmapCell: { flex: 1, height: 32, borderRadius: borderRadius.md },
-  bottomSpacer: { height: 0 },
+  scrollContent: { paddingBottom: 20, gap: spacing[4] },
+
+  hero: {
+    backgroundColor: blue[600],
+    borderRadius: borderRadius["2xl"],
+    padding: spacing[5],
+    gap: spacing[5],
+    marginBottom: 5,
+    shadowColor: blue[800],
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+  },
+  heroTop: { flexDirection: "row", alignItems: "center", gap: spacing[5] },
+  ringValue: { color: "#FFFFFF", fontSize: 28, fontWeight: "800", lineHeight: 32 },
+  ringLabel: { color: "#FFFFFF", fontSize: 13, fontWeight: "700" },
+  heroText: { flex: 1, gap: spacing[2] },
+  heroTitle: { color: "#FFFFFF", fontSize: 21, fontWeight: "800", lineHeight: 26 },
+  streakRow: { flexDirection: "row", alignItems: "center", gap: spacing[1] },
+  streakText: { color: "#FFFFFF", fontSize: 15, fontWeight: "700", flexShrink: 1 },
+
+  weekRow: { flexDirection: "row", justifyContent: "space-between" },
+  weekDay: { alignItems: "center", gap: spacing[1] },
+  weekLetter: { color: "#FFFFFF", fontSize: 13, fontWeight: "700" },
+  dot: { width: DOT, height: DOT, borderRadius: DOT / 2, alignItems: "center", justifyContent: "center" },
+  dotMet: { backgroundColor: "#FFFFFF" },
+  dotToday: { backgroundColor: "rgba(255,255,255,0.35)", borderWidth: 3, borderColor: "#FFFFFF" },
+  dotSome: { backgroundColor: "rgba(255,255,255,0.35)" },
+  dotNone: { borderWidth: 2, borderColor: "rgba(255,255,255,0.5)" },
+  dotFuture: { borderWidth: 2, borderColor: "rgba(255,255,255,0.5)", borderStyle: "dashed" },
+
+  tiles: { flexDirection: "row", gap: spacing[3] },
+  tile: { flex: 1, gap: 2 },
+  tileValue: { fontSize: 26, fontWeight: "800" },
+  tileLabel: { fontSize: 13, fontWeight: "700" },
+
+  monthTitle: { marginBottom: spacing[3] },
+  calendar: { flexDirection: "row", flexWrap: "wrap", rowGap: 6 },
+  calendarHead: { width: `${100 / 7}%`, textAlign: "center", fontSize: 12, fontWeight: "700", marginBottom: 2 },
+  calendarCell: {
+    width: `${100 / 7}%`,
+    height: 38,
+    borderRadius: 19,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  calendarToday: { borderWidth: 2, borderColor: blue[600], backgroundColor: blue[100] },
+  calendarDay: { fontSize: 14, fontWeight: "700" },
+  legend: { flexDirection: "row", flexWrap: "wrap", gap: spacing[4], marginTop: spacing[4] },
+  legendItem: { flexDirection: "row", alignItems: "center", gap: spacing[2] },
+  legendSwatch: { width: 14, height: 14, borderRadius: 7 },
 });

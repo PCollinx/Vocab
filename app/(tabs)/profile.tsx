@@ -430,10 +430,8 @@ export default function ProfileScreen() {
             </View>
             <View style={styles.statDivider} />
             <View style={styles.statItem}>
-              <Text style={styles.statNum}>
-                {Math.floor(totalWordsLearned * 0.85)}
-              </Text>
-              <Text style={styles.statLabel}>Mastered</Text>
+              <Text style={styles.statNum}>{longestStreak}</Text>
+              <Text style={styles.statLabel}>Best streak</Text>
             </View>
           </View>
         </View>
@@ -660,6 +658,7 @@ export default function ProfileScreen() {
                 onPress={() => router.push("/auth")}
                 iconBg={iconBg}
                 colors={colors}
+                last={!__DEV__}
               />
             ) : (
               <MenuRow
@@ -670,14 +669,17 @@ export default function ProfileScreen() {
                 colors={colors}
               />
             )}
-            <MenuRow
-              icon="refresh-outline"
-              label="Reset Onboarding"
-              onPress={resetOnboarding}
-              iconBg={iconBg}
-              colors={colors}
-              last={isGuest}
-            />
+            {/* Testing aid only: never shown in store builds */}
+            {__DEV__ && (
+              <MenuRow
+                icon="refresh-outline"
+                label="Reset Onboarding"
+                onPress={resetOnboarding}
+                iconBg={iconBg}
+                colors={colors}
+                last={isGuest}
+              />
+            )}
             {!isGuest && (
             <>
             <TouchableOpacity

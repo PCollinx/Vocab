@@ -1,0 +1,48 @@
+import { WordProgress } from '../types';
+import { localDateKey } from './date';
+
+/** Words learned (or last practised) per local day, keyed YYYY-MM-DD. */
+export function countsByDay(learnedWords: WordProgress[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const w of learnedWords) {
+    const key = localDateKey(new Date(w.lastReviewed));
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
+}
+
+/** Monday-first weekday index: Mon = 0 … Sun = 6. */
+const mondayIndex = (date: Date) => (date.getDay() + 6) % 7;
+
+/** The seven local day keys of the Monday-to-Sunday week containing `today`. */
+export function currentWeekKeys(today: Date = new Date()): string[] {
+  const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - mondayIndex(today));
+  return Array.from({ length: 7 }, (_, i) =>
+    localDateKey(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i)),
+  );
+}
+
+/**
+ * Cells for a Monday-first month calendar: `null` pads the days before the
+ * 1st, then one entry per day of the month.
+ */
+export function monthCells(today: Date = new Date()): ({ key: string; day: number } | null)[] {
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const first = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells: ({ key: string; day: number } | null)[] = Array(mondayIndex(first)).fill(null);
+  for (let day = 1; day <= daysInMonth; day++) {
+    cells.push({ key: localDateKey(new Date(year, month, day)), day });
+  }
+  return cells;
+}
+
+export type DayStatus = 'goal' | 'some' | 'none' | 'future';
+
+/** How a day went against the daily goal. */
+export function dayStatus(key: string, todayKey: string, count: number, goal: number): DayStatus {
+  if (key > todayKey) return 'future';
+  if (count >= Math.max(1, goal)) return 'goal';
+  return count > 0 ? 'some' : 'none';
+}
