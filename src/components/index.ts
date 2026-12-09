@@ -9,3 +9,5 @@ export { ProgressBar } from "./ProgressBar";
 export { ScreenHeader } from "./ScreenHeader";
 export { AnimatedTabBar } from "./AnimatedTabBar";
 export { GoalRing } from "./GoalRing";
+export { WeekDots } from "./WeekDots";
+export { GoalCelebration } from "./GoalCelebration";

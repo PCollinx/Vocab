@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { View, StyleSheet, ScrollView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { Container, Text, Card, ScreenHeader, GoalRing } from "../../src/components";
+import { Container, Text, Card, ScreenHeader, GoalRing, WeekDots } from "../../src/components";
 import { amber, blue, green, spacing, borderRadius } from "../../src/constants";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useAppStore } from "../../src/store/appStore";
@@ -10,17 +10,12 @@ import {
   countsByDay,
   currentWeekKeys,
   dayStatus,
+  goalHeadline,
   monthCells,
   DayStatus,
 } from "../../src/utils/progressStats";
 
 const WEEK_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
-
-function headline(count: number, goal: number) {
-  const remaining = goal - count;
-  if (remaining > 0) return `${remaining} more ${remaining === 1 ? "word" : "words"} to hit today’s goal`;
-  return count > goal ? `Goal smashed: ${count} words today` : "Daily goal met!";
-}
 
 export default function ProgressScreen() {
   const { colors } = useTheme();
@@ -38,14 +33,6 @@ export default function ProgressScreen() {
   const cells = monthCells(now);
   const monthName = now.toLocaleDateString("en-US", { month: "long" });
   const todayLabel = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
-
-  const dotStyle = (key: string) => {
-    const status = dayStatus(key, todayKey, countOn(key), goal);
-    if (status === "goal") return styles.dotMet;
-    if (key === todayKey) return styles.dotToday;
-    if (status === "future") return styles.dotFuture;
-    return status === "some" ? styles.dotSome : styles.dotNone;
-  };
 
   const cellColors: Record<DayStatus, { bg: string; fg: string }> = {
     goal: { bg: green[600], fg: "#FFFFFF" },
@@ -86,7 +73,7 @@ export default function ProgressScreen() {
             </GoalRing>
             <View style={styles.heroText}>
               <Text style={styles.heroTitle} accessibilityRole="header">
-                {headline(todayCount, goal)}
+                {goalHeadline(todayCount, goal)}
               </Text>
               <View style={styles.streakRow}>
                 <Ionicons name="flame" size={18} color={amber[100]} />
@@ -97,19 +84,7 @@ export default function ProgressScreen() {
             </View>
           </View>
 
-          <View style={styles.weekRow}>
-            {weekKeys.map((key, i) => {
-              const met = dayStatus(key, todayKey, countOn(key), goal) === "goal";
-              return (
-                <View key={key} style={styles.weekDay}>
-                  <View style={[styles.dot, dotStyle(key)]}>
-                    {met && <Ionicons name="checkmark" size={18} color={blue[600]} />}
-                  </View>
-                  <Text style={styles.weekLetter}>{WEEK_LETTERS[i]}</Text>
-                </View>
-              );
-            })}
-          </View>
+          <WeekDots counts={counts} goal={goal} />
         </View>
 
         {/* Totals */}
@@ -175,8 +150,6 @@ export default function ProgressScreen() {
   );
 }
 
-const DOT = 34;
-
 const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollContent: { paddingBottom: 20, gap: spacing[4] },
@@ -199,16 +172,6 @@ const styles = StyleSheet.create({
   heroTitle: { color: "#FFFFFF", fontSize: 21, fontWeight: "800", lineHeight: 26 },
   streakRow: { flexDirection: "row", alignItems: "center", gap: spacing[1] },
   streakText: { color: "#FFFFFF", fontSize: 15, fontWeight: "700", flexShrink: 1 },
-
-  weekRow: { flexDirection: "row", justifyContent: "space-between" },
-  weekDay: { alignItems: "center", gap: spacing[1] },
-  weekLetter: { color: "#FFFFFF", fontSize: 13, fontWeight: "700" },
-  dot: { width: DOT, height: DOT, borderRadius: DOT / 2, alignItems: "center", justifyContent: "center" },
-  dotMet: { backgroundColor: "#FFFFFF" },
-  dotToday: { backgroundColor: "rgba(255,255,255,0.35)", borderWidth: 3, borderColor: "#FFFFFF" },
-  dotSome: { backgroundColor: "rgba(255,255,255,0.35)" },
-  dotNone: { borderWidth: 2, borderColor: "rgba(255,255,255,0.5)" },
-  dotFuture: { borderWidth: 2, borderColor: "rgba(255,255,255,0.5)", borderStyle: "dashed" },
 
   tiles: { flexDirection: "row", gap: spacing[3] },
   tile: { flex: 1, gap: 2 },

@@ -24,10 +24,11 @@ import {
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as Speech from "expo-speech";
-import { Container, Text, Card, Badge } from "../../src/components";
+import { Container, Text, Card, Badge, GoalRing } from "../../src/components";
 import { spacing, borderRadius } from "../../src/constants";
 import { useTheme } from "../../src/context/ThemeContext";
 import { localDateKey } from "../../src/utils/date";
+import { goalHeadline } from "../../src/utils/progressStats";
 import { useAppStore } from "../../src/store/appStore";
 import { Word } from "../../src/types";
 import { cleanRelated } from "../../src/utils/wordFilter";
@@ -364,12 +365,15 @@ export default function HomeScreen() {
     learnedWords,
     markWordLearned,
     pendingNotification,
+    dailyGoal,
   } = useAppStore();
 
   const todayKey = localDateKey();
   const todayLearnedCount = learnedWords.filter(
     w => w.lastReviewed && localDateKey(new Date(w.lastReviewed)) === todayKey
   ).length;
+  const goal = Math.max(1, dailyGoal);
+  const canReview = learnedWords.length >= 4;
 
   const learnedSet = useMemo(
     () => new Set(learnedWords.map(l => l.wordId.toLowerCase())),
@@ -536,7 +540,6 @@ export default function HomeScreen() {
     weekday: "long",
     month: "long",
     day: "numeric",
-    year: "numeric",
   });
 
   return (
@@ -603,18 +606,31 @@ export default function HomeScreen() {
           </View>
 
           <View style={styles.heroTextWrap}>
-            <Text variant="h1" color="white" style={styles.heroTitle}>
-              Today’s{" "}
-              <Text style={[styles.heroTitleAccent, { color: colors.streak }]}>
-                Words!
+            <GoalRing
+              progress={todayLearnedCount / goal}
+              size={92}
+              strokeWidth={10}
+              color="#FFFFFF"
+              trackColor="rgba(255,255,255,0.25)"
+              accessibilityLabel={`${todayLearnedCount} of ${goal} words learned today`}
+            >
+              <Text style={styles.ringValue}>{todayLearnedCount}/{goal}</Text>
+              <Text style={styles.ringLabel}>today</Text>
+            </GoalRing>
+            <View style={styles.heroText}>
+              <Text variant="h1" color="white" style={styles.heroTitle}>
+                Today’s{" "}
+                <Text style={[styles.heroTitleAccent, { color: colors.streak }]}>
+                  Words!
+                </Text>
               </Text>
-            </Text>
-            <Text variant="bodySmall" style={styles.heroSubtitle}>
-              Swipe through your daily words — learn them all!
-            </Text>
-            <Text variant="caption" style={styles.heroDate}>
-              {today}
-            </Text>
+              <Text style={styles.heroSubtitle}>
+                {goalHeadline(todayLearnedCount, goal)}
+              </Text>
+              <Text variant="caption" style={styles.heroDate}>
+                {today}
+              </Text>
+            </View>
           </View>
         </View>
 
@@ -739,14 +755,16 @@ export default function HomeScreen() {
             </View>
             <View style={styles.quizText}>
               <Text variant="h4" color="heading" style={styles.quizTitle}>
-                Try a Quick Quiz
+                {canReview ? "Review your words" : "Try a Quick Quiz"}
               </Text>
               <Text
                 variant="bodySmall"
                 color="muted"
                 style={styles.quizSubtext}
               >
-                Test your brain in seconds — let’s go
+                {canReview
+                  ? `${learnedWords.length} words learned · keep them fresh`
+                  : "Test your brain in seconds — let’s go"}
               </Text>
             </View>
           </View>
@@ -971,27 +989,33 @@ const styles = StyleSheet.create({
     borderColor: "#FFFFFF",
   },
   heroTextWrap: {
-    marginTop: spacing[7],
+    marginTop: spacing[6],
     marginBottom: spacing[5],
+    flexDirection: "row",
     alignItems: "center",
+    gap: spacing[4],
     zIndex: 2,
   },
+  ringValue: { color: "#FFFFFF", fontSize: 24, fontWeight: "800", lineHeight: 28 },
+  ringLabel: { color: "#FFFFFF", fontSize: 12, fontWeight: "700" },
+  heroText: { flex: 1 },
   heroTitle: {
-    fontSize: 32,
-    textAlign: "center",
+    fontSize: 30,
     fontWeight: "800",
     letterSpacing: 0.3,
-    lineHeight: 54,
+    lineHeight: 36,
   },
-  heroTitleAccent: { fontSize: 32, fontWeight: "700" },
+  heroTitleAccent: { fontSize: 30, fontWeight: "700" },
   heroSubtitle: {
     marginTop: spacing[1],
-    color: "rgba(255,255,255,0.9)",
-    textAlign: "center",
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "700",
+    lineHeight: 21,
   },
   heroDate: {
     marginTop: spacing[1],
-    color: "rgba(255,255,255,0.75)",
+    color: "rgba(255,255,255,0.9)",
     fontWeight: "600",
   },
 

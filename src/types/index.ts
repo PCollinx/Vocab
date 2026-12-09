@@ -125,7 +125,12 @@ export interface QuizSession {
   startedAt: string;
   completedAt?: string;
   isComplete: boolean;
+  /** True when the questions come from words the person has learned. */
+  fromLearned: boolean;
 }
+
+/** 'today' puts today's learned words first; 'review' picks the least practised. */
+export type QuizScope = 'review' | 'today';
 
 export interface QuizResult {
   questionId: string;

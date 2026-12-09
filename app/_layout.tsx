@@ -13,7 +13,7 @@ import { auth } from '../src/services/firebase';
 import { startSync, stopSync } from '../src/services/userSync';
 import { useAppStore } from '../src/store/appStore';
 import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
-import { ErrorBoundary } from '../src/components';
+import { ErrorBoundary, GoalCelebration } from '../src/components';
 import {
   getNotificationPermissionStatus,
   setupNotificationHandlers,
@@ -187,6 +187,8 @@ export default function RootLayout() {
             <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
 
           </Stack>
+          {/* Outside the stack so it can show over whichever screen is on top. */}
+          <GoalCelebration />
         </ErrorBoundary>
       </ThemeProvider>
     </SafeAreaProvider>

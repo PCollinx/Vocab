@@ -1,0 +1,18 @@
+appId: com.wordwise.app
+---
+- openLink: wordwise:///word/${WORD}
+- extendedWaitUntil:
+    visible: "I know this word|Try again"
+    timeout: 20000
+# The dictionary API sometimes drops a request; retry once.
+- runFlow:
+    when:
+      visible: "Try again"
+    commands:
+      - tapOn: "Try again"
+- extendedWaitUntil:
+    visible: "I know this word"
+    timeout: 20000
+- tapOn: "I know this word"
+- assertVisible: "Learned"
+- tapOn: "Back"

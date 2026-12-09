@@ -16,7 +16,7 @@ import {
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { auth } from '../services/firebase';
 import { getAppleCredential } from '../services/appleAuth';
-import { Word, WordProgress, QuizSession } from "../types";
+import { Word, WordProgress, QuizSession, QuizScope } from "../types";
 import { getWord, getWords, searchWords } from "../services/dictionaryApi";
 import {
   CURATED_WORDS,
@@ -25,6 +25,7 @@ import {
 } from "../data/wordList";
 import * as FileSystem from "expo-file-system/legacy";
 import { generateQuizQuestions } from "../utils/quizGenerator";
+import { pickReviewWords } from "../utils/reviewPicker";
 import { localDateKey, shiftDateKey } from "../utils/date";
 import { scheduleWordReminders, cancelAllNotifications } from "../services/notificationService";
 
@@ -87,6 +88,8 @@ interface AppState {
   userAvatar: string | null;
   userBio: string;
   dailyGoal: number;
+  /** Local day key of the last daily-goal celebration, so it shows once a day. */
+  goalCelebratedDate: string | null;
   reminderEnabled: boolean;
   reminderTime: string;
   notificationInterval: number; // hours between each notification (1, 2, 3, or 4)
@@ -137,7 +140,7 @@ interface AppState {
   clearSearch: () => void;
 
   // Quiz actions
-  startQuiz: (words?: Word[]) => Promise<QuizSession | null>;
+  startQuiz: (scope?: QuizScope) => Promise<QuizSession | null>;
   answerQuestion: (answer: string) => void;
   nextQuestion: () => void;
   endQuiz: () => void;
@@ -149,6 +152,7 @@ interface AppState {
   // User Settings actions
   setUserAvatar: (avatar: string) => void;
   setDailyGoal: (goal: number) => void;
+  markGoalCelebrated: () => void;
   setReminderEnabled: (enabled: boolean) => void;
   setReminderTime: (time: string) => void;
   setNotificationInterval: (hours: number) => void;
@@ -196,6 +200,7 @@ const initialState = {
   isSearching: false,  userAvatar: null,
   userBio: 'Vocabulary enthusiast',
   dailyGoal: 5,
+  goalCelebratedDate: null,
   reminderEnabled: false, // off until the person opts in (onboarding or Profile)
   reminderTime: '09:00',
   notificationInterval: 2,
@@ -227,6 +232,7 @@ const USER_DATA_RESET = {
   quizHistory: [],
   notificationHistory: [],
   currentQuiz: null,
+  goalCelebratedDate: null,
   syncedUid: null,
 };
 
@@ -571,13 +577,12 @@ export const useAppStore = create<AppState>()(
       },
 
       // ========== Quiz ==========
-      startQuiz: async (words?: Word[]) => {
-        let quizWords = words;
-
-        if (!quizWords || quizWords.length < 4) {
-          const randomEntries = getRandomWords(5);
-          quizWords = await getWords(randomEntries);
-        }
+      startQuiz: async (scope: QuizScope = "review") => {
+        // Quiz on learned words; fall back to new ones until there are enough.
+        const ids = pickReviewWords(get().learnedWords, 5, scope === "today" ? localDateKey() : undefined);
+        let quizWords = ids.length >= 4 ? await getWords(ids.map(word => ({ word }))) : [];
+        const fromLearned = quizWords.length >= 4;
+        if (!fromLearned) quizWords = await getWords(getRandomWords(5));
 
         if (quizWords.length < 4) {
           if (__DEV__) console.error("Not enough words for quiz");
@@ -594,6 +599,7 @@ export const useAppStore = create<AppState>()(
           totalQuestions: questions.length,
           startedAt: new Date().toISOString(),
           isComplete: false,
+          fromLearned,
         };
 
         set({ currentQuiz: session });
@@ -621,6 +627,18 @@ export const useAppStore = create<AppState>()(
             score: isCorrect ? currentQuiz.score + 1 : currentQuiz.score,
           },
         });
+
+        // Count the practice on learned words (lastReviewed stays the day it was learned).
+        if (currentQuiz.fromLearned) {
+          const id = currentQuestion.word.word.toLowerCase();
+          set({
+            learnedWords: get().learnedWords.map(w =>
+              w.wordId === id
+                ? { ...w, timesReviewed: w.timesReviewed + 1, timesCorrect: w.timesCorrect + (isCorrect ? 1 : 0) }
+                : w,
+            ),
+          });
+        }
       },
 
       nextQuestion: () => {
@@ -710,6 +728,10 @@ export const useAppStore = create<AppState>()(
         // Clamp goal between 1 and 10
         const clampedGoal = Math.max(1, Math.min(10, goal));
         set({ dailyGoal: clampedGoal });
+      },
+
+      markGoalCelebrated: () => {
+        set({ goalCelebratedDate: localDateKey() });
       },
 
       setReminderEnabled: (enabled: boolean) => {
@@ -864,6 +886,7 @@ export const useAppStore = create<AppState>()(
         userAvatar: state.userAvatar,
         userBio: state.userBio,
         dailyGoal: state.dailyGoal,
+        goalCelebratedDate: state.goalCelebratedDate,
         reminderEnabled: state.reminderEnabled,
         reminderTime: state.reminderTime,
         notificationInterval: state.notificationInterval,

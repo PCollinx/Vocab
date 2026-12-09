@@ -46,3 +46,10 @@ export function dayStatus(key: string, todayKey: string, count: number, goal: nu
   if (count >= Math.max(1, goal)) return 'goal';
   return count > 0 ? 'some' : 'none';
 }
+
+/** The one-line status of today's goal, shared by Home and Progress. */
+export function goalHeadline(count: number, goal: number): string {
+  const remaining = goal - count;
+  if (remaining > 0) return `${remaining} more ${remaining === 1 ? 'word' : 'words'} to hit today’s goal`;
+  return count > goal ? `Goal smashed: ${count} words today` : 'Daily goal met!';
+}
