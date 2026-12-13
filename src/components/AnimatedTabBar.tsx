@@ -1,55 +1,79 @@
-import { useRef, useEffect } from 'react';
-import { View, StyleSheet, Animated, Pressable, Platform } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheme } from '../context/ThemeContext';
-import { Colors } from '../constants/colors';
+/**
+ * Bottom tab bar in the WordWise design language ("ledge pill", picked
+ * 2026-12-13): a full-width bar where the active tab grows into a blue pill on
+ * a ledge with its name, and inactive tabs show only their icon.
+ */
+import React, { useEffect, useRef, useState } from "react";
+import { Animated, Easing, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTheme } from "../context/ThemeContext";
+import { ledge, radius, tones } from "../constants/design";
+import { fontFor } from "../constants/fonts";
 
-interface TabIconProps {
+type IconName = keyof typeof Ionicons.glyphMap;
+
+const TAB_CONFIG: { name: string; label: string; icon: IconName; iconFocused: IconName }[] = [
+  { name: "index", label: "Home", icon: "home-outline", iconFocused: "home" },
+  { name: "bookmarks", label: "Saved", icon: "bookmarks-outline", iconFocused: "bookmarks" },
+  { name: "progress", label: "Progress", icon: "stats-chart-outline", iconFocused: "stats-chart" },
+  { name: "profile", label: "Profile", icon: "person-outline", iconFocused: "person" },
+];
+
+const PILL_HEIGHT = 48;
+const ICON_SIZE = 23;
+
+function TabPill({ label, focused, icon, iconFocused }: {
   label: string;
   focused: boolean;
-  iconName: keyof typeof Ionicons.glyphMap;
-  iconNameFocused: keyof typeof Ionicons.glyphMap;
-  colors: Colors;
-}
-
-const TAB_CONFIG = [
-  { name: 'index', label: 'Home', icon: 'home-outline', iconFocused: 'home' },
-  { name: 'bookmarks', label: 'Saved', icon: 'bookmarks-outline', iconFocused: 'bookmarks' },
-  { name: 'progress', label: 'Progress', icon: 'stats-chart-outline', iconFocused: 'stats-chart' },
-  { name: 'profile', label: 'Profile', icon: 'person-outline', iconFocused: 'person' },
-] as const;
-
-function TabIcon({ label, focused, iconName, iconNameFocused, colors }: TabIconProps) {
-  const animatedValue = useRef(new Animated.Value(focused ? 1 : 0)).current;
+  icon: IconName;
+  iconFocused: IconName;
+}) {
+  const { colors } = useTheme();
+  const grow = useRef(new Animated.Value(focused ? 1 : 0)).current;
+  // The label's natural width, measured once from an invisible copy.
+  const [labelW, setLabelW] = useState(0);
 
   useEffect(() => {
-    Animated.timing(animatedValue, {
+    Animated.timing(grow, {
       toValue: focused ? 1 : 0,
-      duration: 180,
-      useNativeDriver: false,
+      duration: 220,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false, // animates width
     }).start();
-  }, [focused]);
+  }, [focused, grow]);
 
-  const labelOpacity = animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0.5, 1],
-  });
-
-  const labelColor = focused ? colors.primary : colors.textMuted;
+  const labelWidth = grow.interpolate({ inputRange: [0, 1], outputRange: [0, labelW] });
+  const labelStyle = [styles.pillLabel, { color: tones.action.text, fontFamily: fontFor("800") }];
+  const action = tones.action;
 
   return (
-    <View style={styles.tabItem}>
-      <Animated.View style={{ transform: [{ scale: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
+    <View
+      style={[
+        styles.pillLedge,
+        { backgroundColor: focused ? action.ledge : "transparent", paddingBottom: focused ? ledge.small : 0 },
+      ]}
+    >
+      <View style={[styles.pillFace, { backgroundColor: focused ? action.face : "transparent" }]}>
         <Ionicons
-          name={focused ? iconNameFocused : iconName}
-          size={22}
-          color={focused ? colors.primary : colors.textMuted}
+          name={focused ? iconFocused : icon}
+          size={ICON_SIZE}
+          color={focused ? action.text : colors.textBody}
         />
-      </Animated.View>
-      <Animated.Text style={[styles.tabLabel, { color: labelColor, opacity: labelOpacity }]}>
-        {label}
-      </Animated.Text>
+        <Animated.View style={{ width: labelWidth, opacity: grow, overflow: "hidden" }}>
+          <Animated.Text numberOfLines={1} style={labelStyle}>
+            {label}
+          </Animated.Text>
+        </Animated.View>
+        <Animated.Text
+          style={[labelStyle, styles.measure]}
+          onLayout={(e) => setLabelW(Math.ceil(e.nativeEvent.layout.width) + 7)}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {label}
+        </Animated.Text>
+      </View>
     </View>
   );
 }
@@ -57,13 +81,12 @@ function TabIcon({ label, focused, iconName, iconNameFocused, colors }: TabIconP
 export function AnimatedTabBar({ state, navigation }: any) {
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
-
-  const bottomPadding = Math.max(insets.bottom, Platform.OS === 'android' ? 8 : 0);
+  const bottomPadding = Math.max(insets.bottom, Platform.OS === "android" ? 10 : 0);
 
   return (
     <View
       style={[
-        styles.tabBarContainer,
+        styles.bar,
         {
           backgroundColor: isDark ? colors.surfaceElevated : colors.surface,
           borderTopColor: colors.border,
@@ -72,21 +95,13 @@ export function AnimatedTabBar({ state, navigation }: any) {
       ]}
     >
       {state.routes.map((route: any, index: number) => {
-        const tab = TAB_CONFIG.find(t => t.name === route.name);
+        const tab = TAB_CONFIG.find((t) => t.name === route.name);
         if (!tab) return null;
-
         const isFocused = state.index === index;
 
         const onPress = () => {
-          const event = navigation.emit({
-            type: 'tabPress',
-            target: route.key,
-            canPreventDefault: true,
-          });
-
-          if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
-          }
+          const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+          if (!isFocused && !event.defaultPrevented) navigation.navigate(route.name);
         };
 
         return (
@@ -97,19 +112,9 @@ export function AnimatedTabBar({ state, navigation }: any) {
             accessibilityRole="tab"
             accessibilityLabel={tab.label}
             accessibilityState={{ selected: isFocused }}
-            style={[
-              styles.tabButton,
-              { borderTopColor: isFocused ? colors.primary : 'transparent' },
-            ]}
-            android_ripple={{ color: colors.primaryLight, borderless: false }}
+            style={({ pressed }) => [styles.tab, pressed && !isFocused && styles.pressed]}
           >
-            <TabIcon
-              label={tab.label}
-              focused={isFocused}
-              iconName={tab.icon as keyof typeof Ionicons.glyphMap}
-              iconNameFocused={tab.iconFocused as keyof typeof Ionicons.glyphMap}
-              colors={colors}
-            />
+            <TabPill label={tab.label} focused={isFocused} icon={tab.icon} iconFocused={tab.iconFocused} />
           </Pressable>
         );
       })}
@@ -118,32 +123,29 @@ export function AnimatedTabBar({ state, navigation }: any) {
 }
 
 const styles = StyleSheet.create({
-  tabBarContainer: {
-    flexDirection: 'row',
-    borderTopWidth: 1,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 12,
-  },
-  tabButton: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+  bar: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "flex-start",
     paddingTop: 10,
-    paddingBottom: 6,
+    paddingHorizontal: 10,
     borderTopWidth: 2,
   },
-  tabItem: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 3,
-    position: 'relative',
+  tab: {
+    minWidth: 56,
+    height: PILL_HEIGHT + ledge.small,
+    alignItems: "center",
+    justifyContent: "flex-start",
   },
-  tabLabel: {
-    fontSize: 11,
-    fontWeight: '600',
-    letterSpacing: 0.2,
+  pillLedge: { borderRadius: radius.tile },
+  pillFace: {
+    height: PILL_HEIGHT,
+    borderRadius: radius.tile,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
   },
+  pillLabel: { fontSize: 15, marginLeft: 7 },
+  measure: { position: "absolute", opacity: 0, left: 0, top: 0 },
+  pressed: { opacity: 0.6 },
 });

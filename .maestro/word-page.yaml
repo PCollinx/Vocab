@@ -9,7 +9,8 @@ tags: [smoke]
 - tapOn: "Continue without an account"
 - runFlow: subflows/onboarding.yaml
 - extendedWaitUntil:
-    visible: "Mark as Learned"
+    visible:
+      id: "learn-button"
     timeout: 30000
 - openLink: wordwise:///word/happy
 - extendedWaitUntil:
@@ -40,4 +41,5 @@ tags: [smoke]
     visible: "This page wandered off"
     timeout: 10000
 - tapOn: "Back to today’s words"
-- assertVisible: "Mark as Learned"
+- assertVisible:
+    id: "learn-button"

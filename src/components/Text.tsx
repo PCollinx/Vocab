@@ -7,6 +7,7 @@ import {
 } from "react-native";
 import { useTheme } from "../context/ThemeContext";
 import { textStyles } from "../constants/typography";
+import { fontFor } from "../constants/fonts";
 
 type TextVariant = keyof typeof textStyles;
 type TextColor =
@@ -52,6 +53,17 @@ export const Text: React.FC<TextProps> = ({
   const variantStyle = textStyles[variant] as TextStyle;
   const textColor = colorMap[color];
 
+  // Nunito ships one file per weight, so turn fontWeight/fontStyle into the
+  // matching family. A style that names its own fontFamily is left alone.
+  const flat = StyleSheet.flatten([variantStyle, style]) ?? {};
+  const fontStyle: TextStyle = flat.fontFamily
+    ? {}
+    : {
+        fontFamily: fontFor(flat.fontWeight, flat.fontStyle === "italic"),
+        fontWeight: "normal",
+        fontStyle: "normal",
+      };
+
   return (
     <RNText
       style={[
@@ -59,6 +71,7 @@ export const Text: React.FC<TextProps> = ({
         { color: textColor },
         center && styles.center,
         style,
+        fontStyle,
       ]}
       {...props}
     >

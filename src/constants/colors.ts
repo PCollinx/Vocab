@@ -158,7 +158,7 @@ export const darkColors: Colors = {
 
   correct: green[200],
   correctLight: "#112310",
-  correctText: green[50],
+  correctText: green[900],
   correctLightText: green[200],
 
   streak: amber[200],

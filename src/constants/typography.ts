@@ -92,6 +92,8 @@ export const textStyles: Record<string, TextStyle> = {
     fontWeight: "600",
     lineHeight: 24,
   },
+  // No preset: the caller's style decides everything (font still mapped to Nunito).
+  plain: {},
   buttonSmall: {
     fontSize: fontSizes.sm,
     fontWeight: "600",

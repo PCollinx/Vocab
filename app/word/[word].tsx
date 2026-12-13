@@ -1,13 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Share,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
+import type { ComponentProps } from "react";
+import { Text as AppText } from "../../src/components";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -43,6 +37,9 @@ function meaningsOf(word: Word): WordMeaning[] {
     },
   ];
 }
+
+// Nunito via the shared Text; this screen sets every style itself.
+const Text = (props: ComponentProps<typeof AppText>) => <AppText variant="plain" {...props} />;
 
 export default function WordScreen() {
   const { word: param } = useLocalSearchParams<{ word: string }>();

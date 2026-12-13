@@ -1,8 +1,13 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import type { ComponentProps } from "react";
+import { Text as AppText } from "../src/components";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../src/context/ThemeContext";
 import { blue } from "../src/constants";
+
+// Nunito via the shared Text; this screen sets every style itself.
+const Text = (props: ComponentProps<typeof AppText>) => <AppText variant="plain" {...props} />;
 
 export default function NotFoundScreen() {
   const router = useRouter();

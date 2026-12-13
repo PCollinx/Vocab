@@ -8,6 +8,8 @@ import { Stack, useRouter, useRootNavigationState } from 'expo-router';
 import { initSentry } from '../src/services/sentry';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { fontFiles } from '../src/constants/fonts';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../src/services/firebase';
 import { startSync, stopSync } from '../src/services/userSync';
@@ -30,6 +32,9 @@ export default function RootLayout() {
   const router = useRouter();
   const { loadUserData, addNotificationToHistory } = useAppStore();
   const cleanupNotifications = useRef<(() => void) | null>(null);
+  // Nunito is the app's only typeface; hold the first frame until it loads
+  // (on error, carry on with the system font rather than a blank screen).
+  const [fontsLoaded, fontError] = useFonts(fontFiles);
 
   // The navigator isn't necessarily mounted the instant this layout is, so a
   // notification tap that fires early (e.g. a cold-start relaunch) can call
@@ -170,6 +175,8 @@ export default function RootLayout() {
       }
     };
   }, []);
+
+  if (!fontsLoaded && !fontError) return null;
 
   return (
     <SafeAreaProvider>
