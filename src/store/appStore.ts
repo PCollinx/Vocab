@@ -161,7 +161,7 @@ interface AppState {
   addNotificationToHistory: (item: { id: string; word: string; definition: string }) => void;
 
   // Theme actions
-  setDarkMode: (dark: boolean) => void;
+  setDarkMode: (dark: boolean | null) => void; // null = follow the system
 
   // Auth actions
   continueAsGuest: () => void;
@@ -771,7 +771,7 @@ export const useAppStore = create<AppState>()(
         });
       },
 
-      setDarkMode: (dark: boolean) => {
+      setDarkMode: (dark: boolean | null) => {
         set({ isDarkMode: dark });
       },
 

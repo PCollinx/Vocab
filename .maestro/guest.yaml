@@ -16,8 +16,8 @@ tags: [smoke]
     id: "tab-profile"
 - assertVisible:
     id: "stat-words"
-    text: "1"
-- scrollUntilVisible:
-    element: ".*Sign in to back up progress.*"
+    text: "1 word learned"
+- assertVisible:
+    id: "profile-sign-in"
 - assertNotVisible:
     id: "logout-button"

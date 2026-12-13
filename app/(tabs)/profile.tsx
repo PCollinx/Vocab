@@ -18,8 +18,10 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import * as FileSystem from "expo-file-system/legacy";
-import { Text } from "../../src/components";
-import { spacing, borderRadius } from "../../src/constants";
+import { HeroCard, Ledge, LedgeButton, SectionLabel, Text } from "../../src/components";
+import { amber, blue, spacing, borderRadius } from "../../src/constants";
+import { heroText, radius, type } from "../../src/constants/design";
+import { badges as badgeList, nextWordBadge, Badge } from "../../src/utils/badges";
 import { useAppStore } from "../../src/store/appStore";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useState, useEffect } from "react";
@@ -31,70 +33,156 @@ import {
   cancelAllNotifications,
   requestNotificationPermission,
 } from "../../src/services/notificationService";
-import type { Colors } from "../../src/constants/colors";
-
-const HEADER_BG = "#378ADD";
 
 type IconName = React.ComponentProps<typeof Ionicons>["name"];
 
-function MenuRow({
-  icon,
-  label,
-  value,
-  onPress,
-  iconBg,
-  colors,
-  last,
+const DEFAULT_BIO = "Vocabulary enthusiast"; // old store default, never shown
+
+/** A coloured icon tile, as used at the start of each settings row. */
+function IconTile({ icon, bg, fg }: { icon: IconName; bg: string; fg: string }) {
+  return (
+    <View style={[styles.iconTile, { backgroundColor: bg }]}>
+      <Ionicons name={icon} size={19} color={fg} />
+    </View>
+  );
+}
+
+/** One row in a settings card. Pressable when given onPress. */
+function SettingRow({
+  icon, iconBg, iconFg, label, sub, right, onPress, first, danger, testID, accessibilityLabel,
 }: {
   icon: IconName;
-  label: string;
-  value?: string;
-  onPress?: () => void;
   iconBg: string;
-  colors: Colors;
-  last?: boolean;
+  iconFg: string;
+  label: string;
+  sub?: string;
+  right?: React.ReactNode;
+  onPress?: () => void;
+  first?: boolean;
+  danger?: boolean;
+  testID?: string;
+  accessibilityLabel?: string;
 }) {
+  const { colors } = useTheme();
+  const body = (
+    <>
+      <IconTile icon={icon} bg={iconBg} fg={iconFg} />
+      <View style={styles.rowText}>
+        <Text variant="plain" style={[styles.rowLabel, { color: danger ? colors.wrong : colors.textHeading }]}>{label}</Text>
+        {!!sub && <Text variant="plain" style={[styles.rowSub, { color: colors.textBody }]}>{sub}</Text>}
+      </View>
+      {right}
+      {onPress && <Ionicons name="chevron-forward" size={16} color={danger ? colors.wrong : colors.textMuted} />}
+    </>
+  );
+  const rowStyle = [styles.row, !first && { borderTopWidth: 1.5, borderTopColor: colors.border }];
+  if (!onPress) return <View style={rowStyle}>{body}</View>;
   return (
-    <TouchableOpacity
-      style={[
-        styles.menuRow,
-        !last && {
-          borderBottomWidth: StyleSheet.hairlineWidth,
-          borderBottomColor: colors.border,
-        },
-      ]}
+    <Pressable
       onPress={onPress}
-      activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      testID={testID}
+      style={({ pressed }) => [rowStyle, pressed && styles.pressed]}
     >
-      <View style={styles.menuLeft}>
-        <View style={[styles.iconCircle, { backgroundColor: iconBg }]}>
-          <Ionicons name={icon} size={18} color={colors.textMuted} />
-        </View>
-        <Text style={[styles.menuLabel, { color: colors.textHeading }]}>
-          {label}
-        </Text>
+      {body}
+    </Pressable>
+  );
+}
+
+/** Pick one of a few options; the chosen one sits raised on a white ledge. */
+function Segmented<T extends string | number>({
+  options, value, onChange, label,
+}: {
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (v: T) => void;
+  label: string;
+}) {
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.segment, { backgroundColor: colors.background }]} accessibilityRole="radiogroup" accessibilityLabel={label}>
+      {options.map((o) => {
+        const active = o.value === value;
+        return (
+          <Pressable
+            key={String(o.value)}
+            onPress={() => onChange(o.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: active }}
+            accessibilityLabel={`${label}: ${o.label}`}
+            style={styles.segmentItem}
+          >
+            {active ? (
+              <Ledge tone="neutral" depth={2} borderRadius={11} faceStyle={styles.segmentFace}>
+                <Text variant="plain" style={[styles.segmentText, { color: colors.textHeading }]}>{o.label}</Text>
+              </Ledge>
+            ) : (
+              <View style={styles.segmentFace}>
+                <Text variant="plain" style={[styles.segmentText, { color: colors.textBody }]}>{o.label}</Text>
+              </View>
+            )}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** A small raised square − / + button for the goal stepper. */
+function StepButton({ icon, onPress, disabled, label }: { icon: IconName; onPress: () => void; disabled: boolean; label: string }) {
+  const { colors } = useTheme();
+  return (
+    <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} hitSlop={6}>
+      {({ pressed }) => (
+        <Ledge tone="neutral" depth={3} borderRadius={11} pressed={pressed && !disabled} faceStyle={[styles.stepFace, { borderColor: colors.border }]} style={disabled && styles.disabled}>
+          <Ionicons name={icon} size={18} color={blue[600]} />
+        </Ledge>
+      )}
+    </Pressable>
+  );
+}
+
+function BadgeTile({ badge }: { badge: Badge }) {
+  const { colors, isDark } = useTheme();
+  const meta = badge.state === "earned" ? "Earned" : badge.state === "locked" ? "Locked" : `${badge.current} / ${badge.target}`;
+  let face;
+  if (badge.state === "earned") {
+    face = (
+      <Ledge tone="reward" depth={4} borderRadius={27} faceStyle={styles.badgeFace}>
+        <Text variant="plain" style={[styles.badgeMark, { color: amber[900] }]}>{badge.mark}</Text>
+      </Ledge>
+    );
+  } else if (badge.state === "progress") {
+    face = (
+      <View style={[styles.badgeFace, styles.badgeDashed, { borderColor: isDark ? blue[400] : blue[200], backgroundColor: colors.surface }]}>
+        <Text variant="plain" style={[styles.badgeMark, { color: colors.primaryLightText }]}>{badge.mark}</Text>
       </View>
-      <View style={styles.menuRight}>
-        {value ? (
-          <Text style={[styles.menuValue, { color: colors.textMuted }]}>
-            {value}
-          </Text>
-        ) : null}
-        <Ionicons name="chevron-forward" size={15} color={colors.textHint} />
+    );
+  } else {
+    face = (
+      <View style={[styles.badgeFace, { backgroundColor: colors.background }]}>
+        <Ionicons name="lock-closed" size={18} color={colors.textMuted} />
       </View>
-    </TouchableOpacity>
+    );
+  }
+  return (
+    <View style={styles.badge} accessible accessibilityLabel={`${badge.label}: ${meta}`}>
+      <View style={styles.badgeSlot}>{face}</View>
+      <Text variant="plain" style={[styles.badgeLabel, { color: colors.textHeading }]} numberOfLines={1}>{badge.label}</Text>
+      <Text variant="plain" style={[styles.badgeMeta, { color: colors.textBody }]}>{meta}</Text>
+    </View>
   );
 }
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const {
     userName,
     userAge,
     totalWordsLearned,
-    currentStreak,
     longestStreak,
     resetOnboarding,
     userAvatar,
@@ -112,12 +200,12 @@ export default function ProfileScreen() {
     logout,
     isGuest,
     setDarkMode,
+    isDarkMode,
     dailyWords,
     dailyWordsDate,
     userBio,
   } = useAppStore();
 
-  const [showDailyGoalModal, setShowDailyGoalModal] = useState(false);
   const [showReminderTimeModal, setShowReminderTimeModal] = useState(false);
   const [selectedHour, setSelectedHour] = useState(
     parseInt(reminderTime.split(":")[0]),
@@ -149,8 +237,6 @@ export default function ProfileScreen() {
   const isAppleUser = providerId === "apple.com";
   const isPasswordUser = !isGoogleUser && !isAppleUser;
 
-  const iconBg = isDark ? colors.surfaceElevated : "#EDEEF2";
-  const dangerIconBg = isDark ? colors.wrongLight : "#FEF0EE";
 
   const openEditProfile = () => {
     setEditName(userName ?? "");
@@ -225,37 +311,6 @@ export default function ProfileScreen() {
     setShowDeleteModal(false);
     router.replace("/auth");
   };
-
-  const achievements = [
-    {
-      id: "1",
-      icon: "star" as IconName,
-      name: "First Word",
-      unlocked: totalWordsLearned >= 1,
-      color: colors.streak,
-    },
-    {
-      id: "2",
-      icon: "flame" as IconName,
-      name: "7-Day Streak",
-      unlocked: longestStreak >= 7,
-      color: colors.accent,
-    },
-    {
-      id: "3",
-      icon: "book" as IconName,
-      name: "50 Words",
-      unlocked: totalWordsLearned >= 50,
-      color: colors.primary,
-    },
-    {
-      id: "4",
-      icon: "trophy" as IconName,
-      name: "100 Words",
-      unlocked: totalWordsLearned >= 100,
-      color: colors.correct,
-    },
-  ];
 
   const toggleReminders = async (on: boolean) => {
     if (!on) return setReminderEnabled(false);
@@ -338,11 +393,6 @@ export default function ProfileScreen() {
     }
   };
 
-  const handleDailyGoalChange = (goal: number) => {
-    setDailyGoal(goal);
-    setShowDailyGoalModal(false);
-  };
-
   const handleReminderTimeChange = () => {
     const hour = String(selectedHour).padStart(2, "0");
     const minute = String(selectedMinute).padStart(2, "0");
@@ -364,405 +414,262 @@ export default function ProfileScreen() {
     },
   ).join(", ");
 
+  const chooseAvatar = () =>
+    Alert.alert(
+      "Change your photo",
+      "",
+      [
+        { text: "Camera", onPress: () => handlePickImage(true) },
+        { text: "Photo Library", onPress: () => handlePickImage(false) },
+        { text: "Cancel", style: "cancel" },
+      ],
+      { cancelable: true },
+    );
+
+  const email = auth.currentUser?.email;
+  const bio = userBio && userBio !== DEFAULT_BIO ? userBio : undefined;
+  const subtitle = isGuest ? "Guest · saved on this phone only" : bio ?? email ?? "Signed in";
+  const badgeItems = badgeList(totalWordsLearned, longestStreak);
+  const next = nextWordBadge(totalWordsLearned);
+  const theme: "system" | "light" | "dark" = isDarkMode == null ? "system" : isDarkMode ? "dark" : "light";
+  const wordsLine = `${totalWordsLearned} ${totalWordsLearned === 1 ? "word" : "words"} learned`;
+
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 20 }}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + 8 }]}
       >
-        {/* ── HEADER ── */}
-        <View
-          style={[styles.header, { paddingTop: insets.top + spacing[5] }]}
-        >
-          <TouchableOpacity
-            style={styles.avatarWrapper}
-            activeOpacity={0.8}
-            onPress={() => {
-              Alert.alert(
-                "Choose avatar source",
-                "",
-                [
-                  { text: "Camera", onPress: () => handlePickImage(true) },
-                  {
-                    text: "Photo Library",
-                    onPress: () => handlePickImage(false),
-                  },
-                  { text: "Cancel", style: "cancel" },
-                ],
-                { cancelable: true },
-              );
-            }}
-          >
-            {userAvatar ? (
-              <Image source={{ uri: userAvatar }} style={styles.avatar} />
-            ) : (
-              <View style={styles.avatarFallback}>
-                {userName ? (
-                  <Text style={styles.avatarInitial}>
-                    {userName.charAt(0).toUpperCase()}
+        {/* Who you are */}
+        <View style={styles.identity}>
+          <Pressable onPress={chooseAvatar} accessibilityRole="button" accessibilityLabel="Change your photo" hitSlop={4}>
+            <View style={[styles.avatarLedge, { backgroundColor: blue[600] }]}>
+              {userAvatar ? (
+                <Image source={{ uri: userAvatar }} style={[styles.avatar, { borderColor: colors.surface }]} />
+              ) : (
+                <View style={[styles.avatar, { backgroundColor: blue[400], borderColor: colors.surface }]}>
+                  <Text variant="plain" style={styles.avatarInitial}>
+                    {(userName || "L").charAt(0).toUpperCase()}
                   </Text>
-                ) : (
-                  <Ionicons name="person" size={42} color="#fff" />
-                )}
-              </View>
-            )}
-            <View style={styles.cameraBadge}>
-              <Ionicons name="camera" size={12} color="#fff" />
+                </View>
+              )}
             </View>
-          </TouchableOpacity>
-
-          <Text style={styles.headerName}>{userName || "Learner"}</Text>
-          {userBio || auth.currentUser?.email ? (
-            <Text style={styles.headerSub}>
-              {userBio || auth.currentUser?.email}
+            <View style={[styles.cameraBadge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+              <Ionicons name="camera" size={13} color={blue[600]} />
+            </View>
+          </Pressable>
+          <View style={styles.identityText}>
+            <Text variant="plain" style={[type.screenTitle, { color: colors.textHeading }]} numberOfLines={1} accessibilityRole="header">
+              {userName || "Learner"}
             </Text>
-          ) : null}
-
-          <View style={styles.statsRow}>
-            <View style={styles.statItem}>
-              <Text style={styles.statNum} testID="stat-words">{totalWordsLearned}</Text>
-              <Text style={styles.statLabel}>Words</Text>
-            </View>
-            <View style={styles.statDivider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statNum}>{currentStreak}</Text>
-              <Text style={styles.statLabel}>Streak</Text>
-            </View>
-            <View style={styles.statDivider} />
-            <View style={styles.statItem}>
-              <Text style={styles.statNum}>{longestStreak}</Text>
-              <Text style={styles.statLabel}>Best streak</Text>
-            </View>
+            <Text variant="plain" style={[styles.subtitle, { color: colors.textBody }]} numberOfLines={1}>
+              {subtitle}
+            </Text>
           </View>
         </View>
 
-        {/* ── BODY ── */}
-        <View style={styles.body}>
-          {/* Achievements */}
-          <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
-            ACHIEVEMENTS
-          </Text>
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
-            {achievements.map((a, idx) => (
-              <View
-                key={a.id}
-                style={[
-                  styles.achievementRow,
-                  idx < achievements.length - 1 && {
-                    borderBottomWidth: StyleSheet.hairlineWidth,
-                    borderBottomColor: colors.border,
-                  },
-                  !a.unlocked && { opacity: 0.4 },
-                ]}
-              >
-                <View
-                  style={[
-                    styles.iconCircle,
-                    { backgroundColor: iconBg },
-                  ]}
-                >
-                  <Ionicons
-                    name={a.icon}
-                    size={18}
-                    color={a.unlocked ? a.color : colors.textHint}
-                  />
-                </View>
-                <Text
-                  style={[
-                    styles.menuLabel,
-                    {
-                      color: a.unlocked
-                        ? colors.textHeading
-                        : colors.textMuted,
-                    },
-                  ]}
-                >
-                  {a.name}
-                </Text>
-                {a.unlocked && (
-                  <View style={styles.unlockedBadge}>
-                    <Ionicons
-                      name="checkmark-circle"
-                      size={16}
-                      color={colors.correct}
-                    />
-                  </View>
-                )}
+        {/* The one hero: sign-in pitch for guests, the next badge otherwise */}
+        {isGuest ? (
+          <HeroCard style={styles.heroFace}>
+            <View style={styles.heroTop}>
+              <View style={styles.heroIcon}>
+                <Ionicons name="cloud-upload" size={22} color="#FFFFFF" />
               </View>
-            ))}
-          </View>
-
-          {/* Learning */}
-          <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
-            LEARNING
-          </Text>
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
-            <MenuRow
-              icon="flag-outline"
-              label="Daily Goal"
-              value={`${dailyGoal} words`}
-              onPress={() => setShowDailyGoalModal(true)}
-              iconBg={iconBg}
-              colors={colors}
-            />
-            <MenuRow
-              icon="time-outline"
-              label="First Reminder"
-              value={reminderTime}
-              onPress={() => setShowReminderTimeModal(true)}
-              iconBg={iconBg}
-              colors={colors}
-            />
-            <View
-              style={[
-                styles.menuRow,
-                {
-                  borderBottomWidth: StyleSheet.hairlineWidth,
-                  borderBottomColor: colors.border,
-                },
-              ]}
-            >
-              <View style={styles.menuLeft}>
-                <View
-                  style={[styles.iconCircle, { backgroundColor: iconBg }]}
-                >
-                  <Ionicons
-                    name="alarm-outline"
-                    size={18}
-                    color={colors.textMuted}
-                  />
-                </View>
-                <Text
-                  style={[styles.menuLabel, { color: colors.textHeading }]}
-                >
-                  Remind every
+              <View style={styles.heroText}>
+                <Text variant="plain" style={[type.cardTitle, styles.onHero]}>Back up your progress</Text>
+                <Text variant="plain" style={styles.heroSub}>
+                  {totalWordsLearned > 0
+                    ? `Sign in so your ${totalWordsLearned === 1 ? "word" : `${totalWordsLearned} words`} and streak follow you to a new phone.`
+                    : "Sign in so your words and streak follow you to a new phone."}
                 </Text>
-              </View>
-              <View style={styles.chipRow}>
-                {[1, 2, 3, 4].map((h) => (
-                  <TouchableOpacity
-                    key={h}
-                    onPress={() => setNotificationInterval(h)}
-                    style={[
-                      styles.chip,
-                      {
-                        backgroundColor:
-                          notificationInterval === h
-                            ? colors.primary
-                            : iconBg,
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={{
-                        fontSize: 13,
-                        fontWeight: "600",
-                        color:
-                          notificationInterval === h
-                            ? "#fff"
-                            : colors.textMuted,
-                      }}
-                    >
-                      {h}h
-                    </Text>
-                  </TouchableOpacity>
-                ))}
               </View>
             </View>
-            <View style={styles.noticeRow}>
-              <Text style={[styles.noticeText, { color: colors.textMuted }]}>
-                Scheduled at: {notificationPreview}
+            <LedgeButton
+              title="Sign in or create account"
+              tone="reward"
+              height={52}
+              onPress={() => router.push("/auth")}
+              testID="profile-sign-in"
+            />
+          </HeroCard>
+        ) : (
+          <HeroCard style={[styles.heroFace, styles.heroRow]}>
+            <View style={styles.nextBadge}>
+              {next ? (
+                <Text variant="plain" style={styles.nextBadgeMark}>{next.mark}</Text>
+              ) : (
+                <Ionicons name="trophy" size={24} color="#FFFFFF" />
+              )}
+            </View>
+            <View style={styles.heroText}>
+              <Text variant="plain" style={[type.label, { color: heroText.muted }]}>
+                {next ? "NEXT BADGE" : "ALL BADGES EARNED"}
               </Text>
-            </View>
-          </View>
-
-          {/* Notifications */}
-          <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
-            NOTIFICATIONS
-          </Text>
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
-            <View style={[styles.menuRow, styles.menuRowLast]}>
-              <View style={styles.menuLeft}>
-                <View
-                  style={[styles.iconCircle, { backgroundColor: iconBg }]}
-                >
-                  <Ionicons
-                    name="notifications-outline"
-                    size={18}
-                    color={colors.textMuted}
-                  />
+              <Text variant="plain" style={[type.cardTitle, styles.onHero]}>
+                {next
+                  ? `${next.target - next.current} ${next.target - next.current === 1 ? "word" : "words"} to ${next.label.toLowerCase()}`
+                  : "You’ve earned every badge"}
+              </Text>
+              {next && (
+                <View style={styles.bar}>
+                  <View style={[styles.barFill, { width: `${Math.round((next.current / next.target) * 100)}%` }]} />
                 </View>
-                <Text
-                  style={[styles.menuLabel, { color: colors.textHeading }]}
-                >
-                  Daily Reminders
+              )}
+            </View>
+          </HeroCard>
+        )}
+
+        {/* Badges */}
+        <View style={styles.sectionHead}>
+          <SectionLabel>Badges</SectionLabel>
+          <Text variant="plain" style={[styles.sectionMeta, { color: colors.textBody }]} testID="stat-words">
+            {wordsLine}
+          </Text>
+        </View>
+        <View style={[styles.card, styles.badgeCard, { backgroundColor: colors.surface }]}>
+          {badgeItems.map((b) => (
+            <BadgeTile key={b.id} badge={b} />
+          ))}
+        </View>
+
+        {/* Daily learning: goal and reminders together */}
+        <SectionLabel>Daily learning</SectionLabel>
+        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+          <SettingRow
+            first
+            icon="flag"
+            iconBg={colors.correctLight}
+            iconFg={colors.correctLightText}
+            label="Daily goal"
+            sub={`${dailyGoal} ${dailyGoal === 1 ? "word" : "words"} a day`}
+            right={
+              <View style={styles.stepper}>
+                <StepButton icon="remove" label="Fewer words a day" disabled={dailyGoal <= 1} onPress={() => setDailyGoal(dailyGoal - 1)} />
+                <Text variant="plain" style={[styles.stepValue, { color: colors.textHeading }]} accessibilityLabel={`Daily goal ${dailyGoal} words`}>
+                  {dailyGoal}
                 </Text>
+                <StepButton icon="add" label="More words a day" disabled={dailyGoal >= 10} onPress={() => setDailyGoal(dailyGoal + 1)} />
               </View>
+            }
+          />
+          <SettingRow
+            icon="notifications"
+            iconBg={colors.streakLight}
+            iconFg={amber[400]}
+            label="Reminders"
+            sub={reminderEnabled ? "Nudges to learn through the day" : "Off"}
+            right={
               <Switch
                 value={reminderEnabled}
                 onValueChange={toggleReminders}
-                trackColor={{
-                  false: colors.border,
-                  true: colors.primaryLight,
-                }}
-                thumbColor={
-                  reminderEnabled ? colors.primary : colors.textMuted
-                }
+                trackColor={{ false: colors.border, true: blue[400] }}
+                thumbColor="#FFFFFF"
+                ios_backgroundColor={colors.border}
+                accessibilityLabel="Daily reminders"
               />
-            </View>
-          </View>
-
-          {/* Appearance */}
-          <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
-            APPEARANCE
-          </Text>
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
-            <View style={[styles.menuRow, styles.menuRowLast]}>
-              <View style={styles.menuLeft}>
-                <View
-                  style={[styles.iconCircle, { backgroundColor: iconBg }]}
+            }
+          />
+          {reminderEnabled && (
+            <View style={[styles.reminderBox, { borderTopColor: colors.border }]}>
+              <View style={styles.reminderLine}>
+                <Text variant="plain" style={[styles.reminderLabel, { color: colors.textBody }]}>First at</Text>
+                <Pressable
+                  onPress={() => setShowReminderTimeModal(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`First reminder at ${reminderTime}. Change`}
+                  style={({ pressed }) => [styles.timeChip, { backgroundColor: colors.primaryLight }, pressed && styles.pressed]}
                 >
-                  <Ionicons
-                    name="moon-outline"
-                    size={18}
-                    color={colors.textMuted}
+                  <Text variant="plain" style={[styles.timeText, { color: colors.primaryLightText }]}>{reminderTime}</Text>
+                </Pressable>
+              </View>
+              <View style={styles.reminderLine}>
+                <Text variant="plain" style={[styles.reminderLabel, { color: colors.textBody }]}>Then every</Text>
+                <View style={styles.intervalPicker}>
+                  <Segmented
+                    label="Remind every"
+                    value={notificationInterval}
+                    onChange={setNotificationInterval}
+                    options={[1, 2, 3, 4].map((h) => ({ value: h, label: `${h}h` }))}
                   />
                 </View>
-                <Text
-                  style={[styles.menuLabel, { color: colors.textHeading }]}
-                >
-                  Dark Mode
-                </Text>
               </View>
-              <Switch
-                value={isDark}
-                onValueChange={setDarkMode}
-                trackColor={{
-                  false: colors.border,
-                  true: colors.primaryLight,
-                }}
-                thumbColor={isDark ? colors.primary : colors.textMuted}
-              />
-            </View>
-          </View>
-
-          {/* Account */}
-          <Text style={[styles.sectionLabel, { color: colors.textMuted }]}>
-            ACCOUNT
-          </Text>
-          <View style={[styles.card, { backgroundColor: colors.surface }]}>
-            {isGuest ? (
-              <MenuRow
-                icon="person-add-outline"
-                label="Sign in to back up progress"
-                onPress={() => router.push("/auth")}
-                iconBg={iconBg}
-                colors={colors}
-                last={!__DEV__}
-              />
-            ) : (
-              <MenuRow
-                icon="person-outline"
-                label="Edit Profile"
-                onPress={openEditProfile}
-                iconBg={iconBg}
-                colors={colors}
-              />
-            )}
-            {/* Testing aid only: never shown in store builds */}
-            {__DEV__ && (
-              <MenuRow
-                icon="refresh-outline"
-                label="Reset Onboarding"
-                onPress={resetOnboarding}
-                iconBg={iconBg}
-                colors={colors}
-                last={isGuest}
-              />
-            )}
-            {!isGuest && (
-            <>
-            <TouchableOpacity
-              style={[
-                styles.menuRow,
-                {
-                  borderBottomWidth: StyleSheet.hairlineWidth,
-                  borderBottomColor: colors.border,
-                },
-              ]}
-              onPress={handleLogout}
-              activeOpacity={0.7}
-              testID="logout-button"
-              accessibilityRole="button"
-              accessibilityLabel="Log out of your account"
-            >
-              <View style={styles.menuLeft}>
-                <View
-                  style={[styles.iconCircle, { backgroundColor: iconBg }]}
-                >
-                  <Ionicons
-                    name="log-out-outline"
-                    size={18}
-                    color={colors.textMuted}
-                  />
-                </View>
-                <Text style={[styles.menuLabel, { color: colors.textHeading }]}>
-                  Log Out
-                </Text>
-              </View>
-              <Ionicons
-                name="chevron-forward"
-                size={15}
-                color={colors.textHint}
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.menuRow, styles.menuRowLast]}
-              onPress={openDeleteModal}
-              activeOpacity={0.7}
-            >
-              <View style={styles.menuLeft}>
-                <View
-                  style={[
-                    styles.iconCircle,
-                    { backgroundColor: dangerIconBg },
-                  ]}
-                >
-                  <Ionicons
-                    name="trash-outline"
-                    size={18}
-                    color={colors.wrong}
-                  />
-                </View>
-                <Text style={[styles.menuLabel, { color: colors.wrong }]}>
-                  Delete Account
-                </Text>
-              </View>
-              <Ionicons
-                name="chevron-forward"
-                size={15}
-                color={colors.wrong}
-              />
-            </TouchableOpacity>
-            </>
-            )}
-          </View>
-
-          {isSchedulingNotifications && (
-            <View style={styles.schedulingRow}>
-              <ActivityIndicator size="small" color={colors.primary} />
-              <Text
-                style={{
-                  fontSize: 12,
-                  color: colors.textMuted,
-                  marginLeft: spacing[2],
-                }}
-              >
-                Scheduling notifications...
+              <Text variant="plain" style={[styles.schedule, { color: colors.textBody }]}>
+                {notificationPreview.split(", ").join(" · ")}
               </Text>
+              {isSchedulingNotifications && (
+                <View style={styles.schedulingRow}>
+                  <ActivityIndicator size="small" color={colors.primary} />
+                  <Text variant="plain" style={[styles.schedule, { color: colors.textBody }]}>Scheduling…</Text>
+                </View>
+              )}
             </View>
           )}
         </View>
+
+        {/* Appearance */}
+        <SectionLabel>Appearance</SectionLabel>
+        <View style={[styles.card, styles.appearance, { backgroundColor: colors.surface }]}>
+          <Segmented
+            label="Appearance"
+            value={theme}
+            onChange={(v) => setDarkMode(v === "system" ? null : v === "dark")}
+            options={[
+              { value: "system", label: "System" },
+              { value: "light", label: "Light" },
+              { value: "dark", label: "Dark" },
+            ]}
+          />
+        </View>
+
+        {/* Account (signed in) and the dev-only reset */}
+        {(!isGuest || __DEV__) && (
+          <>
+            <SectionLabel>{isGuest ? "Developer" : "Account"}</SectionLabel>
+            <View style={[styles.card, { backgroundColor: colors.surface }]}>
+              {!isGuest && (
+                <>
+                  <SettingRow
+                    first
+                    icon="person"
+                    iconBg={colors.primaryLight}
+                    iconFg={colors.primaryLightText}
+                    label="Edit profile"
+                    sub="Name, bio, password"
+                    onPress={openEditProfile}
+                  />
+                  <SettingRow
+                    icon="log-out"
+                    iconBg={colors.background}
+                    iconFg={colors.textBody}
+                    label="Log out"
+                    onPress={handleLogout}
+                    testID="logout-button"
+                    accessibilityLabel="Log out of your account"
+                  />
+                  <SettingRow
+                    icon="trash"
+                    iconBg={colors.wrongLight}
+                    iconFg={colors.wrong}
+                    label="Delete account"
+                    onPress={openDeleteModal}
+                    danger
+                  />
+                </>
+              )}
+              {/* Testing aid only: never shown in store builds */}
+              {__DEV__ && (
+                <SettingRow
+                  first={isGuest}
+                  icon="refresh"
+                  iconBg={colors.background}
+                  iconFg={colors.textBody}
+                  label="Reset onboarding"
+                  onPress={resetOnboarding}
+                />
+              )}
+            </View>
+          </>
+        )}
       </ScrollView>
 
       {/* ── EDIT PROFILE MODAL ── */}
@@ -1217,63 +1124,6 @@ export default function ProfileScreen() {
         </KeyboardAvoidingView>
       </Modal>
 
-      {/* ── DAILY GOAL MODAL ── */}
-      <Modal
-        visible={showDailyGoalModal}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setShowDailyGoalModal(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View
-            style={[styles.modalSheet, { backgroundColor: colors.surface }]}
-          >
-            <View style={styles.modalHeader}>
-              <Text variant="h4" color="heading">
-                Daily Goal
-              </Text>
-              <Pressable onPress={() => setShowDailyGoalModal(false)}>
-                <Ionicons name="close" size={24} color={colors.textHeading} />
-              </Pressable>
-            </View>
-
-            <Text variant="body" color="muted" style={styles.modalDescription}>
-              Select how many words you want to learn per day (1-10)
-            </Text>
-
-            <View style={styles.goalGrid}>
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((goal) => (
-                <Pressable
-                  key={goal}
-                  style={[
-                    styles.goalButton,
-                    {
-                      backgroundColor:
-                        dailyGoal === goal
-                          ? colors.primary
-                          : colors.background,
-                      borderColor:
-                        dailyGoal === goal ? colors.primary : colors.border,
-                    },
-                  ]}
-                  onPress={() => handleDailyGoalChange(goal)}
-                >
-                  <View style={styles.goalButtonInner}>
-                    <Text
-                      variant="h4"
-                      color={dailyGoal === goal ? "white" : "heading"}
-                      style={styles.goalButtonText}
-                    >
-                      {goal}
-                    </Text>
-                  </View>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-        </View>
-      </Modal>
-
       {/* ── REMINDER TIME MODAL ── */}
       <Modal
         visible={showReminderTimeModal}
@@ -1398,164 +1248,73 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  content: { paddingHorizontal: 16, paddingBottom: 28, gap: 14 },
+  pressed: { opacity: 0.75 },
+  disabled: { opacity: 0.4 },
 
-  // ── Header ──────────────────────────────────────────────────────────────────
-  header: {
-    backgroundColor: HEADER_BG,
-    alignItems: "center",
-    paddingHorizontal: spacing[6],
-    paddingBottom: spacing[8],
-  },
-  avatarWrapper: { position: "relative", marginBottom: spacing[4] },
-  avatar: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    borderWidth: 3,
-    borderColor: "rgba(255,255,255,0.25)",
-  },
-  avatarFallback: {
-    width: 90,
-    height: 90,
-    borderRadius: 45,
-    backgroundColor: "rgba(255,255,255,0.12)",
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 3,
-    borderColor: "rgba(255,255,255,0.18)",
-  },
-  avatarInitial: { fontSize: 38, color: "#fff", fontWeight: "700" },
+  identity: { flexDirection: "row", alignItems: "center", gap: 14 },
+  identityText: { flex: 1 },
+  subtitle: { fontSize: 14, fontWeight: "700" },
+  avatarLedge: { width: 64, height: 68, borderRadius: 34, paddingBottom: 4 },
+  avatar: { width: 64, height: 64, borderRadius: 32, borderWidth: 3, alignItems: "center", justifyContent: "center" },
+  avatarInitial: { color: "#FFFFFF", fontSize: 27, fontWeight: "900" },
   cameraBadge: {
-    position: "absolute",
-    bottom: 2,
-    right: 2,
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: "#378ADD",
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 2,
-    borderColor: HEADER_BG,
-  },
-  headerName: {
-    fontSize: 22,
-    fontWeight: "700",
-    color: "#FFFFFF",
-    marginBottom: spacing[1],
-  },
-  headerSub: {
-    fontSize: 14,
-    color: "rgba(255,255,255,0.5)",
-  },
-  statsRow: {
-    flexDirection: "row",
-    marginTop: spacing[5],
-    paddingTop: spacing[5],
-    borderTopWidth: 1,
-    borderTopColor: "rgba(255,255,255,0.1)",
-    width: "100%",
-  },
-  statItem: { flex: 1, alignItems: "center" },
-  statNum: { fontSize: 22, fontWeight: "700", color: "#FFFFFF" },
-  statLabel: {
-    fontSize: 12,
-    color: "rgba(255,255,255,0.5)",
-    marginTop: 2,
-  },
-  statDivider: {
-    width: 1,
-    height: 36,
-    backgroundColor: "rgba(255,255,255,0.1)",
-    alignSelf: "center",
+    position: "absolute", right: -4, bottom: -2, width: 26, height: 26, borderRadius: 13,
+    borderWidth: 1.5, alignItems: "center", justifyContent: "center",
   },
 
-  // ── Body ────────────────────────────────────────────────────────────────────
-  body: { paddingHorizontal: spacing[4], paddingTop: spacing[5] },
+  heroFace: { padding: 18, gap: 14 },
+  heroRow: { flexDirection: "row", alignItems: "center" },
+  heroTop: { flexDirection: "row", gap: 12, alignItems: "flex-start" },
+  heroIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: heroText.chip, alignItems: "center", justifyContent: "center" },
+  heroText: { flex: 1, gap: 4 },
+  onHero: { color: "#FFFFFF" },
+  heroSub: { color: heroText.muted, fontSize: 15, lineHeight: 21 },
+  nextBadge: {
+    width: 60, height: 60, borderRadius: 30, borderWidth: 2, borderStyle: "dashed",
+    borderColor: "rgba(255,255,255,0.7)", backgroundColor: heroText.chip, alignItems: "center", justifyContent: "center",
+  },
+  nextBadgeMark: { color: "#FFFFFF", fontSize: 20, fontWeight: "900" },
+  bar: { height: 12, borderRadius: 6, backgroundColor: "rgba(255,255,255,0.22)", overflow: "hidden", marginTop: 4 },
+  barFill: { height: "100%", borderRadius: 6, backgroundColor: amber[200] },
 
-  sectionLabel: {
-    fontSize: 11,
-    fontWeight: "600",
-    letterSpacing: 0.9,
-    marginBottom: spacing[2],
-    marginLeft: spacing[1],
-  },
+  sectionHead: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", marginBottom: -6 },
+  sectionMeta: { fontSize: 13, fontWeight: "700" },
+  card: { borderRadius: radius.card, paddingHorizontal: 16, paddingVertical: 2, marginTop: -6 },
+  badgeCard: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 8, paddingVertical: 16 },
+  badge: { flex: 1, alignItems: "center", gap: 4 },
+  badgeSlot: { height: 58, justifyContent: "flex-start" },
+  badgeFace: { width: 54, height: 54, borderRadius: 27, alignItems: "center", justifyContent: "center" },
+  badgeDashed: { borderWidth: 2, borderStyle: "dashed" },
+  badgeMark: { fontSize: 18, fontWeight: "900" },
+  badgeLabel: { fontSize: 12, fontWeight: "800" },
+  badgeMeta: { fontSize: 11, fontWeight: "700" },
 
-  card: {
-    borderRadius: 14,
-    overflow: "hidden",
-    marginBottom: spacing[1],
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    elevation: 2,
-  },
+  row: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 12, minHeight: 60 },
+  rowText: { flex: 1 },
+  rowLabel: { fontSize: 17, fontWeight: "800" },
+  rowSub: { fontSize: 13, fontWeight: "700" },
+  iconTile: { width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center" },
 
-  menuRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: spacing[4],
-    paddingVertical: spacing[3] + 2,
-    minHeight: 54,
-  },
-  menuRowLast: {},
-  menuLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[3],
-    flex: 1,
-  },
-  menuLabel: { fontSize: 15, fontWeight: "500" },
-  menuRight: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[1],
-  },
-  menuValue: { fontSize: 14 },
+  stepper: { flexDirection: "row", alignItems: "center", gap: 10 },
+  stepFace: { width: 34, height: 31, alignItems: "center", justifyContent: "center", borderWidth: 1.5, borderRadius: 11 },
+  stepValue: { fontSize: 17, fontWeight: "900", minWidth: 22, textAlign: "center" },
 
-  iconCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
-  },
+  reminderBox: { borderTopWidth: 1.5, paddingVertical: 12, gap: 10 },
+  reminderLine: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  reminderLabel: { fontSize: 15, fontWeight: "800" },
+  timeChip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  timeText: { fontSize: 15, fontWeight: "900" },
+  intervalPicker: { width: 200 },
+  schedule: { fontSize: 13, fontWeight: "700" },
+  schedulingRow: { flexDirection: "row", alignItems: "center", gap: 8 },
 
-  chipRow: { flexDirection: "row", gap: spacing[2] },
-  chip: {
-    paddingHorizontal: spacing[3],
-    paddingVertical: spacing[1] + 2,
-    borderRadius: 8,
-    minWidth: 36,
-    alignItems: "center",
-  },
+  appearance: { paddingVertical: 12 },
+  segment: { flexDirection: "row", gap: 4, padding: 4, borderRadius: 14 },
+  segmentItem: { flex: 1 },
+  segmentFace: { height: 34, alignItems: "center", justifyContent: "center", borderRadius: 11 },
+  segmentText: { fontSize: 15, fontWeight: "800" },
 
-  noticeRow: {
-    paddingHorizontal: spacing[4],
-    paddingBottom: spacing[3],
-  },
-  noticeText: { fontSize: 11 },
-
-  achievementRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: spacing[4],
-    paddingVertical: spacing[3] + 2,
-    gap: spacing[3],
-    minHeight: 54,
-  },
-  unlockedBadge: { marginLeft: "auto" },
-
-  schedulingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: spacing[4],
-  },
-
-  // ── Modals ──────────────────────────────────────────────────────────────────
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
@@ -1576,22 +1335,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing[4],
   },
   modalDescription: { marginBottom: spacing[6] },
-
-  goalGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: spacing[3],
-    justifyContent: "center",
-  },
-  goalButton: {
-    width: "22%",
-    aspectRatio: 1,
-    borderRadius: borderRadius.lg,
-    borderWidth: 2,
-    overflow: "hidden",
-  },
-  goalButtonInner: { flex: 1, justifyContent: "center", alignItems: "center" },
-  goalButtonText: { lineHeight: 20, includeFontPadding: false },
 
   timePickerContainer: {
     flexDirection: "row",

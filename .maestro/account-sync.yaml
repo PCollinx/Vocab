@@ -76,7 +76,7 @@ tags: [emulator]
     id: "tab-profile"
 - assertVisible:
     id: "stat-words"
-    text: "1"
+    text: "1 word learned"
 - scrollUntilVisible:
     element:
       id: "logout-button"
