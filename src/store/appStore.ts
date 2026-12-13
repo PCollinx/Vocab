@@ -25,7 +25,7 @@ import {
 } from "../data/wordList";
 import * as FileSystem from "expo-file-system/legacy";
 import { generateQuizQuestions } from "../utils/quizGenerator";
-import { pickReviewWords } from "../utils/reviewPicker";
+import { pickReviewWords, pickSavedWords } from "../utils/reviewPicker";
 import { localDateKey, shiftDateKey } from "../utils/date";
 import { scheduleWordReminders, cancelAllNotifications } from "../services/notificationService";
 
@@ -578,11 +578,25 @@ export const useAppStore = create<AppState>()(
 
       // ========== Quiz ==========
       startQuiz: async (scope: QuizScope = "review") => {
-        // Quiz on learned words; fall back to new ones until there are enough.
-        const ids = pickReviewWords(get().learnedWords, 5, scope === "today" ? localDateKey() : undefined);
-        let quizWords = ids.length >= 4 ? await getWords(ids.map(word => ({ word }))) : [];
-        const fromLearned = quizWords.length >= 4;
-        if (!fromLearned) quizWords = await getWords(getRandomWords(5));
+        let quizWords: Word[];
+        let fromLearned: boolean;
+        if (scope === "saved") {
+          // Saved words are stored whole: the ones still to learn first, then
+          // the rest; top up with new words if too few are saved to quiz on.
+          quizWords = pickSavedWords(get().bookmarkedWords, get().learnedWords, 5);
+          fromLearned = quizWords.length >= 4;
+          if (!fromLearned) {
+            const extra = await getWords(getRandomWords(5 - quizWords.length + 1));
+            const have = new Set(quizWords.map(w => w.word.toLowerCase()));
+            quizWords = [...quizWords, ...extra.filter(w => !have.has(w.word.toLowerCase()))].slice(0, 5);
+          }
+        } else {
+          // Quiz on learned words; fall back to new ones until there are enough.
+          const ids = pickReviewWords(get().learnedWords, 5, scope === "today" ? localDateKey() : undefined);
+          quizWords = ids.length >= 4 ? await getWords(ids.map(word => ({ word }))) : [];
+          fromLearned = quizWords.length >= 4;
+          if (!fromLearned) quizWords = await getWords(getRandomWords(5));
+        }
 
         if (quizWords.length < 4) {
           if (__DEV__) console.error("Not enough words for quiz");

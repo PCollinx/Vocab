@@ -1,205 +1,275 @@
+/**
+ * Saved: words you kept to come back to, as a study list (design pass
+ * 2026-12-13, option A). One hero offers a quiz on the saved words still to
+ * learn; tabs filter by status; search narrows the list.
+ */
 import { useMemo, useState } from "react";
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  TextInput,
-} from "react-native";
+import { FlatList, Pressable, StyleSheet, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { Container, Text, Card, Badge, ScreenHeader } from "../../src/components";
-import { spacing, borderRadius } from "../../src/constants";
+import { Container, HeroCard, Ledge, LedgeButton, Text } from "../../src/components";
+import { heroText, ledge, radius, type } from "../../src/constants/design";
+import { fontFor } from "../../src/constants/fonts";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useAppStore } from "../../src/store/appStore";
+import { Word } from "../../src/types";
 
-export default function BookmarksScreen() {
+type Filter = "all" | "toLearn" | "learned";
+
+function FilterTab({ label, count, active, onPress }: {
+  label: string;
+  count: number;
+  active: boolean;
+  onPress: () => void;
+}) {
+  const { colors } = useTheme();
+  const ink = active ? "#FFFFFF" : colors.textHeading;
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="tab"
+      accessibilityLabel={`${label}, ${count}`}
+      accessibilityState={{ selected: active }}
+    >
+      {({ pressed }) => (
+        <Ledge tone={active ? "action" : "neutral"} depth={ledge.small} borderRadius={14} pressed={pressed} faceStyle={styles.filterFace}>
+          <Text variant="plain" style={[styles.filterText, { color: ink }]}>
+            {label} {count}
+          </Text>
+        </Ledge>
+      )}
+    </Pressable>
+  );
+}
+
+function SavedRow({ word, learned, onPress }: { word: Word; learned: boolean; onPress: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${word.word}, ${word.partOfSpeech}. ${learned ? "Learned" : "To learn"}. Open word`}
+      style={({ pressed }) => [styles.row, { backgroundColor: colors.surface }, pressed && styles.pressed]}
+    >
+      <View style={styles.rowText}>
+        <Text variant="plain" style={[styles.rowWord, { color: colors.textHeading }]} numberOfLines={1}>
+          {word.word}
+          {!!word.partOfSpeech && (
+            <Text variant="plain" style={[styles.rowPos, { color: colors.textBody }]}>
+              {"  "}
+              {word.partOfSpeech}
+            </Text>
+          )}
+        </Text>
+        <Text variant="plain" style={[type.body, { color: colors.textBody }]} numberOfLines={1}>
+          {word.definition}
+        </Text>
+      </View>
+      {learned ? (
+        <View style={[styles.check, { backgroundColor: colors.correct }]}>
+          <Ionicons name="checkmark" size={15} color={colors.correctText} />
+        </View>
+      ) : (
+        <View style={[styles.toLearn, { backgroundColor: colors.streakLight }]}>
+          <Text variant="plain" style={[styles.toLearnText, { color: colors.streakLightText }]}>
+            To learn
+          </Text>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+export default function SavedScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { bookmarkedWords, learnedWords } = useAppStore();
+  const { bookmarkedWords, learnedWords, endQuiz } = useAppStore();
   const [query, setQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(20);
+  const [filter, setFilter] = useState<Filter>("all");
 
-  const filteredBookmarks = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return bookmarkedWords;
-    return bookmarkedWords.filter((word) =>
-      word.word.toLowerCase().includes(normalized) ||
-      word.definition.toLowerCase().includes(normalized) ||
-      word.partOfSpeech.toLowerCase().includes(normalized) ||
-      word.category.toLowerCase().includes(normalized)
-    );
-  }, [bookmarkedWords, query]);
-
-  const visibleBookmarks = filteredBookmarks.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredBookmarks.length;
-
+  // Learned ids are the bare, lower-case word; saved ids also carry the
+  // category, so match on the word itself.
   const learnedSet = useMemo(
-    () => new Set(learnedWords.map((item) => item.wordId.toLowerCase())),
+    () => new Set(learnedWords.map((w) => w.wordId.toLowerCase())),
     [learnedWords],
   );
+  const isLearned = (w: Word) => learnedSet.has(w.word.toLowerCase());
 
-  const openWord = (word: string) => {
-    router.push(`/word/${encodeURIComponent(word.toLowerCase())}`);
+  const toLearnCount = bookmarkedWords.filter((w) => !isLearned(w)).length;
+  const learnedCount = bookmarkedWords.length - toLearnCount;
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return bookmarkedWords.filter((w) => {
+      const learned = learnedSet.has(w.word.toLowerCase());
+      if (filter === "toLearn" && learned) return false;
+      if (filter === "learned" && !learned) return false;
+      if (!q) return true;
+      return (
+        w.word.toLowerCase().includes(q) ||
+        w.definition.toLowerCase().includes(q) ||
+        w.partOfSpeech.toLowerCase().includes(q)
+      );
+    });
+  }, [bookmarkedWords, learnedSet, filter, query]);
+
+  const openWord = (word: string) => router.push(`/word/${encodeURIComponent(word.toLowerCase())}`);
+  const practise = () => {
+    endQuiz(); // a review quiz may still be open; start fresh on saved words
+    router.push({ pathname: "/quiz", params: { scope: "saved" } });
   };
 
-  return (
-    <Container>
-      <ScrollView
-        style={styles.scroll}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        <ScreenHeader
-          iconName="bookmark"
-          eyebrow="WORD LIBRARY"
-          title="Bookmarks"
-          subtitle="Your saved words in one place"
-          count={bookmarkedWords.length}
-          countLabel="saved"
+  const summary =
+    bookmarkedWords.length === 0
+      ? "Words you keep to come back to"
+      : `${bookmarkedWords.length} ${bookmarkedWords.length === 1 ? "word" : "words"}` +
+        (toLearnCount > 0 ? ` · ${toLearnCount} still to learn` : " · all learned");
+
+  const title = (
+    <View style={styles.titleBlock}>
+      <Text variant="plain" style={[type.screenTitle, { color: colors.textHeading }]} accessibilityRole="header">
+        Saved
+      </Text>
+      <Text variant="plain" style={[styles.summary, { color: colors.textBody }]}>
+        {summary}
+      </Text>
+    </View>
+  );
+
+  if (bookmarkedWords.length === 0) {
+    return (
+      <Container padded={false}>
+        <View style={styles.screen}>
+          {title}
+          <View style={[styles.empty, { backgroundColor: colors.surface }]}>
+            <Ledge tone="action" depth={ledge.hero} borderRadius={24} faceStyle={styles.emptyIcon}>
+              <Ionicons name="bookmark" size={40} color="#FFFFFF" />
+            </Ledge>
+            <Text variant="plain" style={[styles.emptyTitle, { color: colors.textHeading }]}>
+              Nothing saved yet
+            </Text>
+            <Text variant="plain" style={[styles.emptyBody, { color: colors.textBody }]}>
+              Tap the bookmark on any word to keep it here, then practise your saved words in a quick quiz.
+            </Text>
+            <LedgeButton title="Find words on Home" onPress={() => router.navigate("/")} style={styles.emptyButton} />
+          </View>
+        </View>
+      </Container>
+    );
+  }
+
+  const header = (
+    <View style={styles.headerBlock}>
+      {title}
+      <HeroCard style={styles.heroFace}>
+        <Text variant="plain" style={[type.cardTitle, styles.heroTitle]}>
+          Practise your saved words
+        </Text>
+        <Text variant="plain" style={styles.heroSub}>
+          {toLearnCount > 0
+            ? `5 questions, starting with the ${toLearnCount === 1 ? "one" : toLearnCount} you haven’t learned yet`
+            : "You’ve learned them all. A quick quiz keeps them fresh."}
+        </Text>
+        <LedgeButton
+          title="Start the quiz"
+          icon="play"
+          tone="reward"
+          height={52}
+          onPress={practise}
+          testID="practise-saved"
+          style={styles.heroButton}
         />
+      </HeroCard>
 
-        <View style={styles.metricsRow}>
-          <View style={[styles.metricPill, { backgroundColor: colors.surface }]}>
-            <Ionicons name="bookmark" size={14} color={colors.primary} />
-            <Text variant="caption" color="heading">{bookmarkedWords.length} saved</Text>
-          </View>
-          <View style={[styles.metricPill, { backgroundColor: colors.surface }]}>
-            <Ionicons name="checkmark-circle" size={14} color={colors.correct} />
-            <Text variant="caption" color="heading">{learnedWords.length} learned</Text>
-          </View>
-        </View>
+      <View style={styles.filters} accessibilityRole="tablist">
+        <FilterTab label="All" count={bookmarkedWords.length} active={filter === "all"} onPress={() => setFilter("all")} />
+        <FilterTab label="To learn" count={toLearnCount} active={filter === "toLearn"} onPress={() => setFilter("toLearn")} />
+        <FilterTab label="Learned" count={learnedCount} active={filter === "learned"} onPress={() => setFilter("learned")} />
+      </View>
 
-        <View style={[styles.searchBar, { backgroundColor: colors.surface }]}>
-          <Ionicons name="search" size={18} color={colors.textMuted} />
-          <TextInput
-            style={[styles.searchInput, { color: colors.textBody }]}
-            placeholder="Filter saved words..."
-            placeholderTextColor={colors.textMuted}
-            value={query}
-            onChangeText={(text) => { setQuery(text); setVisibleCount(20); }}
-          />
-          {query.length > 0 && (
-            <TouchableOpacity onPress={() => { setQuery(""); setVisibleCount(20); }}>
-              <Ionicons name="close-circle" size={18} color={colors.textMuted} />
-            </TouchableOpacity>
-          )}
-        </View>
-
-        {filteredBookmarks.length === 0 ? (
-          <Card>
-            <View style={styles.emptyState}>
-              <Ionicons name="bookmark-outline" size={40} color={colors.textMuted} />
-              <Text variant="h4" color="heading">
-                {bookmarkedWords.length === 0 ? "No bookmarks yet" : "No matches found"}
-              </Text>
-              <Text variant="bodySmall" color="muted" style={styles.emptySubtext}>
-                {bookmarkedWords.length === 0
-                  ? "Tap the bookmark on any word to keep it here."
-                  : "Try searching by word, definition, or category."}
-              </Text>
-              {bookmarkedWords.length === 0 && (
-                <TouchableOpacity
-                  style={[styles.ctaBtn, { backgroundColor: colors.primary }]}
-                  onPress={() => router.push("/")}
-                >
-                  <Ionicons name="home-outline" size={16} color={colors.white} />
-                  <Text variant="label" color="white">Go to Home</Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          </Card>
-        ) : (
-          <View style={styles.list}>
-            {visibleBookmarks.map((word) => {
-              const isLearned = learnedSet.has(word.id.toLowerCase());
-              return (
-                <TouchableOpacity
-                  key={word.id}
-                  style={[styles.wordCard, { backgroundColor: colors.surface }]}
-                  activeOpacity={0.85}
-                  onPress={() => openWord(word.word)}
-                >
-                  <View style={styles.wordTopRow}>
-                    <Text variant="h4" color="heading" style={styles.wordTitle}>
-                      {word.word}
-                    </Text>
-                    <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-                  </View>
-
-                  <Text variant="bodySmall" color="muted" numberOfLines={2}>
-                    {word.definition}
-                  </Text>
-
-                  <View style={styles.wordMetaRow}>
-                    <Badge label={word.partOfSpeech} variant="primary" />
-                    <View style={styles.metaRight}>
-                      <View style={[styles.categoryPill, { backgroundColor: colors.background }]}>
-                        <Text variant="caption" color="muted">{word.category}</Text>
-                      </View>
-                      {isLearned && (
-                        <View style={[styles.learnedPill, { backgroundColor: colors.correctLight }]}>
-                          <Ionicons name="checkmark" size={12} color={colors.correct} />
-                          <Text variant="caption" style={{ color: colors.correct }}>Learned</Text>
-                        </View>
-                      )}
-                    </View>
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
-            {hasMore && (
-              <TouchableOpacity
-                style={[styles.loadMoreBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}
-                onPress={() => setVisibleCount(c => c + 20)}
-                activeOpacity={0.7}
-              >
-                <Text variant="body" color="primary">
-                  Load More ({filteredBookmarks.length - visibleCount} remaining)
-                </Text>
-              </TouchableOpacity>
-            )}
-          </View>
+      <View style={[styles.search, { backgroundColor: colors.surface }]}>
+        <Ionicons name="search" size={20} color={colors.textBody} />
+        <TextInput
+          style={[styles.searchInput, { color: colors.textHeading, fontFamily: fontFor("600") }]}
+          placeholder="Search saved words"
+          placeholderTextColor={colors.textMuted}
+          value={query}
+          onChangeText={setQuery}
+          returnKeyType="search"
+          autoCorrect={false}
+          accessibilityLabel="Search saved words"
+        />
+        {query.length > 0 && (
+          <Pressable onPress={() => setQuery("")} hitSlop={10} accessibilityRole="button" accessibilityLabel="Clear search">
+            <Ionicons name="close-circle" size={20} color={colors.textMuted} />
+          </Pressable>
         )}
+      </View>
+    </View>
+  );
 
-        <View style={styles.bottomSpacer} />
-      </ScrollView>
+  return (
+    <Container padded={false}>
+      <FlatList
+        data={visible}
+        keyExtractor={(w) => w.id}
+        renderItem={({ item }) => (
+          <SavedRow word={item} learned={isLearned(item)} onPress={() => openWord(item.word)} />
+        )}
+        ListHeaderComponent={header}
+        ListEmptyComponent={
+          <Text variant="plain" style={[styles.noMatch, { color: colors.textBody }]}>
+            {query ? `No saved words match “${query.trim()}”.` : filter === "toLearn" ? "Nothing left to learn here." : "No learned words here yet."}
+          </Text>
+        }
+        contentContainerStyle={styles.list}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        showsVerticalScrollIndicator={false}
+      />
     </Container>
   );
 }
 
 const styles = StyleSheet.create({
-  scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 20 },
-  metricsRow: { flexDirection: "row", gap: spacing[2], marginBottom: spacing[4] },
-  metricPill: {
-    flexDirection: "row", alignItems: "center", gap: spacing[1],
-    borderRadius: borderRadius.full, paddingVertical: spacing[2], paddingHorizontal: spacing[3],
+  pressed: { opacity: 0.8 },
+  screen: { flex: 1, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 16, gap: 12 },
+  list: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24, gap: 8 },
+  headerBlock: { gap: 12, marginBottom: 4 },
+  titleBlock: { gap: 0 },
+  summary: { fontSize: 15, fontWeight: "700" },
+
+  heroFace: { padding: 18, gap: 4 },
+  heroTitle: { color: "#FFFFFF" },
+  heroSub: { color: heroText.muted, fontSize: 15, lineHeight: 21 },
+  heroButton: { marginTop: 12 },
+
+  filters: { flexDirection: "row", gap: 8, marginTop: 4 },
+  filterFace: { height: 40, paddingHorizontal: 14, justifyContent: "center" },
+  filterText: { fontSize: 15, fontWeight: "800" },
+
+  search: {
+    height: 56,
+    borderRadius: radius.button,
+    paddingHorizontal: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
   },
-  searchBar: {
-    flexDirection: "row", alignItems: "center",
-    paddingHorizontal: spacing[4], paddingVertical: spacing[3],
-    borderRadius: borderRadius.xl, gap: spacing[3], marginBottom: spacing[4],
-  },
-  searchInput: { flex: 1, fontSize: 16 },
-  emptyState: { alignItems: "center", justifyContent: "center", paddingVertical: spacing[8], gap: spacing[3] },
-  emptySubtext: { textAlign: "center", maxWidth: 260 },
-  ctaBtn: {
-    marginTop: spacing[2], flexDirection: "row", alignItems: "center",
-    gap: spacing[2], borderRadius: borderRadius.full,
-    paddingHorizontal: spacing[4], paddingVertical: spacing[2],
-  },
-  list: { gap: spacing[3] },
-  loadMoreBtn: { borderWidth: 1, borderRadius: borderRadius.full, paddingVertical: spacing[3], alignItems: 'center', marginTop: spacing[2] },
-  wordCard: { borderRadius: borderRadius.xl, padding: spacing[4], gap: spacing[3] },
-  wordTopRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  wordTitle: { flex: 1, marginRight: spacing[2] },
-  wordMetaRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing[2] },
-  metaRight: { flexDirection: "row", alignItems: "center", gap: spacing[2] },
-  categoryPill: { borderRadius: borderRadius.full, paddingHorizontal: spacing[3], paddingVertical: spacing[1] },
-  learnedPill: {
-    flexDirection: "row", alignItems: "center", gap: 2,
-    borderRadius: borderRadius.full, paddingHorizontal: spacing[2], paddingVertical: spacing[1],
-  },
-  bottomSpacer: { height: 0 },
+  searchInput: { flex: 1, fontSize: 16, paddingVertical: 0 },
+
+  row: { borderRadius: radius.card, paddingVertical: 12, paddingHorizontal: 16, flexDirection: "row", alignItems: "center", gap: 12 },
+  rowText: { flex: 1, minWidth: 0, gap: 1 },
+  rowWord: { fontSize: 18, lineHeight: 24, fontWeight: "800" },
+  rowPos: { fontSize: 13, fontWeight: "700" },
+  check: { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  toLearn: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: radius.chip },
+  toLearnText: { fontSize: 12, fontWeight: "800" },
+  noMatch: { fontSize: 15, textAlign: "center", paddingVertical: 24 },
+
+  empty: { flex: 1, borderRadius: 24, alignItems: "center", justifyContent: "center", padding: 28, gap: 12 },
+  emptyIcon: { width: 84, height: 84, alignItems: "center", justifyContent: "center" },
+  emptyTitle: { fontSize: 22, fontWeight: "900", marginTop: 8 },
+  emptyBody: { fontSize: 16, lineHeight: 23, textAlign: "center", maxWidth: 280 },
+  emptyButton: { marginTop: 8, minWidth: 220 },
 });

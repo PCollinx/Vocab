@@ -187,7 +187,7 @@ export default function QuizScreen() {
       <ScrollView style={styles.body} showsVerticalScrollIndicator={false}>
         <View style={styles.questionContainer}>
           <Text variant="caption" color="primary" style={styles.eyebrow}>
-            {currentQuiz.fromLearned ? 'From your words' : 'Quick quiz'} · {currentQuiz.currentIndex + 1} of {currentQuiz.totalQuestions}
+            {scope === 'saved' ? 'Saved words' : currentQuiz.fromLearned ? 'From your words' : 'Quick quiz'} · {currentQuiz.currentIndex + 1} of {currentQuiz.totalQuestions}
           </Text>
           <Text variant="h3" color="heading" style={styles.questionText}>
             {currentQuestion.question}

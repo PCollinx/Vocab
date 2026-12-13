@@ -274,6 +274,7 @@ function WordStage({
             icon={saved ? "bookmark" : "bookmark-outline"}
             tone="action"
             onPress={onSave}
+            testID="save-button"
             accessibilityLabel={saved ? `Remove ${word.word} from saved` : `Save ${word.word}`}
             style={styles.saveButton}
           />

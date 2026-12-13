@@ -130,7 +130,7 @@ export interface QuizSession {
 }
 
 /** 'today' puts today's learned words first; 'review' picks the least practised. */
-export type QuizScope = 'review' | 'today';
+export type QuizScope = 'review' | 'today' | 'saved';
 
 export interface QuizResult {
   questionId: string;
