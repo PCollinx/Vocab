@@ -140,7 +140,8 @@ interface AppState {
   clearSearch: () => void;
 
   // Quiz actions
-  startQuiz: (scope?: QuizScope) => Promise<QuizSession | null>;
+  /** `only`: quiz on exactly these words (e.g. the ones just missed), topped up to 4. */
+  startQuiz: (scope?: QuizScope, only?: Word[]) => Promise<QuizSession | null>;
   answerQuestion: (answer: string) => void;
   nextQuestion: () => void;
   endQuiz: () => void;
@@ -577,19 +578,26 @@ export const useAppStore = create<AppState>()(
       },
 
       // ========== Quiz ==========
-      startQuiz: async (scope: QuizScope = "review") => {
+      startQuiz: async (scope: QuizScope = "review", only?: Word[]) => {
         let quizWords: Word[];
         let fromLearned: boolean;
-        if (scope === "saved") {
+        // Every question needs three wrong options, so fewer than four words
+        // get topped up with new ones.
+        const topUp = async (words: Word[]) => {
+          if (words.length >= 4) return words;
+          const extra = await getWords(getRandomWords(5 - words.length + 1));
+          const have = new Set(words.map(w => w.word.toLowerCase()));
+          return [...words, ...extra.filter(w => !have.has(w.word.toLowerCase()))].slice(0, 5);
+        };
+        if (only && only.length > 0) {
+          quizWords = await topUp(only.slice(0, 5));
+          fromLearned = scope !== "saved" && quizWords.length > 0;
+        } else if (scope === "saved") {
           // Saved words are stored whole: the ones still to learn first, then
           // the rest; top up with new words if too few are saved to quiz on.
           quizWords = pickSavedWords(get().bookmarkedWords, get().learnedWords, 5);
           fromLearned = quizWords.length >= 4;
-          if (!fromLearned) {
-            const extra = await getWords(getRandomWords(5 - quizWords.length + 1));
-            const have = new Set(quizWords.map(w => w.word.toLowerCase()));
-            quizWords = [...quizWords, ...extra.filter(w => !have.has(w.word.toLowerCase()))].slice(0, 5);
-          }
+          quizWords = await topUp(quizWords);
         } else {
           // Quiz on learned words; fall back to new ones until there are enough.
           const ids = pickReviewWords(get().learnedWords, 5, scope === "today" ? localDateKey() : undefined);

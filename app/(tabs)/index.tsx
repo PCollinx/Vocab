@@ -21,7 +21,6 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import * as Speech from "expo-speech";
 import {
   Chip,
   Container,
@@ -30,9 +29,10 @@ import {
   LedgeButton,
   RoundButton,
   SectionLabel,
+  SpeakerButton,
   Text,
 } from "../../src/components";
-import { heroText, ledge, radius, tones, type } from "../../src/constants/design";
+import { headwordSize, ledge, radius, tones, type } from "../../src/constants/design";
 import { useTheme } from "../../src/context/ThemeContext";
 import { localDateKey } from "../../src/utils/date";
 import { goalHeadline } from "../../src/utils/progressStats";
@@ -119,12 +119,6 @@ function BonusFlashcard() {
 
 // Step the headword down for long words so it stays on one line. (iOS's
 // adjustsFontSizeToFit mis-measures when the word changes in place.)
-function headwordSize(word: string) {
-  const n = word.length;
-  const fontSize = n <= 10 ? 44 : n <= 12 ? 38 : n <= 14 ? 32 : n <= 17 ? 27 : 23;
-  return { fontSize, lineHeight: Math.round(fontSize * 1.15) };
-}
-
 function WordStage({
   word,
   learned,
@@ -143,7 +137,6 @@ function WordStage({
   onOpen: (w: string) => void;
 }) {
   const { colors } = useTheme();
-  const [speaking, setSpeaking] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
   const synonyms = cleanRelated(word.synonyms).slice(0, 4);
 
@@ -151,13 +144,6 @@ function WordStage({
   useEffect(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [word.word]);
-
-  const speak = () => {
-    if (speaking) return;
-    setSpeaking(true);
-    const done = () => setSpeaking(false);
-    Speech.speak(word.word, { language: "en", onDone: done, onStopped: done, onError: done });
-  };
 
   return (
     <View style={styles.stage}>
@@ -178,24 +164,7 @@ function WordStage({
               </Text>
             )}
           </View>
-          <Pressable onPress={speak} accessibilityRole="button" accessibilityLabel={`Play pronunciation of ${word.word}`}>
-            {({ pressed }) => (
-              <View
-                style={[
-                  styles.speakLedge,
-                  { paddingBottom: pressed ? 1 : ledge.small, marginTop: pressed ? ledge.small - 1 : 0 },
-                ]}
-              >
-                <View style={styles.speakFace}>
-                  <Ionicons
-                    name={speaking ? "volume-high" : "volume-medium-outline"}
-                    size={24}
-                    color={heroText.speakerIcon}
-                  />
-                </View>
-              </View>
-            )}
-          </Pressable>
+          <SpeakerButton word={word.word} />
         </View>
         <View style={styles.heroChips}>
           {!!word.partOfSpeech && <Chip label={word.partOfSpeech} tone="onHero" />}
@@ -646,15 +615,6 @@ const styles = StyleSheet.create({
   heroTop: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
   heroWord: { flex: 1, minWidth: 0 },
   ipa: { fontSize: 17, marginTop: 2 },
-  speakLedge: { backgroundColor: heroText.speakerLedge, borderRadius: 26 },
-  speakFace: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: "#FFFFFF",
-    alignItems: "center",
-    justifyContent: "center",
-  },
   heroChips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
 
   meaningCard: { flex: 1, minHeight: 0, borderRadius: radius.card, padding: 16, gap: 12 },

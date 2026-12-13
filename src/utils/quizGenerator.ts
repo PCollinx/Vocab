@@ -1,4 +1,5 @@
 import { Word, QuizQuestion } from '../types';
+import { withPrimarySense } from './wordSense';
 
 function shuffle<T>(arr: T[]): T[] {
   const result = [...arr];
@@ -9,7 +10,9 @@ function shuffle<T>(arr: T[]): T[] {
   return result;
 }
 
-export function generateQuizQuestions(words: Word[]): QuizQuestion[] {
+export function generateQuizQuestions(input: Word[]): QuizQuestion[] {
+  // Saved words are stored whole, so they may carry an old, obscure sense.
+  const words = input.map(withPrimarySense);
   return shuffle(words).map((word, index) => {
     const otherWords = shuffle(words.filter(w => w.id !== word.id));
 

@@ -7,6 +7,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Text } from "./Text";
 import { GoalRing } from "./GoalRing";
 import { WeekDots } from "./WeekDots";
+import { LedgeButton } from "./Ledge";
 import { amber, blue, green, coral, spacing, borderRadius } from "../constants";
 import { useAppStore } from "../store/appStore";
 import { localDateKey } from "../utils/date";
@@ -106,14 +107,13 @@ export function GoalCelebration() {
           </View>
 
           <View style={styles.actions}>
-            <Pressable
+            <LedgeButton
+              title="Quiz me on today’s words"
+              icon="play"
+              tone="reward"
               onPress={() => close(true)}
-              style={({ pressed }) => [styles.primary, pressed && styles.pressed]}
-              accessibilityRole="button"
               testID="celebration-quiz"
-            >
-              <Text style={styles.primaryText}>Quiz me on today’s words</Text>
-            </Pressable>
+            />
             <Pressable onPress={() => close(false)} style={styles.secondary} accessibilityRole="button" testID="celebration-close">
               <Text style={styles.secondaryText}>Keep learning</Text>
             </Pressable>
@@ -142,20 +142,7 @@ const styles = StyleSheet.create({
   },
   streakText: { color: "#FFFFFF", fontSize: 17, fontWeight: "800" },
   week: { alignSelf: "stretch", marginTop: spacing[2] },
-  actions: { gap: spacing[2], paddingBottom: spacing[4] },
-  primary: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: borderRadius.xl,
-    paddingVertical: spacing[4],
-    alignItems: "center",
-    marginBottom: 4,
-    shadowColor: blue[800],
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-  },
-  pressed: { transform: [{ translateY: 3 }], shadowOffset: { width: 0, height: 1 } },
-  primaryText: { color: blue[600], fontSize: 17, fontWeight: "800" },
+  actions: { gap: spacing[3], paddingBottom: spacing[4] },
   secondary: { paddingVertical: spacing[3], alignItems: "center" },
   secondaryText: { color: "#FFFFFF", fontSize: 16, fontWeight: "700" },
 });

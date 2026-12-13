@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
 import type { ComponentProps } from "react";
-import { Text as AppText } from "../../src/components";
+import { HeroCard, LedgeButton, SpeakerButton, Text as AppText } from "../../src/components";
+import { headwordSize, type } from "../../src/constants/design";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import * as Speech from "expo-speech";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useAppStore } from "../../src/store/appStore";
 import { getWord } from "../../src/services/dictionaryApi";
-import { amber, blue, green } from "../../src/constants";
+import { amber } from "../../src/constants";
 import { Word, WordMeaning } from "../../src/types";
 import { cleanRelated } from "../../src/utils/wordFilter";
 
@@ -63,7 +63,6 @@ export default function WordScreen() {
   );
   const [word, setWord] = useState<Word | null>(known);
   const [status, setStatus] = useState<"loading" | "ready" | "missing">(known ? "ready" : "loading");
-  const [isSpeaking, setIsSpeaking] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -87,13 +86,6 @@ export default function WordScreen() {
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)"));
   const openWord = (next: string) => router.push(`/word/${encodeURIComponent(next.toLowerCase())}`);
-
-  const speak = () => {
-    if (!word || isSpeaking) return;
-    setIsSpeaking(true);
-    const done = () => setIsSpeaking(false);
-    Speech.speak(word.word, { language: "en", onDone: done, onStopped: done, onError: done });
-  };
 
   const share = () => {
     if (!word) return;
@@ -130,13 +122,7 @@ export default function WordScreen() {
               <Text style={[styles.missingBody, { color: colors.textBody }]}>
                 It isn’t in our dictionary, or the connection dropped. Try again, or head back to your words.
               </Text>
-              <Pressable
-                onPress={() => setAttempt((n) => n + 1)}
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.retryButton, pressed && styles.pressed]}
-              >
-                <Text style={styles.retryText}>Try again</Text>
-              </Pressable>
+              <LedgeButton title="Try again" onPress={() => setAttempt((n) => n + 1)} style={styles.retry} />
             </>
           )}
         </View>
@@ -153,29 +139,22 @@ export default function WordScreen() {
       {header}
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.hero}>
+        <HeroCard style={styles.hero}>
           <View style={styles.heroTop}>
             <View style={styles.heroWord}>
-              <Text style={styles.headword} accessibilityRole="header" adjustsFontSizeToFit numberOfLines={1}>
+              <Text style={[type.headword, styles.headword, headwordSize(word.word)]} accessibilityRole="header" numberOfLines={1}>
                 {word.word}
               </Text>
               {!!word.pronunciation && <Text style={styles.phonetic}>{word.pronunciation}</Text>}
             </View>
-            <Pressable
-              onPress={speak}
-              accessibilityRole="button"
-              accessibilityLabel={`Play pronunciation of ${word.word}`}
-              style={({ pressed }) => [styles.speakButton, pressed && styles.pressed]}
-            >
-              <Ionicons name={isSpeaking ? "volume-high" : "volume-medium-outline"} size={24} color={blue[600]} />
-            </Pressable>
+            <SpeakerButton word={word.word} />
           </View>
           <View style={styles.tags}>
             <Text style={styles.tag}>{word.partOfSpeech}</Text>
             <Text style={[styles.tag, styles.difficultyTag]}>{word.difficulty}</Text>
             <Text style={styles.tag}>{word.category}</Text>
           </View>
-        </View>
+        </HeroCard>
 
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
           {meanings.map((meaning, i) => (
@@ -229,31 +208,30 @@ export default function WordScreen() {
           { backgroundColor: colors.surface, borderTopColor: colors.border, paddingBottom: insets.bottom + 12 },
         ]}
       >
-        <Pressable
-          onPress={() => markWordLearned(word.word)}
-          disabled={isLearned}
-          accessibilityRole="button"
-          accessibilityLabel={isLearned ? "Learned" : "I know this word"}
-          accessibilityState={{ disabled: isLearned }}
-          style={({ pressed }) => [
-            styles.learnButton,
-            isLearned && { backgroundColor: colors.correctLight, shadowOpacity: 0 },
-            pressed && styles.pressed,
-          ]}
-        >
-          <Ionicons name="checkmark" size={22} color={isLearned ? colors.correctLightText : "#FFFFFF"} />
-          <Text style={[styles.learnText, isLearned && { color: colors.correctLightText }]}>
-            {isLearned ? "Learned" : "I know this word"}
-          </Text>
-        </Pressable>
-        <Pressable
+        {isLearned ? (
+          <View
+            style={[styles.learned, { backgroundColor: colors.correctLight }]}
+            accessible
+            accessibilityLabel="Learned"
+          >
+            <Ionicons name="checkmark" size={22} color={colors.correctLightText} />
+            <Text style={[styles.learnedText, { color: colors.correctLightText }]}>Learned</Text>
+          </View>
+        ) : (
+          <LedgeButton
+            title="I know this word"
+            icon="checkmark"
+            tone="success"
+            onPress={() => markWordLearned(word.word)}
+            style={styles.learnButton}
+          />
+        )}
+        <LedgeButton
+          icon={saved ? "bookmark" : "bookmark-outline"}
           onPress={toggleSaved}
-          accessibilityRole="button"
           accessibilityLabel={saved ? "Remove from saved" : "Save word"}
-          style={({ pressed }) => [styles.saveButton, pressed && styles.pressed]}
-        >
-          <Ionicons name={saved ? "bookmark" : "bookmark-outline"} size={22} color="#FFFFFF" />
-        </Pressable>
+          style={styles.saveButton}
+        />
       </View>
     </View>
   );
@@ -311,47 +289,14 @@ const styles = StyleSheet.create({
   centered: { flex: 1, alignItems: "center", justifyContent: "center", padding: 32, gap: 12 },
   missingTitle: { fontSize: 20, fontWeight: "800", textAlign: "center" },
   missingBody: { fontSize: 16, textAlign: "center", lineHeight: 22 },
-  retryButton: {
-    marginTop: 8,
-    paddingHorizontal: 28,
-    paddingVertical: 14,
-    borderRadius: 16,
-    backgroundColor: blue[600],
-    shadowColor: blue[800],
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-  },
-  retryText: { color: "#fff", fontSize: 16, fontWeight: "800" },
+  retry: { marginTop: 8, alignSelf: "stretch" },
   content: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24, gap: 14 },
 
-  hero: {
-    backgroundColor: blue[600],
-    borderRadius: 24,
-    padding: 20,
-    paddingTop: 22,
-    shadowColor: blue[800],
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 4,
-  },
+  hero: { padding: 20, paddingTop: 22 },
   heroTop: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
   heroWord: { flex: 1 },
-  headword: { color: "#FFFFFF", fontSize: 46, lineHeight: 50, fontWeight: "800", letterSpacing: -0.8 },
+  headword: { color: "#FFFFFF" },
   phonetic: { color: "#FFFFFF", fontSize: 17, marginTop: 4 },
-  speakButton: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: "#FFFFFF",
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: blue[200],
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-  },
   tags: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
   tag: {
     color: "#FFFFFF",
@@ -388,31 +333,8 @@ const styles = StyleSheet.create({
     paddingTop: 14,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
-  learnButton: {
-    flex: 1,
-    height: 56,
-    borderRadius: 18,
-    backgroundColor: green[600],
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    shadowColor: green[800],
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-  },
-  learnText: { color: "#FFFFFF", fontSize: 18, fontWeight: "800" },
-  saveButton: {
-    width: 56,
-    height: 56,
-    borderRadius: 18,
-    backgroundColor: blue[400],
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: blue[600],
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-  },
+  learnButton: { flex: 1 },
+  learned: { flex: 1, height: 56, borderRadius: 18, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 },
+  learnedText: { fontSize: 18, fontWeight: "800" },
+  saveButton: { width: 56 },
 });

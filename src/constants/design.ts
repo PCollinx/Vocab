@@ -61,3 +61,10 @@ export const type = {
   body: { fontSize: 15, lineHeight: 21, fontWeight: "400" },
   label: { fontSize: 12, lineHeight: 16, fontWeight: "800", letterSpacing: 1 },
 } as const satisfies Record<string, TextStyle>;
+
+/** Headword size stepped down by length so long words stay on one line. */
+export function headwordSize(word: string) {
+  const n = word.length;
+  const fontSize = n <= 10 ? 44 : n <= 12 ? 38 : n <= 14 ? 32 : n <= 17 ? 27 : 23;
+  return { fontSize, lineHeight: Math.round(fontSize * 1.15) };
+}

@@ -11,4 +11,4 @@ export { AnimatedTabBar } from "./AnimatedTabBar";
 export { GoalRing } from "./GoalRing";
 export { WeekDots } from "./WeekDots";
 export { GoalCelebration } from "./GoalCelebration";
-export { Ledge, LedgeButton, HeroCard, Chip, SectionLabel, RoundButton } from "./Ledge";
+export { Ledge, LedgeButton, HeroCard, Chip, SectionLabel, RoundButton, SpeakerButton } from "./Ledge";

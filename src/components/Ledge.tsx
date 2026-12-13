@@ -5,7 +5,8 @@
  * looks the same on iOS and Android. Pressing sinks the face into the ledge
  * while the outer box keeps its height, so nothing around it moves.
  */
-import React, { ReactNode } from "react";
+import React, { ReactNode, useState } from "react";
+import * as Speech from "expo-speech";
 import { Pressable, StyleProp, StyleSheet, View, ViewStyle } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { Text } from "./Text";
@@ -206,7 +207,36 @@ export function RoundButton({
   );
 }
 
+/** The white round speaker on a hero card; says the word aloud. */
+export function SpeakerButton({ word }: { word: string }) {
+  const [speaking, setSpeaking] = useState(false);
+  const speak = () => {
+    if (speaking) return;
+    setSpeaking(true);
+    const done = () => setSpeaking(false);
+    Speech.speak(word, { language: "en", onDone: done, onStopped: done, onError: done });
+  };
+  return (
+    <Pressable onPress={speak} accessibilityRole="button" accessibilityLabel={`Play pronunciation of ${word}`}>
+      {({ pressed }) => (
+        <View
+          style={[
+            styles.speakLedge,
+            { paddingBottom: pressed ? 1 : ledgeDepth.small, marginTop: pressed ? ledgeDepth.small - 1 : 0 },
+          ]}
+        >
+          <View style={styles.speakFace}>
+            <Ionicons name={speaking ? "volume-high" : "volume-medium-outline"} size={24} color={heroText.speakerIcon} />
+          </View>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  speakLedge: { backgroundColor: heroText.speakerLedge, borderRadius: 26 },
+  speakFace: { width: 52, height: 52, borderRadius: 26, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center" },
   buttonFace: {
     flexDirection: "row",
     alignItems: "center",
