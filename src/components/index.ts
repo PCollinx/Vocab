@@ -13,3 +13,4 @@ export { WeekDots } from "./WeekDots";
 export { GoalCelebration } from "./GoalCelebration";
 export { Ledge, LedgeButton, HeroCard, Chip, SectionLabel, RoundButton, SpeakerButton } from "./Ledge";
 export { Field, PasswordField, Notice, FormSheet, GhostButton } from "./Field";
+export { TabIcon } from "./TabIcons";

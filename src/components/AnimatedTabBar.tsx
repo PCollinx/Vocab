@@ -1,34 +1,28 @@
 /**
  * Bottom tab bar in the WordWise design language ("ledge pill", picked
  * 2026-12-13): a full-width bar where the active tab grows into a blue pill on
- * a ledge with its name, and inactive tabs show only their icon.
+ * a ledge with its name, and inactive tabs show only their icon. Icons are
+ * drawn for the app (TabIcons.tsx): outlined at rest, filled when active.
  */
 import React, { useEffect, useRef, useState } from "react";
 import { Animated, Easing, Platform, Pressable, StyleSheet, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../context/ThemeContext";
 import { ledge, radius, tones } from "../constants/design";
 import { fontFor } from "../constants/fonts";
+import { TabIcon, TabIconName } from "./TabIcons";
 
-type IconName = keyof typeof Ionicons.glyphMap;
-
-const TAB_CONFIG: { name: string; label: string; icon: IconName; iconFocused: IconName }[] = [
-  { name: "index", label: "Home", icon: "home-outline", iconFocused: "home" },
-  { name: "bookmarks", label: "Saved", icon: "bookmarks-outline", iconFocused: "bookmarks" },
-  { name: "progress", label: "Progress", icon: "stats-chart-outline", iconFocused: "stats-chart" },
-  { name: "profile", label: "Profile", icon: "person-outline", iconFocused: "person" },
+const TAB_CONFIG: { name: string; label: string; icon: TabIconName }[] = [
+  { name: "index", label: "Home", icon: "today" },
+  { name: "bookmarks", label: "Saved", icon: "saved" },
+  { name: "progress", label: "Progress", icon: "progress" },
+  { name: "profile", label: "Profile", icon: "profile" },
 ];
 
 const PILL_HEIGHT = 48;
-const ICON_SIZE = 23;
+const ICON_SIZE = 26;
 
-function TabPill({ label, focused, icon, iconFocused }: {
-  label: string;
-  focused: boolean;
-  icon: IconName;
-  iconFocused: IconName;
-}) {
+function TabPill({ label, focused, icon }: { label: string; focused: boolean; icon: TabIconName }) {
   const { colors } = useTheme();
   const grow = useRef(new Animated.Value(focused ? 1 : 0)).current;
   // The label's natural width, measured once from an invisible copy.
@@ -55,10 +49,12 @@ function TabPill({ label, focused, icon, iconFocused }: {
       ]}
     >
       <View style={[styles.pillFace, { backgroundColor: focused ? action.face : "transparent" }]}>
-        <Ionicons
-          name={focused ? iconFocused : icon}
+        <TabIcon
+          name={icon}
+          filled={focused}
           size={ICON_SIZE}
           color={focused ? action.text : colors.textBody}
+          detail={action.face}
         />
         <Animated.View style={{ width: labelWidth, opacity: grow, overflow: "hidden" }}>
           <Animated.Text numberOfLines={1} style={labelStyle}>
@@ -114,7 +110,7 @@ export function AnimatedTabBar({ state, navigation }: any) {
             accessibilityState={{ selected: isFocused }}
             style={({ pressed }) => [styles.tab, pressed && !isFocused && styles.pressed]}
           >
-            <TabPill label={tab.label} focused={isFocused} icon={tab.icon} iconFocused={tab.iconFocused} />
+            <TabPill label={tab.label} focused={isFocused} icon={tab.icon} />
           </Pressable>
         );
       })}
