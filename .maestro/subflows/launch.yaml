@@ -8,5 +8,6 @@ appId: com.wordwise.app
       notifications: allow
 - openLink: wordwise://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081
 - extendedWaitUntil:
-    visible: "Expand your vocabulary, one word at a time"
+    visible:
+      id: "welcome-start"
     timeout: 90000

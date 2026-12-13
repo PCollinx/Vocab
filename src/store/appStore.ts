@@ -166,7 +166,7 @@ interface AppState {
 
   // Auth actions
   continueAsGuest: () => void;
-  signup: (name: string, email: string, age: number, password: string) => Promise<{ success: boolean; error?: string }>;
+  signup: (name: string, email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
   updateProfile: (updates: { name?: string; bio?: string; age?: number; newPassword?: string; currentPassword?: string }) => Promise<{ success: boolean; error?: string }>;
@@ -787,11 +787,11 @@ export const useAppStore = create<AppState>()(
         set({ isGuest: true });
       },
 
-      signup: async (name, email, age, password) => {
+      signup: async (name, email, password) => {
         try {
           const credential = await createUserWithEmailAndPassword(auth, email, password);
           await firebaseUpdateProfile(credential.user, { displayName: name });
-          set({ userName: name, userEmail: email, userAge: age, isLoggedIn: true });
+          set({ userName: name, userEmail: email, isLoggedIn: true, isGuest: false });
           return { success: true };
         } catch (error: any) {
           return { success: false, error: firebaseAuthError(error.code) };

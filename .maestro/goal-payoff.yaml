@@ -3,15 +3,12 @@ name: Hitting the daily goal celebrates and leads into a review quiz
 tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
-- extendedWaitUntil:
-    visible: "Continue without an account"
-    timeout: 20000
-- tapOn: "Continue without an account"
 - runFlow: subflows/onboarding.yaml
 - extendedWaitUntil:
-    visible: "5 more words to hit today’s goal"
+    visible: "4 more words to hit today’s goal"
     timeout: 30000
-# Learn five words from their word pages; the default goal is five.
+# Onboarding learned one word; learn four more from their word pages to hit
+# the default goal of five.
 - runFlow:
     file: subflows/learn-from-word-page.yaml
     env: { WORD: happy }
@@ -21,9 +18,6 @@ tags: [smoke]
 - runFlow:
     file: subflows/learn-from-word-page.yaml
     env: { WORD: calm }
-- runFlow:
-    file: subflows/learn-from-word-page.yaml
-    env: { WORD: bright }
 - assertVisible: "1 more word to hit today’s goal"
 - openLink: wordwise:///word/gentle
 - extendedWaitUntil:

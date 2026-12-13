@@ -22,7 +22,9 @@ export default function Index() {
     );
   }
 
-  if (!isLoggedIn && !isGuest) return <Redirect href="/auth" />;
+  // No login wall: new and logged-out people start at Welcome, which offers
+  // both "Get started" and "I already have an account".
+  if (!isLoggedIn && !isGuest) return <Redirect href="/welcome" />;
   if (!hasCompletedOnboarding) return <Redirect href="/onboarding" />;
   return <Redirect href="/(tabs)" />;
 }

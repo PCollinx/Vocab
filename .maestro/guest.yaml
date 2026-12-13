@@ -3,20 +3,16 @@ name: Guest can learn a word without an account
 tags: [smoke]
 ---
 - runFlow: subflows/launch.yaml
-- extendedWaitUntil:
-    visible: "Continue without an account"
-    timeout: 20000
-- tapOn: "Continue without an account"
 - runFlow:
     file: subflows/onboarding.yaml
     env:
-      REMINDER_CHOICE: "Remind me at 8:00 AM"
+      REMINDER_ID: onboarding-continue
 - runFlow: subflows/learn-a-word.yaml
 - tapOn:
     id: "tab-profile"
 - assertVisible:
     id: "stat-words"
-    text: "1 word learned"
+    text: "2 words learned"   # onboarding's word plus one from Home
 - assertVisible:
     id: "profile-sign-in"
 - assertNotVisible:

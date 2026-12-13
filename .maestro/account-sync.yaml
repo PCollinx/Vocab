@@ -6,32 +6,31 @@ tags: [emulator]
 ---
 - evalScript: ${output.email = 'e2e' + Date.now() + '@test.dev'}
 - runFlow: subflows/launch.yaml
+# Learn the first word as a guest, then save progress by email from
+# onboarding's last step.
+- runFlow:
+    file: subflows/onboarding.yaml
+    env:
+      SAVE_ID: onboarding-email
 - extendedWaitUntil:
-    visible: "Sign Up"
-    timeout: 20000
-- tapOn: "Sign Up"
+    visible: "Create your account"
+    timeout: 10000
 - tapOn: "Full name"
 - inputText: "Maestro Tester"
-- tapOn: "Email address"
+- tapOn: "Email"
 - inputText: ${output.email}
-- tapOn: "Age"
-- inputText: "30"
-- tapOn: "WordWise"   # number pad has no return key
-# Secure fields can drop automated keystrokes on iOS, so reveal them first.
+- tapOn: "Create your account"   # dismiss the keyboard
+# Secure fields can drop automated keystrokes on iOS, so reveal it first.
 - tapOn: "Show password"
 - tapOn: "Password"
 - inputText: "secret123"
-- tapOn: "WordWise"
-- tapOn: "Show confirmed password"
-- tapOn: "Confirm password"
-- inputText: "secret123"
-- tapOn: "WordWise"   # dismiss the keyboard
-- tapOn: "Create Account"
+- tapOn: "Create your account"
+- tapOn:
+    id: "auth-submit"
 - extendedWaitUntil:
-    visible: '(Save Password\?|Next)'
+    visible: '(Save Password\?|Profile)'
     timeout: 20000
 - runFlow: subflows/dismiss-save-password.yaml
-- runFlow: subflows/onboarding.yaml
 - runFlow: subflows/learn-a-word.yaml
 
 # Log out: the device is wiped.
@@ -51,19 +50,25 @@ tags: [emulator]
     rightOf: "Cancel"
     below: 'Are you sure you want to log out\?'
 - extendedWaitUntil:
-    visible: "Continue without an account"
+    visible:
+      id: "welcome-login"
     timeout: 15000
 
 # Log back in: progress comes back from the cloud.
-- tapOn: "Email address"
+- tapOn:
+    id: "welcome-login"
+- extendedWaitUntil:
+    visible: "Welcome back"
+    timeout: 5000
+- tapOn: "Email"
 - inputText: ${output.email}
+- tapOn: "Welcome back"   # dismiss the keyboard
 - tapOn: "Show password"
 - tapOn: "Password"
 - inputText: "secret123"
-- tapOn: "WordWise"   # dismiss the keyboard
+- tapOn: "Welcome back"
 - tapOn:
-    text: "Log In"
-    index: 1
+    id: "auth-submit"
 - extendedWaitUntil:
     visible: '(Save Password\?|Profile)'
     timeout: 20000
@@ -76,7 +81,7 @@ tags: [emulator]
     id: "tab-profile"
 - assertVisible:
     id: "stat-words"
-    text: "1 word learned"
+    text: "2 words learned"   # onboarding's word plus one from Home
 - scrollUntilVisible:
     element:
       id: "logout-button"

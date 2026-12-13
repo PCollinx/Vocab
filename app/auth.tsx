@@ -1,182 +1,94 @@
-import { useEffect, useState } from "react";
-import {
-  View,
-  StyleSheet,
-  TextInput,
-  TouchableOpacity,
-  KeyboardAvoidingView,
-  ScrollView,
-  Platform,
-  ActivityIndicator,
-  Modal,
-} from "react-native";
-import { useRouter } from "expo-router";
-import { Ionicons, AntDesign } from "@expo/vector-icons";
-import { GoogleSignin } from "@react-native-google-signin/google-signin";
+/**
+ * Log in / create an account (design pass 2026-12-13). Reached from the
+ * welcome screen ("I already have an account"), onboarding's "Save your
+ * progress" step, and Profile. There is no login wall: this screen is
+ * always optional, so it has a back button and no guest button.
+ *
+ * Params: mode = "login" | "signup"; from = "onboarding" when onboarding
+ * sent the person here, so finishing goes straight to the tabs.
+ */
+import { useState } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as AppleAuthentication from "expo-apple-authentication";
-import { GoogleAuthProvider, signInWithCredential, sendPasswordResetEmail, updateProfile } from "firebase/auth";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { auth } from "../src/services/firebase";
-import { getAppleCredential, isAppleCancel, isAppleSignInAvailable } from "../src/services/appleAuth";
-import { Text, Button } from "../src/components";
-import { spacing, borderRadius } from "../src/constants";
+import { useSocialSignIn } from "../src/services/socialAuth";
+import { Field, FormSheet, GhostButton, LedgeButton, Notice, PasswordField, RoundButton, Text } from "../src/components";
+import { radius, type } from "../src/constants/design";
 import { useTheme } from "../src/context/ThemeContext";
 import { useAppStore } from "../src/store/appStore";
 
-const IOS_CLIENT_ID = "549372255118-0dh043d953silcnikfn2lddcmlabp2fa.apps.googleusercontent.com";
-const WEB_CLIENT_ID = "549372255118-d1um0k07t0gn4442n4iakg6afe7vs02e.apps.googleusercontent.com";
-
-GoogleSignin.configure({
-  webClientId: WEB_CLIENT_ID,
-  iosClientId: IOS_CLIENT_ID,
-  offlineAccess: false,
-});
+type Mode = "login" | "signup";
+const EMAIL = /\S+@\S+\.\S+/;
 
 export default function AuthScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams<{ mode?: string; from?: string }>();
   const { colors, isDark } = useTheme();
-  const { signup, login, hasCompletedOnboarding, continueAsGuest } = useAppStore();
+  const { signup, login, completeOnboarding } = useAppStore();
+  const social = useSocialSignIn();
 
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [mode, setMode] = useState<Mode>(params.mode === "signup" ? "signup" : "login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [age, setAge] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
-  const [error, setError] = useState("");
+  const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] = useState(false);
-  const [appleLoading, setAppleLoading] = useState(false);
-  const [appleAvailable, setAppleAvailable] = useState(false);
-  const [showForgotPassword, setShowForgotPassword] = useState(false);
-  const [resetEmail, setResetEmail] = useState("");
-  const [resetLoading, setResetLoading] = useState(false);
-  const [resetSent, setResetSent] = useState(false);
-  const [resetError, setResetError] = useState("");
+  const [showReset, setShowReset] = useState(false);
 
-  const switchMode = (next: "login" | "signup") => {
-    setMode(next);
-    setError("");
+  const error = formError || social.error;
+  const busy = loading || social.appleLoading || social.googleLoading;
+  const isSignup = mode === "signup";
+
+  const switchMode = () => {
+    setMode(isSignup ? "login" : "signup");
+    setFormError("");
+    social.setError("");
   };
 
-  useEffect(() => {
-    isAppleSignInAvailable().then(setAppleAvailable);
-  }, []);
-
-  const handleAppleSignIn = async () => {
-    if (appleLoading) return;
-    setAppleLoading(true);
-    setError("");
-    try {
-      const { credential, fullName } = await getAppleCredential();
-      const result = await signInWithCredential(auth, credential);
-      if (fullName && !result.user.displayName) {
-        await updateProfile(result.user, { displayName: fullName });
-      }
-      const name = result.user.displayName ?? fullName;
-      useAppStore.setState({
-        isLoggedIn: true,
-        userEmail: result.user.email ?? null,
-        ...(name && { userName: name }),
-      });
-      router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
-    } catch (err: any) {
-      if (isAppleCancel(err)) return;
-      if (__DEV__) console.error("Apple sign-in error:", err?.code, err?.message, err);
-      setError("Apple sign-in failed. Please try again.");
-    } finally {
-      setAppleLoading(false);
-    }
+  const back = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace("/welcome");
   };
 
-  const handleGoogleSignIn = async () => {
-    setGoogleLoading(true);
-    setError("");
-    try {
-      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-      await GoogleSignin.signIn();
-      const { idToken } = await GoogleSignin.getTokens();
-      if (!idToken) throw new Error("No ID token");
-      const credential = GoogleAuthProvider.credential(idToken);
-      const result = await signInWithCredential(auth, credential);
-      if (result.user.displayName) {
-        useAppStore.getState().setUserName(result.user.displayName);
-      }
-      router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
-    } catch (err: any) {
-      if (__DEV__) console.error("Google sign-in error:", err?.code, err?.message, err);
-      setError("Google sign-in failed. Please try again.");
-    } finally {
-      setGoogleLoading(false);
-    }
-  };
-
-  const handleSubmit = async () => {
-    setError("");
-
-    if (mode === "signup") {
-      if (!name.trim()) return setError("Please enter your name.");
-      if (!email.trim() || !/\S+@\S+\.\S+/.test(email))
-        return setError("Please enter a valid email.");
-      const ageNum = Number(age);
-      if (!age.trim() || isNaN(ageNum) || ageNum < 1 || ageNum > 120)
-        return setError("Please enter a valid age.");
-      if (password.length < 6)
-        return setError("Password must be at least 6 characters.");
-      if (password !== confirmPassword)
-        return setError("Passwords do not match.");
-
-      setLoading(true);
-      const result = await signup(
-        name.trim(),
-        email.toLowerCase().trim(),
-        ageNum,
-        password,
-      );
-      setLoading(false);
-
-      if (!result.success) return setError(result.error ?? "Sign up failed.");
-      router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
+  /**
+   * Where to go once signed in. Logging in means you've used WordWise before,
+   * so you skip onboarding; a new account made from the welcome screen still
+   * gets the first word and the goal setup.
+   */
+  const done = async (isNewAccount: boolean) => {
+    const { hasCompletedOnboarding } = useAppStore.getState();
+    if (params.from === "onboarding" || !isNewAccount || hasCompletedOnboarding) {
+      if (!hasCompletedOnboarding) await completeOnboarding();
+      router.dismissAll();
+      router.replace("/(tabs)");
     } else {
-      if (!email.trim()) return setError("Please enter your email.");
-      if (!password) return setError("Please enter your password.");
-
-      setLoading(true);
-      const result = await login(email.toLowerCase().trim(), password);
-      setLoading(false);
-
-      if (!result.success) return setError(result.error ?? "Login failed.");
-      router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
+      router.replace("/onboarding");
     }
   };
 
-  const handleContinueAsGuest = () => {
-    continueAsGuest();
-    router.replace(hasCompletedOnboarding ? "/(tabs)" : "/onboarding");
+  const viaSocial = async (signIn: () => Promise<boolean>) => {
+    setFormError("");
+    if (await signIn()) done(isSignup);
   };
 
-  const handleForgotPassword = async () => {
-    setResetError("");
-    if (!resetEmail.trim() || !/\S+@\S+\.\S+/.test(resetEmail)) {
-      return setResetError("Please enter a valid email address.");
-    }
-    setResetLoading(true);
-    try {
-      await sendPasswordResetEmail(auth, resetEmail.toLowerCase().trim());
-      setResetSent(true);
-    } catch {
-      setResetError("No account found with that email.");
-    } finally {
-      setResetLoading(false);
-    }
-  };
+  const submit = async () => {
+    setFormError("");
+    social.setError("");
+    const cleanEmail = email.toLowerCase().trim();
+    if (isSignup && !name.trim()) return setFormError("Please enter your name.");
+    if (!EMAIL.test(cleanEmail)) return setFormError("Please enter a valid email.");
+    if (isSignup && password.length < 6) return setFormError("Your password needs at least 6 characters.");
+    if (!password) return setFormError("Please enter your password.");
 
-  const closeForgotPassword = () => {
-    setShowForgotPassword(false);
-    setResetEmail("");
-    setResetSent(false);
-    setResetError("");
+    setLoading(true);
+    const result = isSignup ? await signup(name.trim(), cleanEmail, password) : await login(cleanEmail, password);
+    setLoading(false);
+    if (!result.success) return setFormError(result.error ?? (isSignup ? "Sign up failed." : "Login failed."));
+    done(isSignup);
   };
 
   return (
@@ -184,571 +96,193 @@ export default function AuthScreen() {
       style={[styles.root, { backgroundColor: colors.background }]}
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
+      <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+        <RoundButton icon="chevron-back" label="Back" onPress={back} />
+      </View>
       <ScrollView
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 24 }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero */}
-        <View style={styles.hero}>
-          <View
-            style={[styles.logoWrap, { backgroundColor: colors.primaryLight }]}
-          >
-            <Ionicons name="book-outline" size={34} color={colors.primary} />
-          </View>
-          <Text variant="h2" color="heading" style={styles.appName}>
-            WordWise
+        <View style={styles.title}>
+          <Text variant="plain" style={[type.screenTitle, { color: colors.textHeading }]} accessibilityRole="header">
+            {isSignup ? "Create your account" : "Welcome back"}
           </Text>
-          <Text variant="bodySmall" color="muted" style={styles.tagline}>
-            Expand your vocabulary, one word at a time
+          <Text variant="plain" style={[styles.sub, { color: colors.textBody }]}>
+            {isSignup ? "Back up your words and streak, and keep them on every device." : "Log in to pick up where you left off."}
           </Text>
         </View>
 
-        {/* Card */}
-        <View style={[styles.card, { backgroundColor: colors.surface }]}>
-          {/* Toggle */}
-          <View style={[styles.toggle, { backgroundColor: colors.background }]}>
-            <TouchableOpacity
-              style={[
-                styles.toggleBtn,
-                mode === "login" && { backgroundColor: colors.surface },
-              ]}
-              onPress={() => switchMode("login")}
-            >
-              <Text
-                variant="label"
-                style={{
-                  color: mode === "login" ? colors.primary : colors.textMuted,
-                }}
-              >
-                Log In
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[
-                styles.toggleBtn,
-                mode === "signup" && { backgroundColor: colors.surface },
-              ]}
-              onPress={() => switchMode("signup")}
-            >
-              <Text
-                variant="label"
-                style={{
-                  color: mode === "signup" ? colors.primary : colors.textMuted,
-                }}
-              >
-                Sign Up
-              </Text>
-            </TouchableOpacity>
-          </View>
+        {!!error && <Notice message={error} />}
 
-          {/* Error */}
-          {!!error && (
-            <View
-              style={[styles.errorBox, { backgroundColor: colors.wrongLight }]}
-            >
-              <Ionicons
-                name="alert-circle-outline"
-                size={16}
-                color={colors.wrong}
-              />
-              <Text
-                variant="bodySmall"
-                style={{ color: colors.wrong, flex: 1 }}
-              >
-                {error}
-              </Text>
-            </View>
-          )}
-
-          {/* Name (signup) */}
-          {mode === "signup" && (
-            <View
-              style={[
-                styles.inputRow,
-                {
-                  backgroundColor: colors.background,
-                  borderColor: colors.border,
-                },
-              ]}
-            >
-              <Ionicons
-                name="person-outline"
-                size={18}
-                color={colors.textMuted}
-                style={styles.inputIcon}
-              />
-              <TextInput
-                style={[styles.input, { color: colors.textHeading }]}
-                placeholder="Full name"
-                placeholderTextColor={colors.textMuted}
-                value={name}
-                onChangeText={setName}
-                autoCapitalize="words"
-                returnKeyType="next"
-              />
-            </View>
-          )}
-
-          {/* Email */}
-          <View
-            style={[
-              styles.inputRow,
-              {
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-              },
-            ]}
-          >
-            <Ionicons
-              name="mail-outline"
-              size={18}
-              color={colors.textMuted}
-              style={styles.inputIcon}
-            />
-            <TextInput
-              style={[styles.input, { color: colors.textHeading }]}
-              placeholder="Email address"
-              placeholderTextColor={colors.textMuted}
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
-              returnKeyType="next"
-            />
-          </View>
-
-          {/* Age (signup) */}
-          {mode === "signup" && (
-            <View
-              style={[
-                styles.inputRow,
-                {
-                  backgroundColor: colors.background,
-                  borderColor: colors.border,
-                },
-              ]}
-            >
-              <Ionicons
-                name="calendar-outline"
-                size={18}
-                color={colors.textMuted}
-                style={styles.inputIcon}
-              />
-              <TextInput
-                style={[styles.input, { color: colors.textHeading }]}
-                placeholder="Age"
-                placeholderTextColor={colors.textMuted}
-                value={age}
-                onChangeText={setAge}
-                keyboardType="numeric"
-                returnKeyType="next"
-              />
-            </View>
-          )}
-
-          {/* Password */}
-          <View
-            style={[
-              styles.inputRow,
-              {
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-              },
-            ]}
-          >
-            <Ionicons
-              name="lock-closed-outline"
-              size={18}
-              color={colors.textMuted}
-              style={styles.inputIcon}
-            />
-            <TextInput
-              style={[
-                styles.input,
-                styles.inputFlex,
-                { color: colors.textHeading },
-              ]}
-              placeholder="Password"
-              placeholderTextColor={colors.textMuted}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry={!showPassword}
-              returnKeyType={mode === "signup" ? "next" : "done"}
-            />
-            <TouchableOpacity
-              onPress={() => setShowPassword(!showPassword)}
-              accessibilityRole="button"
-              accessibilityLabel={showPassword ? "Hide password" : "Show password"}
-              style={styles.eyeBtn}
-            >
-              <Ionicons
-                name={showPassword ? "eye-off-outline" : "eye-outline"}
-                size={18}
-                color={colors.textMuted}
-              />
-            </TouchableOpacity>
-          </View>
-
-          {/* Confirm Password (signup) */}
-          {mode === "signup" && (
-            <View
-              style={[
-                styles.inputRow,
-                {
-                  backgroundColor: colors.background,
-                  borderColor: colors.border,
-                },
-              ]}
-            >
-              <Ionicons
-                name="lock-closed-outline"
-                size={18}
-                color={colors.textMuted}
-                style={styles.inputIcon}
-              />
-              <TextInput
-                style={[
-                  styles.input,
-                  styles.inputFlex,
-                  { color: colors.textHeading },
-                ]}
-                placeholder="Confirm password"
-                placeholderTextColor={colors.textMuted}
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry={!showConfirm}
-                returnKeyType="done"
-              />
-              <TouchableOpacity
-                onPress={() => setShowConfirm(!showConfirm)}
-                accessibilityRole="button"
-                accessibilityLabel={showConfirm ? "Hide confirmed password" : "Show confirmed password"}
-                style={styles.eyeBtn}
-              >
-                <Ionicons
-                  name={showConfirm ? "eye-off-outline" : "eye-outline"}
-                  size={18}
-                  color={colors.textMuted}
-                />
-              </TouchableOpacity>
-            </View>
-          )}
-
-          {mode === "login" && (
-            <TouchableOpacity
-              style={styles.forgotRow}
-              onPress={() => setShowForgotPassword(true)}
-            >
-              <Text variant="bodySmall" color="primary">Forgot Password?</Text>
-            </TouchableOpacity>
-          )}
-
-          <Button
-            title={mode === "login" ? "Log In" : "Create Account"}
-            onPress={handleSubmit}
-            loading={loading}
-            fullWidth
-            style={styles.submitBtn}
-          />
-
-          <TouchableOpacity
-            style={styles.switchRow}
-            onPress={() => switchMode(mode === "login" ? "signup" : "login")}
-          >
-            <Text variant="bodySmall" color="muted">
-              {mode === "login"
-                ? "Don't have an account? "
-                : "Already have an account? "}
-            </Text>
-            <Text variant="bodySmall" color="primary">
-              {mode === "login" ? "Sign Up" : "Log In"}
-            </Text>
-          </TouchableOpacity>
-
-          {/* Divider */}
-          <View style={styles.dividerRow}>
-            <View
-              style={[styles.dividerLine, { backgroundColor: colors.border }]}
-            />
-            <Text variant="caption" color="muted" style={styles.dividerText}>
-              or
-            </Text>
-            <View
-              style={[styles.dividerLine, { backgroundColor: colors.border }]}
-            />
-          </View>
-
-          {appleAvailable && (
+        <View style={styles.socials}>
+          {social.appleAvailable && (
             <AppleAuthentication.AppleAuthenticationButton
               buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-              buttonStyle={
-                isDark
-                  ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE
-                  : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK
-              }
-              cornerRadius={borderRadius.lg}
-              style={styles.appleBtn}
-              onPress={handleAppleSignIn}
+              buttonStyle={isDark ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+              cornerRadius={radius.button}
+              style={styles.apple}
+              onPress={() => viaSocial(social.signInWithApple)}
             />
           )}
-
-          {/* Google Sign-In */}
-          <TouchableOpacity
-            style={[
-              styles.googleBtn,
-              {
-                backgroundColor: colors.background,
-                borderColor: colors.border,
-              },
-            ]}
-            onPress={handleGoogleSignIn}
-            disabled={googleLoading || loading}
-            activeOpacity={0.8}
-          >
-            {googleLoading ? (
-              <ActivityIndicator size="small" color={colors.textMuted} />
-            ) : (
-              <AntDesign name="google" size={18} color="#4285F4" />
-            )}
-            <Text variant="body" color="heading" style={styles.googleBtnText}>
-              Continue with Google
-            </Text>
-          </TouchableOpacity>
+          <LedgeButton
+            title={social.googleLoading ? "Connecting…" : "Continue with Google"}
+            icon="logo-google"
+            tone="neutral"
+            onPress={() => viaSocial(social.signInWithGoogle)}
+            disabled={busy}
+          />
         </View>
 
-        <TouchableOpacity
-          style={styles.guestBtn}
-          onPress={handleContinueAsGuest}
-          disabled={loading || googleLoading || appleLoading}
-          accessibilityRole="button"
-        >
-          <Text variant="body" color="muted" style={styles.guestBtnText}>
-            Continue without an account
+        <View style={styles.dividerRow}>
+          <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
+          <Text variant="plain" style={[styles.dividerText, { color: colors.textMuted }]}>OR</Text>
+          <View style={[styles.dividerLine, { backgroundColor: colors.border }]} />
+        </View>
+
+        <View style={styles.fields}>
+          {isSignup && (
+            <Field
+              icon="person"
+              placeholder="Full name"
+              value={name}
+              onChangeText={setName}
+              autoCapitalize="words"
+              autoComplete="name"
+              textContentType="name"
+              returnKeyType="next"
+              testID="auth-name"
+            />
+          )}
+          <Field
+            icon="mail"
+            placeholder="Email"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
+            testID="auth-email"
+          />
+          <PasswordField
+            placeholder="Password"
+            value={password}
+            onChangeText={setPassword}
+            autoComplete={isSignup ? "new-password" : "current-password"}
+            textContentType={isSignup ? "newPassword" : "password"}
+            returnKeyType="done"
+            onSubmitEditing={submit}
+            testID="auth-password"
+          />
+          {isSignup ? (
+            <Text variant="plain" style={[styles.hint, { color: colors.textMuted }]}>At least 6 characters.</Text>
+          ) : (
+            <Pressable onPress={() => setShowReset(true)} accessibilityRole="button" style={styles.forgot} hitSlop={6}>
+              <Text variant="plain" style={[styles.link, { color: colors.primaryLightText }]}>Forgot password?</Text>
+            </Pressable>
+          )}
+        </View>
+
+        <LedgeButton
+          title={loading ? (isSignup ? "Creating account…" : "Logging in…") : isSignup ? "Create account" : "Log in"}
+          onPress={submit}
+          disabled={busy}
+          testID="auth-submit"
+        />
+
+        <Pressable onPress={switchMode} accessibilityRole="button" style={styles.switch} testID="auth-switch">
+          <Text variant="plain" style={[styles.switchText, { color: colors.textBody }]}>
+            {isSignup ? "Already have an account? " : "New to WordWise? "}
+            <Text variant="plain" style={[styles.link, { color: colors.primaryLightText }]}>
+              {isSignup ? "Log in" : "Create an account"}
+            </Text>
           </Text>
-        </TouchableOpacity>
+        </Pressable>
       </ScrollView>
-      <Modal
-        visible={showForgotPassword}
-        transparent
-        animationType="slide"
-        onRequestClose={closeForgotPassword}
-      >
-        {/* Android Modals render in their own native window and don't get the
-            activity's keyboard-resize handling, so behavior="height" here (like
-            the outer screen uses) becomes the only thing driving layout as the
-            keyboard opens — and it re-measures on every keystroke, which looks
-            like the sheet repeatedly reopening/flickering. Only iOS needs this
-            view to do anything; Android's own resize handles it. */}
-        <KeyboardAvoidingView
-          style={styles.modalOverlay}
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
-        >
-          <TouchableOpacity style={styles.modalBackdrop} activeOpacity={1} onPress={closeForgotPassword} />
-          <View style={[styles.modalSheet, { backgroundColor: colors.surface }]}>
-            <View style={[styles.modalHandle, { backgroundColor: colors.border }]} />
 
-            <Text variant="h4" color="heading" style={styles.modalTitle}>Reset Password</Text>
-
-            {resetSent ? (
-              <View style={styles.resetSentContainer}>
-                <View style={[styles.resetSentIcon, { backgroundColor: colors.correctLight }]}>
-                  <Ionicons name="mail-open-outline" size={32} color={colors.correct} />
-                </View>
-                <Text variant="body" color="heading" style={styles.resetSentTitle}>Check your email</Text>
-                <Text variant="bodySmall" color="muted" style={styles.resetSentSubtext}>
-                  We’ve sent a password reset link to {resetEmail}
-                </Text>
-                <TouchableOpacity
-                  style={[styles.resetDoneBtn, { backgroundColor: colors.primary }]}
-                  onPress={closeForgotPassword}
-                >
-                  <Text variant="button" color="white">Done</Text>
-                </TouchableOpacity>
-              </View>
-            ) : (
-              <>
-                <Text variant="bodySmall" color="muted" style={styles.modalSubtext}>
-                  Enter your email address and we’ll send you a link to reset your password.
-                </Text>
-
-                {!!resetError && (
-                  <View style={[styles.errorBox, { backgroundColor: colors.wrongLight }]}>
-                    <Ionicons name="alert-circle-outline" size={16} color={colors.wrong} />
-                    <Text variant="bodySmall" style={{ color: colors.wrong, flex: 1 }}>{resetError}</Text>
-                  </View>
-                )}
-
-                <View style={[styles.inputRow, { backgroundColor: colors.background, borderColor: colors.border }]}>
-                  <Ionicons name="mail-outline" size={18} color={colors.textMuted} style={styles.inputIcon} />
-                  <TextInput
-                    style={[styles.input, { color: colors.textHeading }]}
-                    placeholder="Email address"
-                    placeholderTextColor={colors.textMuted}
-                    value={resetEmail}
-                    onChangeText={setResetEmail}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                  />
-                </View>
-
-                <TouchableOpacity
-                  style={[styles.resetBtn, { backgroundColor: colors.primary }]}
-                  onPress={handleForgotPassword}
-                  disabled={resetLoading}
-                >
-                  {resetLoading
-                    ? <ActivityIndicator size="small" color="#fff" />
-                    : <Text variant="button" color="white">Send Reset Link</Text>
-                  }
-                </TouchableOpacity>
-
-                <TouchableOpacity style={styles.cancelBtn} onPress={closeForgotPassword}>
-                  <Text variant="bodySmall" color="muted">Cancel</Text>
-                </TouchableOpacity>
-              </>
-            )}
-          </View>
-        </KeyboardAvoidingView>
-      </Modal>
+      <ResetSheet visible={showReset} initialEmail={email} onClose={() => setShowReset(false)} />
     </KeyboardAvoidingView>
+  );
+}
+
+function ResetSheet({ visible, initialEmail, onClose }: { visible: boolean; initialEmail: string; onClose: () => void }) {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
+  const close = () => {
+    onClose();
+    setSent(false);
+    setError("");
+  };
+
+  const send = async () => {
+    setError("");
+    const clean = email.toLowerCase().trim();
+    if (!EMAIL.test(clean)) return setError("Please enter a valid email.");
+    setLoading(true);
+    try {
+      await sendPasswordResetEmail(auth, clean);
+      setSent(true);
+    } catch {
+      setError("We couldn’t send that. Check the address and try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <FormSheet
+      visible={visible}
+      onClose={close}
+      onShow={() => setEmail(initialEmail)}
+      title={sent ? "Check your email" : "Reset your password"}
+      sub={sent ? `We sent a reset link to ${email.trim()}.` : "We’ll email you a link to choose a new one."}
+    >
+      {sent ? (
+        <LedgeButton title="Done" onPress={close} />
+      ) : (
+        <>
+          {!!error && <Notice message={error} />}
+          <Field
+            icon="mail"
+            placeholder="Email"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            onSubmitEditing={send}
+          />
+          <LedgeButton title={loading ? "Sending…" : "Send reset link"} onPress={send} disabled={loading} />
+          <GhostButton title="Cancel" onPress={close} />
+        </>
+      )}
+    </FormSheet>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  scroll: {
-    flexGrow: 1,
-    justifyContent: "center",
-    paddingHorizontal: spacing[6],
-    paddingVertical: spacing[10],
-  },
-  hero: { alignItems: "center", marginBottom: spacing[8] },
-  logoWrap: {
-    width: 76,
-    height: 76,
-    borderRadius: borderRadius["2xl"],
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: spacing[4],
-  },
-  appName: { marginBottom: spacing[1] },
-  tagline: { textAlign: "center" },
-  card: {
-    borderRadius: borderRadius["2xl"],
-    padding: spacing[6],
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.07,
-    shadowRadius: 16,
-    elevation: 3,
-  },
-  toggle: {
-    flexDirection: "row",
-    borderRadius: borderRadius.xl,
-    padding: spacing[1],
-    marginBottom: spacing[5],
-  },
-  toggleBtn: {
-    flex: 1,
-    paddingVertical: spacing[2],
-    alignItems: "center",
-    borderRadius: borderRadius.lg,
-  },
-  errorBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-    borderRadius: borderRadius.md,
-    padding: spacing[3],
-    marginBottom: spacing[4],
-  },
-  inputRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: borderRadius.lg,
-    borderWidth: 1,
-    paddingHorizontal: spacing[3],
-    marginBottom: spacing[3],
-    height: 50,
-  },
-  inputIcon: { marginRight: spacing[2] },
-  input: { flex: 1, height: "100%", fontSize: 16 },
-  inputFlex: { flex: 1 },
-  eyeBtn: { padding: spacing[1] },
-  submitBtn: { marginTop: spacing[2] },
-  switchRow: {
-    flexDirection: "row",
-    justifyContent: "center",
-    marginTop: spacing[4],
-  },
-  dividerRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: spacing[5],
-  },
-  dividerLine: { flex: 1, height: 1 },
-  dividerText: { marginHorizontal: spacing[3] },
-  forgotRow: {
-    alignSelf: "flex-end",
-    marginTop: -spacing[1],
-    marginBottom: spacing[3],
-  },
-  modalOverlay: {
-    flex: 1,
-    justifyContent: "flex-end",
-  },
-  modalBackdrop: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: "rgba(0,0,0,0.45)",
-  },
-  modalSheet: {
-    borderTopLeftRadius: borderRadius["3xl"],
-    borderTopRightRadius: borderRadius["3xl"],
-    padding: spacing[6],
-    paddingBottom: spacing[10],
-  },
-  modalHandle: {
-    width: 40, height: 4, borderRadius: borderRadius.full,
-    alignSelf: "center", marginBottom: spacing[5],
-  },
-  modalTitle: { marginBottom: spacing[2] },
-  modalSubtext: { marginBottom: spacing[5], lineHeight: 20 },
-  resetBtn: {
-    height: 50, borderRadius: borderRadius.lg,
-    alignItems: "center", justifyContent: "center",
-    marginTop: spacing[2],
-  },
-  cancelBtn: {
-    alignItems: "center", marginTop: spacing[4],
-  },
-  resetSentContainer: { alignItems: "center", paddingVertical: spacing[4] },
-  resetSentIcon: {
-    width: 72, height: 72, borderRadius: borderRadius.full,
-    justifyContent: "center", alignItems: "center",
-    marginBottom: spacing[4],
-  },
-  resetSentTitle: { fontWeight: "700", marginBottom: spacing[2] },
-  resetSentSubtext: { textAlign: "center", lineHeight: 20, marginBottom: spacing[6] },
-  resetDoneBtn: {
-    height: 50, borderRadius: borderRadius.lg,
-    alignItems: "center", justifyContent: "center",
-    paddingHorizontal: spacing[10],
-  },
-  guestBtn: { alignSelf: "center", paddingVertical: spacing[4], marginTop: spacing[2] },
-  guestBtnText: { textDecorationLine: "underline" },
-  appleBtn: { height: 50, marginTop: spacing[4] },
-  googleBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing[3],
-    height: 50,
-    borderRadius: borderRadius.lg,
-    borderWidth: 1,
-    marginTop: spacing[4],
-  },
-  googleBtnText: { fontWeight: "500" },
+  header: { paddingHorizontal: 16, paddingBottom: 4 },
+  scroll: { paddingHorizontal: 16, paddingTop: 8, gap: 16 },
+  title: { gap: 6 },
+  sub: { fontSize: 16, lineHeight: 22, fontWeight: "600" },
+
+  socials: { gap: 12 },
+  apple: { height: 56, width: "100%" },
+  dividerRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  dividerLine: { flex: 1, height: 2, borderRadius: 1 },
+  dividerText: { fontSize: 13, fontWeight: "900", letterSpacing: 1 },
+
+  fields: { gap: 12 },
+  hint: { fontSize: 14, fontWeight: "700", marginTop: -4, marginLeft: 4 },
+  forgot: { alignSelf: "flex-end", paddingVertical: 2 },
+  link: { fontSize: 16, fontWeight: "800" },
+  switch: { alignItems: "center", paddingVertical: 8 },
+  switchText: { fontSize: 16, fontWeight: "700" },
 });

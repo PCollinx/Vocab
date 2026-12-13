@@ -2,24 +2,21 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
   Switch,
   Image,
-  Modal,
   Pressable,
-  FlatList,
   ActivityIndicator,
   Alert,
-  TextInput,
-  KeyboardAvoidingView,
   Linking,
-  Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import * as FileSystem from "expo-file-system/legacy";
 import { HeroCard, Ledge, LedgeButton, SectionLabel, Text } from "../../src/components";
-import { amber, blue, spacing, borderRadius } from "../../src/constants";
+import { EditProfileSheet } from "../../src/components/profile/EditProfileSheet";
+import { DeleteAccountSheet } from "../../src/components/profile/DeleteAccountSheet";
+import { ReminderTimeSheet } from "../../src/components/profile/ReminderTimeSheet";
+import { amber, blue } from "../../src/constants";
 import { heroText, radius, type } from "../../src/constants/design";
 import { badges as badgeList, nextWordBadge, Badge } from "../../src/utils/badges";
 import { useAppStore } from "../../src/store/appStore";
@@ -181,7 +178,6 @@ export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const {
     userName,
-    userAge,
     totalWordsLearned,
     longestStreak,
     resetOnboarding,
@@ -195,8 +191,6 @@ export default function ProfileScreen() {
     setReminderTime,
     notificationInterval,
     setNotificationInterval,
-    updateProfile,
-    deleteAccount,
     logout,
     isGuest,
     setDarkMode,
@@ -207,76 +201,18 @@ export default function ProfileScreen() {
   } = useAppStore();
 
   const [showReminderTimeModal, setShowReminderTimeModal] = useState(false);
-  const [selectedHour, setSelectedHour] = useState(
-    parseInt(reminderTime.split(":")[0]),
-  );
-  const [selectedMinute, setSelectedMinute] = useState(
-    parseInt(reminderTime.split(":")[1]),
-  );
   const [isSchedulingNotifications, setIsSchedulingNotifications] =
     useState(false);
 
   const [showEditProfile, setShowEditProfile] = useState(false);
-  const [editName, setEditName] = useState("");
-  const [editBio, setEditBio] = useState("");
-  const [editAge, setEditAge] = useState("");
-  const [editCurrentPassword, setEditCurrentPassword] = useState("");
-  const [editNewPassword, setEditNewPassword] = useState("");
-  const [editConfirmPassword, setEditConfirmPassword] = useState("");
-  const [showCurrentPw, setShowCurrentPw] = useState(false);
-  const [showNewPw, setShowNewPw] = useState(false);
-  const [editError, setEditError] = useState("");
-  const [editSuccess, setEditSuccess] = useState(false);
-
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [deletePassword, setDeletePassword] = useState("");
-  const [showDeletePw, setShowDeletePw] = useState(false);
-  const [deleteError, setDeleteError] = useState("");
   const providerId = auth.currentUser?.providerData[0]?.providerId;
   const isGoogleUser = providerId === "google.com";
   const isAppleUser = providerId === "apple.com";
   const isPasswordUser = !isGoogleUser && !isAppleUser;
 
 
-  const openEditProfile = () => {
-    setEditName(userName ?? "");
-    setEditBio(userBio ?? "");
-    setEditAge(userAge != null ? String(userAge) : "");
-    setEditCurrentPassword("");
-    setEditNewPassword("");
-    setEditConfirmPassword("");
-    setEditError("");
-    setEditSuccess(false);
-    setShowEditProfile(true);
-  };
-
-  const handleSaveProfile = async () => {
-    setEditError("");
-    if (!editName.trim()) return setEditError("Name cannot be empty.");
-    if (
-      editAge &&
-      (isNaN(Number(editAge)) || Number(editAge) < 1 || Number(editAge) > 120)
-    ) {
-      return setEditError("Enter a valid age.");
-    }
-    if (editNewPassword && editNewPassword.length < 6)
-      return setEditError("New password must be at least 6 characters.");
-    if (editNewPassword && editNewPassword !== editConfirmPassword)
-      return setEditError("Passwords do not match.");
-    if (editNewPassword && !editCurrentPassword)
-      return setEditError("Enter your current password to change it.");
-
-    const result = await updateProfile({
-      name: editName.trim(),
-      bio: editBio.trim() || undefined,
-      age: editAge ? Number(editAge) : undefined,
-      newPassword: editNewPassword || undefined,
-      currentPassword: editCurrentPassword || undefined,
-    });
-    if (!result.success) return setEditError(result.error ?? "Update failed.");
-    setEditSuccess(true);
-    setTimeout(() => setShowEditProfile(false), 800);
-  };
+  const openEditProfile = () => setShowEditProfile(true);
 
   const handleLogout = () => {
     Alert.alert("Log Out", "Are you sure you want to log out?", [
@@ -286,31 +222,13 @@ export default function ProfileScreen() {
         style: "destructive",
         onPress: async () => {
           await logout();
-          router.replace("/auth");
+          router.replace("/welcome");
         },
       },
     ]);
   };
 
-  const openDeleteModal = () => {
-    setDeletePassword("");
-    setDeleteError("");
-    setShowDeletePw(false);
-    setShowDeleteModal(true);
-  };
-
-  const handleDeleteAccount = async () => {
-    setDeleteError("");
-    if (isPasswordUser && !deletePassword)
-      return setDeleteError("Enter your password to confirm.");
-    const result = await deleteAccount(
-      isPasswordUser ? deletePassword : undefined,
-    );
-    if (!result.success)
-      return setDeleteError(result.error ?? "Deletion failed.");
-    setShowDeleteModal(false);
-    router.replace("/auth");
-  };
+  const openDeleteModal = () => setShowDeleteModal(true);
 
   const toggleReminders = async (on: boolean) => {
     if (!on) return setReminderEnabled(false);
@@ -392,16 +310,6 @@ export default function ProfileScreen() {
       if (__DEV__) console.error("Error picking image:", error);
     }
   };
-
-  const handleReminderTimeChange = () => {
-    const hour = String(selectedHour).padStart(2, "0");
-    const minute = String(selectedMinute).padStart(2, "0");
-    setReminderTime(`${hour}:${minute}`);
-    setShowReminderTimeModal(false);
-  };
-
-  const hourOptions = Array.from({ length: 24 }, (_, i) => i);
-  const minuteOptions = [0, 15, 30, 45];
 
   const notificationPreview = Array.from(
     { length: Math.min(dailyWords.length || 5, 5) },
@@ -488,7 +396,7 @@ export default function ProfileScreen() {
               title="Sign in or create account"
               tone="reward"
               height={52}
-              onPress={() => router.push("/auth")}
+              onPress={() => router.push({ pathname: "/auth", params: { mode: "signup" } })}
               testID="profile-sign-in"
             />
           </HeroCard>
@@ -652,6 +560,7 @@ export default function ProfileScreen() {
                     iconFg={colors.wrong}
                     label="Delete account"
                     onPress={openDeleteModal}
+                    testID="delete-account-button"
                     danger
                   />
                 </>
@@ -672,576 +581,27 @@ export default function ProfileScreen() {
         )}
       </ScrollView>
 
-      {/* ── EDIT PROFILE MODAL ── */}
-      <Modal
+      <EditProfileSheet
         visible={showEditProfile}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setShowEditProfile(false)}
-      >
-        <KeyboardAvoidingView
-          style={styles.modalOverlay}
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-        >
-          <View
-            style={[styles.modalSheet, { backgroundColor: colors.surface }]}
-          >
-            <View style={styles.modalHeader}>
-              <Text variant="h4" color="heading">
-                Edit Profile
-              </Text>
-              <Pressable onPress={() => setShowEditProfile(false)}>
-                <Ionicons name="close" size={24} color={colors.textHeading} />
-              </Pressable>
-            </View>
-
-            <ScrollView showsVerticalScrollIndicator={false}>
-              {!!editError && (
-                <View
-                  style={[
-                    styles.feedbackBox,
-                    { backgroundColor: colors.wrongLight },
-                  ]}
-                >
-                  <Ionicons
-                    name="alert-circle-outline"
-                    size={15}
-                    color={colors.wrong}
-                  />
-                  <Text
-                    variant="bodySmall"
-                    style={{ color: colors.wrong, flex: 1 }}
-                  >
-                    {editError}
-                  </Text>
-                </View>
-              )}
-              {editSuccess && (
-                <View
-                  style={[
-                    styles.feedbackBox,
-                    { backgroundColor: colors.correctLight },
-                  ]}
-                >
-                  <Ionicons
-                    name="checkmark-circle-outline"
-                    size={15}
-                    color={colors.correct}
-                  />
-                  <Text
-                    variant="bodySmall"
-                    style={{ color: colors.correct, flex: 1 }}
-                  >
-                    Profile updated!
-                  </Text>
-                </View>
-              )}
-
-              <Text variant="label" color="muted" style={styles.editLabel}>
-                Full Name
-              </Text>
-              <View
-                style={[
-                  styles.editInputRow,
-                  {
-                    backgroundColor: colors.background,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name="person-outline"
-                  size={17}
-                  color={colors.textMuted}
-                  style={styles.editInputIcon}
-                />
-                <TextInput
-                  style={[styles.editInput, { color: colors.textHeading }]}
-                  value={editName}
-                  onChangeText={setEditName}
-                  placeholder="Full name"
-                  placeholderTextColor={colors.textMuted}
-                  autoCapitalize="words"
-                />
-              </View>
-
-              <Text variant="label" color="muted" style={styles.editLabel}>
-                Bio
-              </Text>
-              <View
-                style={[
-                  styles.editInputRow,
-                  {
-                    backgroundColor: colors.background,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name="pencil-outline"
-                  size={17}
-                  color={colors.textMuted}
-                  style={styles.editInputIcon}
-                />
-                <TextInput
-                  style={[styles.editInput, { color: colors.textHeading }]}
-                  value={editBio}
-                  onChangeText={setEditBio}
-                  placeholder="A short bio"
-                  placeholderTextColor={colors.textMuted}
-                  maxLength={60}
-                />
-              </View>
-
-              <Text variant="label" color="muted" style={styles.editLabel}>
-                Age
-              </Text>
-              <View
-                style={[
-                  styles.editInputRow,
-                  {
-                    backgroundColor: colors.background,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name="calendar-outline"
-                  size={17}
-                  color={colors.textMuted}
-                  style={styles.editInputIcon}
-                />
-                <TextInput
-                  style={[styles.editInput, { color: colors.textHeading }]}
-                  value={editAge}
-                  onChangeText={setEditAge}
-                  placeholder="Age"
-                  placeholderTextColor={colors.textMuted}
-                  keyboardType="numeric"
-                />
-              </View>
-
-              {isPasswordUser && (
-              <>
-              <Text variant="label" color="muted" style={styles.editLabel}>
-                New Password (optional)
-              </Text>
-              <View
-                style={[
-                  styles.editInputRow,
-                  {
-                    backgroundColor: colors.background,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name="lock-closed-outline"
-                  size={17}
-                  color={colors.textMuted}
-                  style={styles.editInputIcon}
-                />
-                <TextInput
-                  style={[
-                    styles.editInput,
-                    styles.editInputFlex,
-                    { color: colors.textHeading },
-                  ]}
-                  value={editNewPassword}
-                  onChangeText={setEditNewPassword}
-                  placeholder="Leave blank to keep current"
-                  placeholderTextColor={colors.textMuted}
-                  secureTextEntry={!showNewPw}
-                />
-                <TouchableOpacity
-                  onPress={() => setShowNewPw(!showNewPw)}
-                  style={styles.eyeBtn}
-                >
-                  <Ionicons
-                    name={showNewPw ? "eye-off-outline" : "eye-outline"}
-                    size={17}
-                    color={colors.textMuted}
-                  />
-                </TouchableOpacity>
-              </View>
-
-              {!!editNewPassword && (
-                <>
-                  <Text
-                    variant="label"
-                    color="muted"
-                    style={styles.editLabel}
-                  >
-                    Confirm New Password
-                  </Text>
-                  <View
-                    style={[
-                      styles.editInputRow,
-                      {
-                        backgroundColor: colors.background,
-                        borderColor: colors.border,
-                      },
-                    ]}
-                  >
-                    <Ionicons
-                      name="lock-closed-outline"
-                      size={17}
-                      color={colors.textMuted}
-                      style={styles.editInputIcon}
-                    />
-                    <TextInput
-                      style={[
-                        styles.editInput,
-                        styles.editInputFlex,
-                        { color: colors.textHeading },
-                      ]}
-                      value={editConfirmPassword}
-                      onChangeText={setEditConfirmPassword}
-                      placeholder="Confirm new password"
-                      placeholderTextColor={colors.textMuted}
-                      secureTextEntry={!showNewPw}
-                    />
-                  </View>
-                </>
-              )}
-
-              {!!editNewPassword && (
-              <>
-              <View
-                style={[
-                  styles.editDivider,
-                  { backgroundColor: colors.border },
-                ]}
-              />
-
-              <Text variant="label" color="muted" style={styles.editLabel}>
-                Current Password (required to change password)
-              </Text>
-              <View
-                style={[
-                  styles.editInputRow,
-                  {
-                    backgroundColor: colors.background,
-                    borderColor: colors.border,
-                  },
-                ]}
-              >
-                <Ionicons
-                  name="key-outline"
-                  size={17}
-                  color={colors.textMuted}
-                  style={styles.editInputIcon}
-                />
-                <TextInput
-                  style={[
-                    styles.editInput,
-                    styles.editInputFlex,
-                    { color: colors.textHeading },
-                  ]}
-                  value={editCurrentPassword}
-                  onChangeText={setEditCurrentPassword}
-                  placeholder="Enter current password"
-                  placeholderTextColor={colors.textMuted}
-                  secureTextEntry={!showCurrentPw}
-                />
-                <TouchableOpacity
-                  onPress={() => setShowCurrentPw(!showCurrentPw)}
-                  style={styles.eyeBtn}
-                >
-                  <Ionicons
-                    name={showCurrentPw ? "eye-off-outline" : "eye-outline"}
-                    size={17}
-                    color={colors.textMuted}
-                  />
-                </TouchableOpacity>
-              </View>
-              </>
-              )}
-              </>
-              )}
-
-              <TouchableOpacity
-                style={[
-                  styles.actionButton,
-                  { backgroundColor: colors.primary },
-                ]}
-                onPress={handleSaveProfile}
-              >
-                <Text variant="button" color="white">
-                  Save Changes
-                </Text>
-              </TouchableOpacity>
-            </ScrollView>
-          </View>
-        </KeyboardAvoidingView>
-      </Modal>
-
-      {/* ── DELETE ACCOUNT MODAL ── */}
-      <Modal
+        onClose={() => setShowEditProfile(false)}
+        onChangePhoto={chooseAvatar}
+        canChangePassword={isPasswordUser}
+      />
+      <DeleteAccountSheet
         visible={showDeleteModal}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setShowDeleteModal(false)}
-      >
-        <KeyboardAvoidingView
-          style={styles.modalOverlay}
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-        >
-          <View
-            style={[styles.modalSheet, { backgroundColor: colors.surface }]}
-          >
-            <View style={styles.modalHeader}>
-              <Text variant="h4" color="heading">
-                Delete Account
-              </Text>
-              <Pressable onPress={() => setShowDeleteModal(false)}>
-                <Ionicons name="close" size={24} color={colors.textHeading} />
-              </Pressable>
-            </View>
-
-            <ScrollView showsVerticalScrollIndicator={false}>
-              <View
-                style={[
-                  styles.feedbackBox,
-                  { backgroundColor: colors.wrongLight },
-                ]}
-              >
-                <Ionicons
-                  name="warning-outline"
-                  size={15}
-                  color={colors.wrong}
-                />
-                <Text
-                  variant="bodySmall"
-                  style={{ color: colors.wrong, flex: 1 }}
-                >
-                  This will permanently delete your account and all data
-                  including bookmarks, progress, and quiz history. This cannot
-                  be undone.
-                </Text>
-              </View>
-
-              {!!deleteError && (
-                <View
-                  style={[
-                    styles.feedbackBox,
-                    {
-                      backgroundColor: colors.wrongLight,
-                      marginTop: spacing[2],
-                    },
-                  ]}
-                >
-                  <Ionicons
-                    name="alert-circle-outline"
-                    size={15}
-                    color={colors.wrong}
-                  />
-                  <Text
-                    variant="bodySmall"
-                    style={{ color: colors.wrong, flex: 1 }}
-                  >
-                    {deleteError}
-                  </Text>
-                </View>
-              )}
-
-              {!isPasswordUser ? (
-                <Text
-                  variant="bodySmall"
-                  color="muted"
-                  style={{ marginBottom: spacing[4] }}
-                >
-                  You’ll be asked to sign in with{" "}
-                  {isAppleUser ? "Apple" : "Google"} to confirm your identity
-                  before deletion.
-                </Text>
-              ) : (
-                <>
-                  <Text
-                    variant="label"
-                    color="muted"
-                    style={styles.editLabel}
-                  >
-                    Enter your password to confirm
-                  </Text>
-                  <View
-                    style={[
-                      styles.editInputRow,
-                      {
-                        backgroundColor: colors.background,
-                        borderColor: colors.border,
-                      },
-                    ]}
-                  >
-                    <Ionicons
-                      name="key-outline"
-                      size={17}
-                      color={colors.textMuted}
-                      style={styles.editInputIcon}
-                    />
-                    <TextInput
-                      style={[
-                        styles.editInput,
-                        styles.editInputFlex,
-                        { color: colors.textHeading },
-                      ]}
-                      value={deletePassword}
-                      onChangeText={setDeletePassword}
-                      placeholder="Current password"
-                      placeholderTextColor={colors.textMuted}
-                      secureTextEntry={!showDeletePw}
-                      autoCapitalize="none"
-                    />
-                    <TouchableOpacity
-                      onPress={() => setShowDeletePw(!showDeletePw)}
-                      style={styles.eyeBtn}
-                    >
-                      <Ionicons
-                        name={
-                          showDeletePw ? "eye-off-outline" : "eye-outline"
-                        }
-                        size={17}
-                        color={colors.textMuted}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                </>
-              )}
-
-              <TouchableOpacity
-                style={[
-                  styles.actionButton,
-                  { backgroundColor: colors.wrong },
-                ]}
-                onPress={handleDeleteAccount}
-              >
-                <Text variant="button" color="white">
-                  Delete My Account
-                </Text>
-              </TouchableOpacity>
-            </ScrollView>
-          </View>
-        </KeyboardAvoidingView>
-      </Modal>
-
-      {/* ── REMINDER TIME MODAL ── */}
-      <Modal
+        onClose={() => setShowDeleteModal(false)}
+        onDeleted={() => {
+          setShowDeleteModal(false);
+          router.replace("/welcome");
+        }}
+        provider={providerId ?? "password"}
+      />
+      <ReminderTimeSheet
         visible={showReminderTimeModal}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setShowReminderTimeModal(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View
-            style={[styles.modalSheet, { backgroundColor: colors.surface }]}
-          >
-            <View style={styles.modalHeader}>
-              <Text variant="h4" color="heading">
-                Reminder Time
-              </Text>
-              <Pressable onPress={() => setShowReminderTimeModal(false)}>
-                <Ionicons name="close" size={24} color={colors.textHeading} />
-              </Pressable>
-            </View>
-
-            <Text variant="body" color="muted" style={styles.modalDescription}>
-              Select the time to start receiving word reminders
-            </Text>
-
-            <View style={styles.timePickerContainer}>
-              <View style={styles.pickerColumn}>
-                <Text
-                  variant="label"
-                  color="heading"
-                  style={styles.pickerLabel}
-                >
-                  Hour
-                </Text>
-                <FlatList
-                  data={hourOptions}
-                  keyExtractor={(item) => item.toString()}
-                  scrollEnabled
-                  renderItem={({ item }) => (
-                    <Pressable
-                      style={[
-                        styles.timeOption,
-                        {
-                          backgroundColor:
-                            selectedHour === item
-                              ? colors.primary
-                              : colors.background,
-                        },
-                      ]}
-                      onPress={() => setSelectedHour(item)}
-                    >
-                      <Text
-                        variant="h4"
-                        color={selectedHour === item ? "white" : "heading"}
-                      >
-                        {String(item).padStart(2, "0")}
-                      </Text>
-                    </Pressable>
-                  )}
-                  scrollEventThrottle={16}
-                  nestedScrollEnabled
-                  style={styles.pickerList}
-                />
-              </View>
-
-              <View style={styles.pickerColumn}>
-                <Text
-                  variant="label"
-                  color="heading"
-                  style={styles.pickerLabel}
-                >
-                  Minute
-                </Text>
-                <FlatList
-                  data={minuteOptions}
-                  keyExtractor={(item) => item.toString()}
-                  scrollEnabled
-                  renderItem={({ item }) => (
-                    <Pressable
-                      style={[
-                        styles.timeOption,
-                        {
-                          backgroundColor:
-                            selectedMinute === item
-                              ? colors.primary
-                              : colors.background,
-                        },
-                      ]}
-                      onPress={() => setSelectedMinute(item)}
-                    >
-                      <Text
-                        variant="h4"
-                        color={selectedMinute === item ? "white" : "heading"}
-                      >
-                        {String(item).padStart(2, "0")}
-                      </Text>
-                    </Pressable>
-                  )}
-                  scrollEventThrottle={16}
-                  nestedScrollEnabled
-                  style={styles.pickerList}
-                />
-              </View>
-            </View>
-
-            <TouchableOpacity
-              style={[
-                styles.actionButton,
-                { backgroundColor: colors.primary },
-              ]}
-              onPress={handleReminderTimeChange}
-            >
-              <Text variant="button" color="white">
-                Confirm
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </Modal>
+        value={reminderTime}
+        onClose={() => setShowReminderTimeModal(false)}
+        onSave={setReminderTime}
+      />
     </View>
   );
 }
@@ -1314,73 +674,4 @@ const styles = StyleSheet.create({
   segmentItem: { flex: 1 },
   segmentFace: { height: 34, alignItems: "center", justifyContent: "center", borderRadius: 11 },
   segmentText: { fontSize: 15, fontWeight: "800" },
-
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
-    justifyContent: "flex-end",
-  },
-  modalSheet: {
-    borderTopLeftRadius: borderRadius["3xl"],
-    borderTopRightRadius: borderRadius["3xl"],
-    paddingHorizontal: spacing[6],
-    paddingTop: spacing[4],
-    paddingBottom: spacing[6],
-    maxHeight: "90%",
-  },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: spacing[4],
-  },
-  modalDescription: { marginBottom: spacing[6] },
-
-  timePickerContainer: {
-    flexDirection: "row",
-    gap: spacing[4],
-    marginBottom: spacing[6],
-    height: 200,
-  },
-  pickerColumn: { flex: 1 },
-  pickerLabel: { textAlign: "center", marginBottom: spacing[2] },
-  pickerList: { flex: 1 },
-  timeOption: {
-    height: 50,
-    justifyContent: "center",
-    alignItems: "center",
-    borderRadius: borderRadius.md,
-    marginVertical: spacing[1],
-  },
-
-  actionButton: {
-    height: 48,
-    borderRadius: borderRadius.full,
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: spacing[5],
-  },
-
-  feedbackBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing[2],
-    borderRadius: borderRadius.md,
-    padding: spacing[3],
-    marginBottom: spacing[3],
-  },
-  editLabel: { marginBottom: spacing[1], marginTop: spacing[3] },
-  editInputRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: borderRadius.lg,
-    borderWidth: 1,
-    paddingHorizontal: spacing[3],
-    height: 48,
-  },
-  editInputIcon: { marginRight: spacing[2] },
-  editInput: { flex: 1, height: "100%", fontSize: 15 },
-  editInputFlex: { flex: 1 },
-  eyeBtn: { padding: spacing[1] },
-  editDivider: { height: 1, marginTop: spacing[5], marginBottom: spacing[1] },
 });

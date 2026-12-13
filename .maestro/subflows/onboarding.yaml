@@ -1,13 +1,36 @@
 appId: com.wordwise.app
-env:
-  REMINDER_CHOICE: Not now
+# Optional env from the caller (a file-level env here would override it):
+#   REMINDER_ID: onboarding-skip-reminders (default) or onboarding-continue
+#   SAVE_ID: onboarding-later (default, stays a guest) or onboarding-email
 ---
+# Welcome → learn the first word → goal and reminder → save your progress.
+- tapOn:
+    id: "welcome-start"
 - extendedWaitUntil:
-    visible: "Next"
+    visible: "Here’s your first word"
     timeout: 15000
-- tapOn: "Next"
-- tapOn: "Next"
-- tapOn: "Next"
-- tapOn: "Next"
-- assertVisible: "words arrive?"
-- tapOn: ${REMINDER_CHOICE}
+- assertVisible: "resilient"
+- tapOn:
+    id: "onboarding-learn"
+- extendedWaitUntil:
+    visible: "Set up your day"
+    timeout: 5000
+- tapOn:
+    id: '${typeof REMINDER_ID !== "undefined" ? REMINDER_ID : "onboarding-skip-reminders"}'
+# Asking for reminders shows the system notification prompt (once per
+# install), a moment after the tap.
+- extendedWaitUntil:
+    visible: "Allow"
+    timeout: 4000
+    optional: true
+- runFlow:
+    when:
+      visible: ".*Would Like to Send You Notifications"
+    commands:
+      - tapOn: "Allow"
+- extendedWaitUntil:
+    visible: "Save your progress"
+    timeout: 10000
+- assertVisible: "1 word learned"
+- tapOn:
+    id: '${typeof SAVE_ID !== "undefined" ? SAVE_ID : "onboarding-later"}'
