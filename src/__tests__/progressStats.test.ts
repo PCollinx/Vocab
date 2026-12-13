@@ -1,4 +1,4 @@
-import { countsByDay, currentWeekKeys, dayStatus, monthCells } from '../utils/progressStats';
+import { countsByDay, currentWeekKeys, dayStatus, goalDays, learnedDayLabel, monthCells, recentlyLearned } from '../utils/progressStats';
 import { WordProgress } from '../types';
 
 const learned = (iso: string): WordProgress => ({
@@ -38,5 +38,27 @@ describe('progressStats', () => {
     expect(dayStatus('2026-12-08', '2026-12-09', 2, 5)).toBe('some');
     expect(dayStatus('2026-12-08', '2026-12-09', 0, 5)).toBe('none');
     expect(dayStatus('2026-12-10', '2026-12-09', 0, 5)).toBe('future');
+  });
+});
+
+describe('goal days and recent words', () => {
+  const counts = new Map([['2026-11-30', 5], ['2026-12-01', 2], ['2026-12-02', 6], ['2026-12-09', 5]]);
+
+  it('counts days that met the goal, optionally within a month', () => {
+    expect(goalDays(counts, 5)).toBe(3);
+    expect(goalDays(counts, 5, '2026-12')).toBe(2);
+    expect(goalDays(counts, 0)).toBe(4);
+  });
+
+  it('lists learned words newest first', () => {
+    const words = [learned('2026-12-01T10:00:00.000Z'), learned('2026-12-09T10:00:00.000Z'), learned('2026-12-05T10:00:00.000Z')];
+    expect(recentlyLearned(words, 2).map(w => w.wordId)).toEqual(['2026-12-09T10:00:00.000Z', '2026-12-05T10:00:00.000Z']);
+  });
+
+  it('labels the day a word was learned', () => {
+    const today = new Date(2026, 11, 9, 15);
+    expect(learnedDayLabel(new Date(2026, 11, 9, 8).toISOString(), today)).toBe('Today');
+    expect(learnedDayLabel(new Date(2026, 11, 8, 23).toISOString(), today)).toBe('Yesterday');
+    expect(learnedDayLabel(new Date(2026, 11, 2, 12).toISOString(), today)).toBe('Dec 2');
   });
 });

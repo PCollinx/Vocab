@@ -53,3 +53,28 @@ export function goalHeadline(count: number, goal: number): string {
   if (remaining > 0) return `${remaining} more ${remaining === 1 ? 'word' : 'words'} to hit today’s goal`;
   return count > goal ? `Goal smashed: ${count} words today` : 'Daily goal met!';
 }
+
+/** Days that met the goal; only keys starting with `prefix` (e.g. "2026-12") when given. */
+export function goalDays(counts: Map<string, number>, goal: number, prefix = ''): number {
+  let days = 0;
+  for (const [key, count] of counts) {
+    if (key.startsWith(prefix) && count >= Math.max(1, goal)) days++;
+  }
+  return days;
+}
+
+/** Learned words, newest first. */
+export function recentlyLearned(learnedWords: WordProgress[], count: number): WordProgress[] {
+  return [...learnedWords]
+    .sort((a, b) => b.lastReviewed.localeCompare(a.lastReviewed))
+    .slice(0, count);
+}
+
+/** "Today", "Yesterday", or a short date like "Dec 9" for a learned word. */
+export function learnedDayLabel(iso: string, today: Date = new Date()): string {
+  const key = localDateKey(new Date(iso));
+  if (key === localDateKey(today)) return 'Today';
+  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+  if (key === localDateKey(yesterday)) return 'Yesterday';
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
