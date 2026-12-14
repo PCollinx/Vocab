@@ -1,3 +1,16 @@
-# Run all flows: npm run test:e2e   (one simulator: maestro --device <UDID> test .maestro)
+# End-to-end flows. Run against a dev build with Metro running.
+#
+#   iOS simulator:     maestro --device <UDID> test --exclude-tags android .maestro
+#   Android emulator:  adb reverse tcp:8081 tcp:8081 (plus 9099 and 8080 for the
+#                      Firebase emulators), then maestro --device <id> test .maestro
+#
+# Tags:
+#   smoke     needs only Metro
+#   emulator  needs the Firebase emulators and Metro started with
+#             EXPO_PUBLIC_FIREBASE_EMULATOR=1 (see account-sync.yaml)
+#   android   Android only (Maestro can't tap notifications on the iOS simulator)
+#
+# Some flows use dev-only deep links (app/dev/): time-travel moves stored
+# dates back to simulate days passing; remind-soon schedules a real reminder.
 flows:
   - "*.yaml"

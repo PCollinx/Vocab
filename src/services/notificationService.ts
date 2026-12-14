@@ -80,6 +80,20 @@ export async function cancelAllNotifications(): Promise<void> {
 }
 
 /**
+ * What a word reminder says and carries. The tap handler in app/_layout.tsx
+ * reads `data` to open Home on the right word.
+ */
+function reminderContent(word: Word | null, slotIndex: number, dateKey: string) {
+  return {
+    title: '📚 WordWise — Word of the Hour',
+    body: word
+      ? `Today's word: "${word.word}" — do you know what it means? Tap to find out!`
+      : "Your daily words are waiting. Open WordWise and keep your streak alive! 🔥",
+    data: word ? { word: word.word, definition: word.definition, slotIndex, dateKey } : {},
+  };
+}
+
+/**
  * Schedules up to 5 daily repeating reminders starting from reminderTime,
  * each spaced intervalHours apart. Each slot is tied to a specific daily word.
  */
@@ -109,23 +123,9 @@ export async function scheduleWordReminders(
       const hour = Math.floor(totalMinutes / 60) % 24;
       const minute = totalMinutes % 60;
 
-      // Each slot gets its own word
-      const word = words[i] ?? null;
-
-      const title = '📚 WordWise — Word of the Hour';
-      const body = word
-        ? `Today's word: "${word.word}" — do you know what it means? Tap to find out!`
-        : "Your daily words are waiting. Open WordWise and keep your streak alive! 🔥";
-
       try {
         const id = await Notifications.scheduleNotificationAsync({
-          content: {
-            title,
-            body,
-            data: word
-              ? { word: word.word, definition: word.definition, slotIndex: i, dateKey }
-              : {},
-          },
+          content: reminderContent(words[i] ?? null, i, dateKey),
           trigger: Platform.OS === 'android'
             ? {
                 type: SchedulableTriggerInputTypes.DAILY,
@@ -153,19 +153,19 @@ export async function scheduleWordReminders(
   }
 }
 
-export async function scheduleTestNotification(
+/**
+ * Test aid: one reminder for today's word at `slotIndex`, exactly like the
+ * daily ones, `delaySeconds` from now. Used by the dev-only remind-soon link.
+ */
+export async function scheduleReminderSoon(
   word: Word,
+  slotIndex: number,
   delaySeconds = 5
 ): Promise<string | null> {
   if (!notificationsAvailable || !Notifications || !SchedulableTriggerInputTypes) return null;
   try {
     return await Notifications.scheduleNotificationAsync({
-      content: {
-        title: '📚 Test notification',
-        body: word.word,
-        subtitle: word.partOfSpeech,
-        data: { wordId: word.id, word: word.word, definition: word.definition },
-      },
+      content: reminderContent(word, slotIndex, localDateKey()),
       trigger: {
         type: SchedulableTriggerInputTypes.TIME_INTERVAL,
         seconds: delaySeconds,
@@ -174,7 +174,7 @@ export async function scheduleTestNotification(
       },
     });
   } catch (error) {
-    if (__DEV__) console.error('Error scheduling test notification:', error);
+    if (__DEV__) console.error('Error scheduling reminder:', error);
     return null;
   }
 }

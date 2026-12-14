@@ -1,0 +1,55 @@
+appId: com.wordwise.app
+name: Deleting an account removes it for good (needs Firebase emulators)
+tags: [emulator]
+# Start the emulators (npx firebase emulators:start --project demo-wordwise --only auth,firestore)
+# and Metro with EXPO_PUBLIC_FIREBASE_EMULATOR=1 before running this flow.
+---
+- evalScript: ${output.email = 'e2e-del' + Date.now() + '@test.dev'}
+- runFlow: subflows/launch.yaml
+- runFlow:
+    file: subflows/onboarding.yaml
+    env:
+      SAVE_ID: onboarding-email
+- runFlow: subflows/sign-up-by-email.yaml
+- extendedWaitUntil:
+    visible:
+      id: "tab-profile"
+    timeout: 20000
+- tapOn:
+    id: "tab-profile"
+- scrollUntilVisible:
+    element:
+      id: "delete-account-button"
+    centerElement: true
+- tapOn:
+    id: "delete-account-button"
+- extendedWaitUntil:
+    visible: "Delete your account?"
+    timeout: 5000
+# A wrong password is refused and nothing is deleted.
+- tapOn: "Show password"
+- tapOn:
+    id: "delete-password"
+- inputText: "wrongpass"
+- tapOn:
+    id: "delete-confirm"
+- extendedWaitUntil:
+    visible: "Invalid email or password."
+    timeout: 10000
+- tapOn:
+    id: "delete-password"
+- eraseText: 20
+- inputText: "secret123"
+- tapOn:
+    id: "delete-confirm"
+- extendedWaitUntil:
+    visible:
+      id: "welcome-login"
+    timeout: 20000
+# The account is gone: logging in with it fails.
+- runFlow:
+    file: subflows/log-in-by-email.yaml
+    env: { PASSWORD: secret123 }
+- extendedWaitUntil:
+    visible: "Invalid email or password."
+    timeout: 10000

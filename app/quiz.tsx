@@ -183,9 +183,10 @@ export default function QuizScreen() {
 
           {/* One tap answers */}
           <View style={styles.options} accessibilityRole="radiogroup">
-            {question.options.map((option) => (
+            {question.options.map((option, i) => (
               <Option
                 key={option}
+                testID={`quiz-option-${i}`}
                 text={option}
                 state={
                   !answered ? 'idle'
@@ -250,7 +251,7 @@ export default function QuizScreen() {
 
 type OptionState = 'idle' | 'right' | 'wrong' | 'dim';
 
-function Option({ text, state, onPress }: { text: string; state: OptionState; onPress: () => void }) {
+function Option({ text, state, onPress, testID }: { text: string; state: OptionState; onPress: () => void; testID?: string }) {
   const { colors } = useTheme();
   const look = {
     idle: { face: colors.surface, ledge: colors.border, ink: colors.textHeading, border: 'transparent' },
@@ -267,6 +268,7 @@ function Option({ text, state, onPress }: { text: string; state: OptionState; on
       accessibilityRole="radio"
       accessibilityState={{ selected: state === 'right' || state === 'wrong', disabled: state !== 'idle' }}
       accessibilityLabel={label}
+      testID={testID}
     >
       {({ pressed }) => (
         <View style={[styles.optionLedge, { backgroundColor: look.ledge, paddingBottom: pressed ? 1 : ledge.button, marginTop: pressed ? ledge.button - 1 : 0 }]}>
@@ -309,7 +311,7 @@ function Results({
         </View>
         <ScrollView style={styles.flex} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
           <HeroCard style={styles.resultHero}>
-            <Text variant="plain" style={[styles.score, styles.white]} accessibilityLabel={`You scored ${score} out of ${total}`}>
+            <Text variant="plain" style={[styles.score, styles.white]} accessibilityLabel={`You scored ${score} out of ${total}`} testID="quiz-score">
               {score}/{total}
             </Text>
             <Text variant="plain" style={[type.cardTitle, styles.white]} accessibilityRole="header">{title}</Text>

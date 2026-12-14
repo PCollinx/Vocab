@@ -1,0 +1,38 @@
+appId: com.wordwise.app
+name: Tapping a word reminder opens Home on that word (Android)
+tags: [android]
+# Android only: Maestro can't tap notifications on the iOS simulator's
+# cover sheet. Uses the dev-only link wordwise:///dev/remind-soon?slot=N,
+# which schedules a real reminder for today's word N, 5 seconds out.
+---
+- runFlow: subflows/launch.yaml
+- runFlow:
+    file: subflows/onboarding.yaml
+    env:
+      REMINDER_ID: onboarding-continue
+- extendedWaitUntil:
+    visible:
+      id: "word-tab-3"
+    timeout: 30000
+- assertVisible:
+    id: "word-tab-0"
+    selected: true
+- openLink: wordwise:///dev/remind-soon?slot=3
+- pressKey: Home
+# Wait for the reminder to fire, then pull down the notification shade.
+- waitForAnimationToEnd:
+    timeout: 8000
+- swipe:
+    start: 50%, 1%
+    end: 50%, 70%
+- extendedWaitUntil:
+    visible: ".*Word of the Hour.*"
+    timeout: 20000
+- tapOn: ".*Word of the Hour.*"
+- extendedWaitUntil:
+    visible:
+      id: "word-tab-3"
+      selected: true
+    timeout: 20000
+# (Not checked here: the notification history. In dev builds the dev
+# client's floating tools button sits over Home's bell.)

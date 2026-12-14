@@ -1,0 +1,17 @@
+appId: com.wordwise.app
+# From Welcome: open log in and submit ${output.email} / ${PASSWORD}.
+---
+- tapOn:
+    id: "welcome-login"
+- extendedWaitUntil:
+    visible: "Welcome back"
+    timeout: 5000
+- tapOn: "Email"
+- inputText: ${output.email}
+- tapOn: "Welcome back"   # dismiss the keyboard
+- tapOn: "Show password"
+- tapOn: "Password"
+- inputText: ${PASSWORD}
+- tapOn: "Welcome back"
+- tapOn:
+    id: "auth-submit"

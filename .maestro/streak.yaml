@@ -1,0 +1,48 @@
+appId: com.wordwise.app
+name: Streaks grow day to day and reset after a missed day
+tags: [smoke]
+# Uses the dev-only link wordwise:///dev/time-travel?days=N, which moves the
+# stored dates back N days (dev builds only).
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/onboarding.yaml
+- extendedWaitUntil:
+    visible:
+      id: "learn-button"
+    timeout: 30000
+- assertVisible:
+    id: "home-streak"
+    text: "Streak: 1 day.*"
+
+# Next day: the streak holds until you learn, then grows.
+- openLink: wordwise:///dev/time-travel?days=1
+# The new day has arrived once today's count is back to zero.
+- extendedWaitUntil:
+    visible: "5 more words to hit today’s goal"
+    timeout: 30000
+# Learn named words from their pages: time travel doesn't move the real
+# clock, so Home's word of the day stays the same word on every "day".
+- runFlow:
+    file: subflows/learn-from-word-page.yaml
+    env: { WORD: happy }
+- assertVisible:
+    id: "home-streak"
+    text: "Streak: 2 days.*"
+
+# Skip a day: the streak is gone, the best is kept.
+- openLink: wordwise:///dev/time-travel?days=2
+- extendedWaitUntil:
+    visible: "5 more words to hit today’s goal"
+    timeout: 30000
+- assertVisible:
+    id: "home-streak"
+    text: "Streak: 0 days.*"
+- runFlow:
+    file: subflows/learn-from-word-page.yaml
+    env: { WORD: brave }
+- assertVisible:
+    id: "home-streak"
+    text: "Streak: 1 day.*"
+- tapOn:
+    id: "tab-progress"
+- assertVisible: "Best streak: 2.*"

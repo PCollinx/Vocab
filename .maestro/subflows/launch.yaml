@@ -7,6 +7,48 @@ appId: com.wordwise.app
     permissions:
       notifications: allow
 - openLink: wordwise://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081
+# Android's dev client may show its launcher instead of following the link:
+# pick the running Metro server from its list.
+- extendedWaitUntil:
+    visible: 'welcome-start|DEVELOPMENT SERVERS|Development servers'
+    timeout: 30000
+    optional: true
+- runFlow:
+    when:
+      visible: 'DEVELOPMENT SERVERS|Development servers'
+    commands:
+      - tapOn:
+          text: 'http://.*:8081'
+          optional: true   # iOS can flash its launcher before the link lands
+      # No server found on the network: type Metro's address (adb reverse
+      # forwards localhost:8081 to this machine).
+      - runFlow:
+          when:
+            visible: "Connect"
+          commands:
+            - tapOn: "http://"
+            - inputText: "localhost:8081"
+            - tapOn: "Connect"
+# Android's dev client shows its menu's intro on every fresh install.
+- extendedWaitUntil:
+    visible: 'This is the developer menu.*'
+    timeout: 20000
+    optional: true
+- runFlow:
+    when:
+      visible: 'This is the developer menu.*'
+    commands:
+      - tapOn: "Continue"
+      # …which then opens the full menu: close it.
+      - extendedWaitUntil:
+          visible: "Toggle performance monitor"
+          timeout: 5000
+          optional: true
+      - runFlow:
+          when:
+            visible: "Toggle performance monitor"
+          commands:
+            - pressKey: back
 - extendedWaitUntil:
     visible:
       id: "welcome-start"

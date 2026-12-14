@@ -179,6 +179,7 @@ export default function HomeScreen() {
             onPress={() => router.push("/progress")}
             accessibilityRole="button"
             accessibilityLabel={`Streak: ${currentStreak} ${currentStreak === 1 ? "day" : "days"}. Open progress`}
+            testID="home-streak"
             hitSlop={6}
             style={({ pressed }) => pressed && styles.pressed}
           >

@@ -12,25 +12,7 @@ tags: [emulator]
     file: subflows/onboarding.yaml
     env:
       SAVE_ID: onboarding-email
-- extendedWaitUntil:
-    visible: "Create your account"
-    timeout: 10000
-- tapOn: "Full name"
-- inputText: "Maestro Tester"
-- tapOn: "Email"
-- inputText: ${output.email}
-- tapOn: "Create your account"   # dismiss the keyboard
-# Secure fields can drop automated keystrokes on iOS, so reveal it first.
-- tapOn: "Show password"
-- tapOn: "Password"
-- inputText: "secret123"
-- tapOn: "Create your account"
-- tapOn:
-    id: "auth-submit"
-- extendedWaitUntil:
-    visible: '(Save Password\?|Profile)'
-    timeout: 20000
-- runFlow: subflows/dismiss-save-password.yaml
+- runFlow: subflows/sign-up-by-email.yaml
 - runFlow: subflows/learn-a-word.yaml
 
 # Log out: the device is wiped.
@@ -55,20 +37,9 @@ tags: [emulator]
     timeout: 15000
 
 # Log back in: progress comes back from the cloud.
-- tapOn:
-    id: "welcome-login"
-- extendedWaitUntil:
-    visible: "Welcome back"
-    timeout: 5000
-- tapOn: "Email"
-- inputText: ${output.email}
-- tapOn: "Welcome back"   # dismiss the keyboard
-- tapOn: "Show password"
-- tapOn: "Password"
-- inputText: "secret123"
-- tapOn: "Welcome back"
-- tapOn:
-    id: "auth-submit"
+- runFlow:
+    file: subflows/log-in-by-email.yaml
+    env: { PASSWORD: secret123 }
 - extendedWaitUntil:
     visible: '(Save Password\?|Profile)'
     timeout: 20000

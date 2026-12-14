@@ -1,0 +1,22 @@
+appId: com.wordwise.app
+# On "Create your account": sign up with ${output.email} / secret123.
+---
+- extendedWaitUntil:
+    visible: "Create your account"
+    timeout: 10000
+- tapOn: "Full name"
+- inputText: "Maestro Tester"
+- tapOn: "Email"
+- inputText: ${output.email}
+- tapOn: "Create your account"   # dismiss the keyboard
+# Secure fields can drop automated keystrokes on iOS, so reveal it first.
+- tapOn: "Show password"
+- tapOn: "Password"
+- inputText: "secret123"
+- tapOn: "Create your account"
+- tapOn:
+    id: "auth-submit"
+- extendedWaitUntil:
+    visible: '(Save Password\?|Profile)'
+    timeout: 20000
+- runFlow: dismiss-save-password.yaml
