@@ -53,6 +53,7 @@ export function partializeState(state: AppState) {
     isLoggedIn: state.isLoggedIn,
     isGuest: state.isGuest,
     syncedUid: state.syncedUid,
+    pendingSync: state.pendingSync,
     userEmail: state.userEmail,
     userAge: state.userAge,
   };

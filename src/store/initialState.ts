@@ -38,6 +38,7 @@ export const initialState: AppData = {
   isLoggedIn: false,
   isGuest: false,
   syncedUid: null,
+  pendingSync: { bookmarks: {}, profile: false },
   userEmail: null,
   userAge: null,
 };
@@ -63,4 +64,5 @@ export const USER_DATA_RESET: Partial<AppData> = {
   currentQuiz: null,
   goalCelebratedDate: null,
   syncedUid: null,
+  pendingSync: { bookmarks: {}, profile: false },
 };

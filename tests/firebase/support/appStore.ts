@@ -14,6 +14,7 @@ export const blank = () => ({
   learnedWords: [] as any[],
   bookmarkedWords: [] as any[],
   syncedUid: null as string | null,
+  pendingSync: { bookmarks: {} as Record<string, 'add' | 'remove'>, profile: false },
 });
 
 export const useAppStore = createStore<ReturnType<typeof blank>>()(() => blank());

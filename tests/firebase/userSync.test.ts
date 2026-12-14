@@ -93,6 +93,35 @@ it('keeps a newer local review and treats cloud bookmarks as authoritative', asy
   expect((await getDoc(doc(db, 'users', a, 'learned', 'apple'))).data()?.timesReviewed).toBe(2);
 });
 
+it('keeps changes made offline that never reached the cloud', async () => {
+  // Online: one bookmark reaches the cloud.
+  set({ bookmarkedWords: [word('gone')] });
+  await wait(500);
+  expect((await remote(a)).bookmarks).toEqual(['gone-everyday']);
+  expect(st().pendingSync.bookmarks).toEqual({});
+
+  // "Offline, then the app is closed": the device has changes the cloud
+  // never got, still marked pending.
+  sync.stopSync();
+  set({
+    bookmarkedWords: [word('kept')],
+    pendingSync: { bookmarks: { 'kept-everyday': 'add', 'gone-everyday': 'remove' }, profile: true },
+    dailyGoal: 8,
+    quizHistory: [...st().quizHistory, { date: '2026-12-10T10:00:00.000Z', score: 5, total: 5 }],
+  });
+
+  // Next launch: the pending changes win over the cloud copy, then upload.
+  await sync.startSync(a);
+  expect(st().bookmarkedWords.map(w => w.id)).toEqual(['kept-everyday']);
+  expect(st().dailyGoal).toBe(8);
+  expect(st().quizHistory.some(q => q.date === '2026-12-10T10:00:00.000Z')).toBe(true);
+  expect(st().pendingSync).toEqual({ bookmarks: {}, profile: false });
+  const r = await remote(a);
+  expect(r.bookmarks).toEqual(['kept-everyday']);
+  expect(r.profile?.dailyGoal).toBe(8);
+  expect(r.profile?.quizHistory.some((q: { date: string }) => q.date === '2026-12-10T10:00:00.000Z')).toBe(true);
+});
+
 it("replaces, not merges, another account's data on the device", async () => {
   sync.stopSync();
   await signOut(auth);

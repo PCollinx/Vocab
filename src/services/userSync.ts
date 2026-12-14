@@ -15,6 +15,12 @@
  *   - same uid       this device already syncs this account → remote is
  *                    authoritative for bookmarks; learned words are unioned
  *   - different uid  local data belongs to someone else → replace with remote
+ *
+ * Writes made offline wait in the Firestore SDK's memory and are lost if the
+ * app is closed first. So each change is also noted in the persisted
+ * `pendingSync` until the cloud confirms it, and on the next sign-in pending
+ * changes win over the cloud copy (then upload). Without that, a bookmark
+ * saved offline would vanish because the cloud's list is the truth.
  */
 
 import {
@@ -30,6 +36,7 @@ import {
 import { db } from './firebase';
 import { useAppStore } from '../store/appStore';
 import type { Word, WordProgress } from '../types';
+import type { PendingSync } from '../store/types';
 
 const QUIZ_HISTORY_LIMIT = 50;
 const STATS_DEBOUNCE_MS = 1500;
@@ -81,6 +88,32 @@ async function commitInChunks(ops: ((b: ReturnType<typeof writeBatch>) => void)[
   }
 }
 
+const NO_PENDING: PendingSync = { bookmarks: {}, profile: false };
+
+function updatePending(update: (p: PendingSync) => PendingSync) {
+  useAppStore.setState(s => ({ pendingSync: update(s.pendingSync ?? NO_PENDING) }));
+}
+
+function markBookmark(id: string, op: 'add' | 'remove') {
+  updatePending(p => ({ ...p, bookmarks: { ...p.bookmarks, [id]: op } }));
+}
+
+/** The cloud has `op` for bookmark `id`: forget it, unless it changed again since. */
+function confirmBookmark(uid: string, id: string, op: 'add' | 'remove') {
+  if (activeUid !== uid) return;
+  updatePending(p => {
+    if (p.bookmarks[id] !== op) return p;
+    const { [id]: _done, ...rest } = p.bookmarks;
+    return { ...p, bookmarks: rest };
+  });
+}
+
+/** Quiz history only grows: union by date, oldest first, capped. */
+function unionQuizHistory(a: State['quizHistory'], b: State['quizHistory']) {
+  const byDate = new Map([...a, ...b].map(q => [q.date, q]));
+  return [...byDate.values()].sort((x, y) => x.date.localeCompare(y.date)).slice(-QUIZ_HISTORY_LIMIT);
+}
+
 function newerProgress(a: WordProgress, b: WordProgress): WordProgress {
   return (a.lastReviewed ?? '') >= (b.lastReviewed ?? '') ? a : b;
 }
@@ -91,20 +124,28 @@ let activeUid: string | null = null;
 let applyingRemote = false;
 let unsubscribeStore: (() => void) | null = null;
 let statsTimer: ReturnType<typeof setTimeout> | null = null;
+// Bumped on every profile change, so a slow upload's confirmation can't
+// clear a newer change that it didn't include.
+let profileEdits = 0;
 
 function pushProfileNow(uid: string) {
   if (statsTimer) {
     clearTimeout(statsTimer);
     statsTimer = null;
   }
+  const edits = profileEdits;
   return setDoc(
     userDoc(uid),
     { ...clean(profileFromState(useAppStore.getState())), updatedAt: serverTimestamp() },
     { merge: true },
-  );
+  ).then(() => {
+    if (activeUid === uid && profileEdits === edits) updatePending(p => (p.profile ? { ...p, profile: false } : p));
+  });
 }
 
 function scheduleProfilePush(uid: string) {
+  profileEdits += 1;
+  updatePending(p => (p.profile ? p : { ...p, profile: true }));
   if (statsTimer) clearTimeout(statsTimer);
   statsTimer = setTimeout(() => {
     statsTimer = null;
@@ -134,10 +175,18 @@ function onStoreChange(state: State, prev: State) {
     const now = new Set(state.bookmarkedWords.map(w => w.id));
     const before = new Set(prev.bookmarkedWords.map(w => w.id));
     for (const w of state.bookmarkedWords) {
-      if (!before.has(w.id)) setDoc(doc(bookmarksCol(uid), docId(w.id)), clean(w)).catch(() => {});
+      if (before.has(w.id)) continue;
+      markBookmark(w.id, 'add');
+      setDoc(doc(bookmarksCol(uid), docId(w.id)), clean(w))
+        .then(() => confirmBookmark(uid, w.id, 'add'))
+        .catch(() => {});
     }
     for (const id of before) {
-      if (!now.has(id)) deleteDoc(doc(bookmarksCol(uid), docId(id))).catch(() => {});
+      if (now.has(id)) continue;
+      markBookmark(id, 'remove');
+      deleteDoc(doc(bookmarksCol(uid), docId(id)))
+        .then(() => confirmBookmark(uid, id, 'remove'))
+        .catch(() => {});
     }
   }
 
@@ -161,6 +210,8 @@ export async function pullAndMerge(uid: string): Promise<void> {
   const local = useAppStore.getState();
   const mode: 'merge' | 'same' | 'replace' =
     local.syncedUid === null ? 'merge' : local.syncedUid === uid ? 'same' : 'replace';
+  // Changes this device made for this account that the cloud never got.
+  const pending = mode === 'same' ? local.pendingSync ?? NO_PENDING : NO_PENDING;
 
   // Learned words only ever grow, so union is right except when the local
   // data belongs to a different account.
@@ -179,6 +230,16 @@ export async function pullAndMerge(uid: string): Promise<void> {
   const bookmarkMap = new Map<string, Word>();
   remoteBookmarks.forEach(w => bookmarkMap.set(w.id, w));
   if (mode === 'merge') local.bookmarkedWords.forEach(w => bookmarkMap.set(w.id, w));
+  // …except changes still pending from this device, which are newer.
+  const pendingRemovals: string[] = [];
+  for (const [id, op] of Object.entries(pending.bookmarks)) {
+    if (op === 'remove') {
+      if (bookmarkMap.delete(id)) pendingRemovals.push(id);
+    } else {
+      const w = local.bookmarkedWords.find(b => b.id === id);
+      if (w) bookmarkMap.set(id, w);
+    }
+  }
   const bookmarkedWords = [...bookmarkMap.values()];
 
   const useLocalStats = mode !== 'replace';
@@ -196,15 +257,17 @@ export async function pullAndMerge(uid: string): Promise<void> {
     longestStreak: Math.max(remote.longestStreak ?? 0, useLocalStats ? local.longestStreak : 0),
     currentStreak: streakFromLocal ? local.currentStreak : remote.currentStreak ?? 0,
     lastActiveDate: streakFromLocal ? local.lastActiveDate : remote.lastActiveDate ?? null,
-    quizHistory: (mode === 'merge'
-      ? [...(remote.quizHistory ?? []), ...local.quizHistory]
-      : useLocalStats && !hasRemote ? local.quizHistory : remote.quizHistory ?? []
-    ).sort((a, b) => a.date.localeCompare(b.date)).slice(-QUIZ_HISTORY_LIMIT),
-    userBio: remote.bio ?? (useLocalStats ? local.userBio : 'Vocabulary enthusiast'),
-    userAge: remote.age ?? (useLocalStats ? local.userAge : null),
-    dailyGoal: remote.dailyGoal ?? local.dailyGoal,
-    ...(remote.name ? { userName: remote.name } : mode === 'replace' ? { userName: null } : {}),
+    quizHistory: unionQuizHistory(remote.quizHistory ?? [], useLocalStats ? local.quizHistory : []),
+    // Profile settings: the cloud's, unless this device changed them since.
+    userBio: pending.profile ? local.userBio : remote.bio ?? (useLocalStats ? local.userBio : 'Vocabulary enthusiast'),
+    userAge: pending.profile ? local.userAge : remote.age ?? (useLocalStats ? local.userAge : null),
+    dailyGoal: pending.profile ? local.dailyGoal : remote.dailyGoal ?? local.dailyGoal,
+    ...(pending.profile && local.userName
+      ? { userName: local.userName }
+      : remote.name ? { userName: remote.name } : mode === 'replace' ? { userName: null } : {}),
     syncedUid: uid,
+    // Another account's unsent changes don't apply to this one.
+    ...(mode === 'replace' && { pendingSync: NO_PENDING }),
   };
   merged.longestStreak = Math.max(merged.longestStreak ?? 0, merged.currentStreak ?? 0);
 
@@ -227,8 +290,17 @@ export async function pullAndMerge(uid: string): Promise<void> {
   bookmarkedWords.forEach(w => {
     if (!remoteBookmarkIds.has(w.id)) ops.push(b => b.set(doc(bookmarksCol(uid), docId(w.id)), clean(w)));
   });
+  pendingRemovals.forEach(id => ops.push(b => b.delete(doc(bookmarksCol(uid), docId(id)))));
   await commitInChunks(ops);
   await pushProfileNow(uid);
+  // The pending changes applied above are in the cloud now. (Any made while
+  // this ran stay pending; the profile flag is cleared by pushProfileNow.)
+  if (activeUid === uid) {
+    updatePending(p => ({
+      ...p,
+      bookmarks: Object.fromEntries(Object.entries(p.bookmarks).filter(([id, op]) => pending.bookmarks[id] !== op)),
+    }));
+  }
 }
 
 /** Begin syncing for a signed-in user: reconcile once, then push changes as they happen. */

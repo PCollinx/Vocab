@@ -67,8 +67,20 @@ export interface AppData {
   isLoggedIn: boolean;
   isGuest: boolean;
   syncedUid: string | null; // account whose data is on this device (see userSync)
+  /**
+   * Changes the cloud hasn't confirmed yet (see userSync). Persisted, so a
+   * change made offline survives the app being closed before it uploads.
+   */
+  pendingSync: PendingSync;
   userEmail: string | null;
   userAge: number | null;
+}
+
+export interface PendingSync {
+  /** Bookmark id → the change still to reach the cloud. */
+  bookmarks: Record<string, "add" | "remove">;
+  /** Profile fields (name, bio, goal, quiz history…) changed since the last upload. */
+  profile: boolean;
 }
 
 export interface ProgressActions {
