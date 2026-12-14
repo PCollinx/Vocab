@@ -2,9 +2,9 @@
  * Form pieces in the WordWise design language: a 56 px text field, a notice
  * box for errors and confirmations, and a bottom sheet that holds a short form.
  */
-import React, { ReactNode, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import {
-  KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, TextInput, TextInputProps, View,
+  Keyboard, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, TextInput, TextInputProps, View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -91,14 +91,22 @@ export function FormSheet({
 }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const androidKeyboard = useAndroidKeyboardHeight();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} onShow={onShow}>
-      {/* Android Modals get their own window and resize themselves for the
-          keyboard; a KeyboardAvoidingView there re-measures on every
-          keystroke and makes the sheet flicker. Only iOS needs it. */}
+      {/* iOS: KeyboardAvoidingView lifts the sheet over the keyboard.
+          Android: since Android 15's edge-to-edge, a Modal's window is no
+          longer resized for the keyboard, so the sheet is padded by the
+          keyboard's height instead (a KeyboardAvoidingView there re-measures
+          on every keystroke and makes the sheet flicker). */}
       <KeyboardAvoidingView style={styles.overlay} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" />
-        <View style={[styles.sheet, { backgroundColor: colors.background, paddingBottom: insets.bottom + 20 }]}>
+        <View
+          style={[
+            styles.sheet,
+            { backgroundColor: colors.background, paddingBottom: Math.max(insets.bottom, androidKeyboard) + 20 },
+          ]}
+        >
           <View style={[styles.handle, { backgroundColor: colors.border }]} />
           <View style={styles.sheetBody}>
             <View style={styles.sheetTitle}>
@@ -111,6 +119,21 @@ export function FormSheet({
       </KeyboardAvoidingView>
     </Modal>
   );
+}
+
+/** Height of the on-screen keyboard on Android, 0 while it's hidden (and always 0 on iOS). */
+function useAndroidKeyboardHeight() {
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    const show = Keyboard.addListener("keyboardDidShow", (e) => setHeight(e.endCoordinates.height));
+    const hide = Keyboard.addListener("keyboardDidHide", () => setHeight(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return height;
 }
 
 /** The quiet text button under a sheet's main button. */
