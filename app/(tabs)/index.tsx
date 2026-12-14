@@ -4,254 +4,24 @@
  * Layout (design pass 2026-12-13, option B "word tabs"): a row of word tabs
  * picks which word shows in a FIXED stage. The stage never changes size, so
  * nothing on screen moves when you switch words; long entries scroll inside
- * the white card instead.
+ * the white card instead. The pieces live in src/components/home.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  Animated,
-  FlatList,
-  LayoutChangeEvent,
-  Modal,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
+import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  Chip,
-  Container,
-  HeroCard,
-  Ledge,
-  LedgeButton,
-  RoundButton,
-  SectionLabel,
-  SpeakerButton,
-  Text,
-} from "../../src/components";
-import { headwordSize, ledge, radius, tones, type } from "../../src/constants/design";
+import { useShallow } from "zustand/react/shallow";
+import { Container, Ledge, LedgeButton, RoundButton, Text } from "../../src/components";
+import { BonusFlashcard } from "../../src/components/home/BonusFlashcard";
+import { NotificationHistorySheet } from "../../src/components/home/NotificationHistorySheet";
+import { WordStage } from "../../src/components/home/WordStage";
+import { WordTab } from "../../src/components/home/WordTab";
+import { radius, tones, type } from "../../src/constants/design";
 import { useTheme } from "../../src/context/ThemeContext";
 import { localDateKey } from "../../src/utils/date";
 import { goalHeadline } from "../../src/utils/progressStats";
 import { useAppStore } from "../../src/store/appStore";
 import { Word } from "../../src/types";
-import { cleanRelated } from "../../src/utils/wordFilter";
-import { randomBonusCard } from "../../src/data/bonusFlashcards";
-
-// ─── Word tabs ────────────────────────────────────────────────────────────────
-
-function WordTab({
-  word,
-  index,
-  active,
-  learned,
-  onPress,
-  onLayout,
-}: {
-  word: string;
-  index: number;
-  active: boolean;
-  learned: boolean;
-  onPress: () => void;
-  onLayout: (e: LayoutChangeEvent) => void;
-}) {
-  const { colors } = useTheme();
-  const tone = learned ? "success" : active ? "action" : "neutral";
-  const ink = learned || active ? "#FFFFFF" : colors.textHeading;
-  return (
-    <Pressable
-      onPress={onPress}
-      onLayout={onLayout}
-      accessibilityRole="tab"
-      accessibilityLabel={`Word ${index + 1}: ${word}${learned ? ", learned" : ""}`}
-      accessibilityState={{ selected: active }}
-      testID={`word-tab-${index}`}
-    >
-      {({ pressed }) => (
-        <Ledge tone={tone} depth={ledge.small} borderRadius={14} pressed={pressed} faceStyle={styles.tabFace}>
-          {learned && <Ionicons name="checkmark" size={16} color={ink} />}
-          <Text variant="plain" style={[styles.tabText, { color: ink }]}>
-            {word}
-          </Text>
-        </Ledge>
-      )}
-    </Pressable>
-  );
-}
-
-// ─── Loading card ─────────────────────────────────────────────────────────────
-
-function BonusFlashcard() {
-  const { colors } = useTheme();
-  const [card] = useState(() => randomBonusCard());
-  const fade = useRef(new Animated.Value(0)).current;
-
-  useEffect(() => {
-    Animated.timing(fade, { toValue: 1, duration: 380, useNativeDriver: true }).start();
-  }, [fade]);
-
-  return (
-    <Animated.View style={[styles.centerFill, { opacity: fade }]}>
-      <Chip label="Bonus word" tone="primary" />
-      <Text variant="plain" style={[styles.bonusWord, { color: colors.textHeading }]}>
-        {card.word}
-      </Text>
-      <Text variant="plain" style={[styles.bonusPos, { color: colors.textBody }]}>
-        {card.partOfSpeech}
-      </Text>
-      <Text variant="plain" style={[type.body, styles.centerText, { color: colors.textBody }]}>
-        {card.definition}
-      </Text>
-      <View style={styles.bonusFooter}>
-        <ActivityIndicator size="small" color={colors.primary} />
-        <Text variant="plain" style={[type.body, { color: colors.textBody }]}>
-          Loading your words…
-        </Text>
-      </View>
-    </Animated.View>
-  );
-}
-
-// ─── The stage: one word, fixed size ──────────────────────────────────────────
-
-// Step the headword down for long words so it stays on one line. (iOS's
-// adjustsFontSizeToFit mis-measures when the word changes in place.)
-function WordStage({
-  word,
-  learned,
-  saved,
-  onLearn,
-  onNext,
-  onSave,
-  onOpen,
-}: {
-  word: Word;
-  learned: boolean;
-  saved: boolean;
-  onLearn: () => void;
-  onNext: () => void;
-  onSave: () => void;
-  onOpen: (w: string) => void;
-}) {
-  const { colors } = useTheme();
-  const scrollRef = useRef<ScrollView>(null);
-  const synonyms = cleanRelated(word.synonyms).slice(0, 4);
-
-  // A new word starts at the top of its card.
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
-  }, [word.word]);
-
-  return (
-    <View style={styles.stage}>
-      <HeroCard style={styles.heroFace}>
-        <View style={styles.heroTop}>
-          <View style={styles.heroWord}>
-            <Text
-              variant="plain"
-              style={[type.headword, styles.white, headwordSize(word.word)]}
-              numberOfLines={1}
-              accessibilityRole="header"
-            >
-              {word.word}
-            </Text>
-            {!!word.pronunciation && (
-              <Text variant="plain" style={[styles.ipa, styles.white]}>
-                {word.pronunciation}
-              </Text>
-            )}
-          </View>
-          <SpeakerButton word={word.word} />
-        </View>
-        <View style={styles.heroChips}>
-          {!!word.partOfSpeech && <Chip label={word.partOfSpeech} tone="onHero" />}
-          {!!word.difficulty && <Chip label={word.difficulty} tone="difficulty" />}
-        </View>
-      </HeroCard>
-
-      <View style={[styles.meaningCard, { backgroundColor: colors.surface }]}>
-        <ScrollView
-          ref={scrollRef}
-          style={styles.flex}
-          contentContainerStyle={styles.meaningContent}
-          showsVerticalScrollIndicator={false}
-        >
-          <SectionLabel>Meaning</SectionLabel>
-          <Text variant="plain" style={[type.definition, { color: colors.textHeading }]}>
-            {word.definition}
-          </Text>
-          {!!word.example && (
-            <Text variant="plain" style={[type.body, styles.example, { color: colors.textBody }]}>
-              “{word.example}”
-            </Text>
-          )}
-          {synonyms.length > 0 && (
-            <View style={styles.synonyms}>
-              <SectionLabel color={colors.correctLightText}>Similar</SectionLabel>
-              <View style={styles.chipRow}>
-                {synonyms.map((s) => (
-                  <Chip key={s} label={s} tone="correct" onPress={() => onOpen(s)} accessibilityLabel={`Open ${s}`} />
-                ))}
-              </View>
-            </View>
-          )}
-          <Pressable
-            onPress={() => onOpen(word.word)}
-            accessibilityRole="link"
-            hitSlop={8}
-            style={({ pressed }) => [styles.fullEntry, pressed && styles.pressed]}
-          >
-            <Text variant="plain" style={[styles.fullEntryText, { color: colors.primaryDark }]}>
-              Full entry
-            </Text>
-            <Ionicons name="chevron-forward" size={16} color={colors.primaryDark} />
-          </Pressable>
-        </ScrollView>
-
-        <View style={styles.actions}>
-          {learned ? (
-            <Pressable
-              onPress={onNext}
-              testID="learn-button"
-              accessibilityRole="button"
-              accessibilityLabel={`Learned: ${word.word}. Next word`}
-              style={({ pressed }) => [
-                styles.learnedButton,
-                { backgroundColor: colors.correctLight },
-                pressed && styles.pressed,
-              ]}
-            >
-              <Ionicons name="checkmark-circle" size={20} color={colors.correctLightText} />
-              <Text variant="plain" style={[styles.learnedText, { color: colors.correctLightText }]}>
-                Learned · next word
-              </Text>
-            </Pressable>
-          ) : (
-            <LedgeButton
-              title="I know this word"
-              tone="success"
-              onPress={onLearn}
-              testID="learn-button"
-              accessibilityLabel={`I know this word: ${word.word}`}
-              style={styles.flex}
-            />
-          )}
-          <LedgeButton
-            icon={saved ? "bookmark" : "bookmark-outline"}
-            tone="action"
-            onPress={onSave}
-            testID="save-button"
-            accessibilityLabel={saved ? `Remove ${word.word} from saved` : `Save ${word.word}`}
-            style={styles.saveButton}
-          />
-        </View>
-      </View>
-    </View>
-  );
-}
 
 // ─── Home Screen ──────────────────────────────────────────────────────────────
 
@@ -275,7 +45,26 @@ export default function HomeScreen() {
     markWordLearned,
     pendingNotification,
     dailyGoal,
-  } = useAppStore();
+  } = useAppStore(
+    useShallow((s) => ({
+      currentStreak: s.currentStreak,
+      toggleBookmark: s.toggleBookmark,
+      isWordBookmarked: s.isWordBookmarked,
+      notificationHistory: s.notificationHistory,
+      dailyWords: s.dailyWords,
+      dailyWordsDate: s.dailyWordsDate,
+      currentWordIndex: s.currentWordIndex,
+      isLoadingDailyWords: s.isLoadingDailyWords,
+      dailyWordsError: s.dailyWordsError,
+      fetchDailyWords: s.fetchDailyWords,
+      appendDailyWords: s.appendDailyWords,
+      setCurrentWordIndex: s.setCurrentWordIndex,
+      learnedWords: s.learnedWords,
+      markWordLearned: s.markWordLearned,
+      pendingNotification: s.pendingNotification,
+      dailyGoal: s.dailyGoal,
+    })),
+  );
 
   const [showNotificationHistory, setShowNotificationHistory] = useState(false);
   const tabsRef = useRef<ScrollView>(null);
@@ -302,7 +91,7 @@ export default function HomeScreen() {
 
   useEffect(() => {
     fetchDailyWords();
-  }, []);
+  }, [fetchDailyWords]);
 
   // Keep the set going: once every word is learned, or the last tab is open,
   // quietly fetch more words (they appear as new tabs).
@@ -310,7 +99,7 @@ export default function HomeScreen() {
     if (!isLoadingDailyWords && N > 0 && (allDailyLearned || index >= N - 1)) {
       appendDailyWords();
     }
-  }, [allDailyLearned, index, N]);
+  }, [allDailyLearned, index, N, isLoadingDailyWords, appendDailyWords]);
 
   // Bring the active tab into view: when it changes, and when it is first laid
   // out (on launch the tabs measure after this effect has already run).
@@ -348,7 +137,7 @@ export default function HomeScreen() {
       );
     }
     useAppStore.setState({ pendingNotification: null });
-  }, [pendingNotification, isLoadingDailyWords, N, dailyWordsDate]);
+  }, [pendingNotification, isLoadingDailyWords, N, dailyWords, dailyWordsDate, setCurrentWordIndex]);
 
   const goTo = (i: number) => setCurrentWordIndex(Math.min(Math.max(i, 0), N - 1));
   const nextWord = () => goTo((index + 1) % N);
@@ -500,87 +289,18 @@ export default function HomeScreen() {
         </Pressable>
       </View>
 
-      {/* Notification History Modal */}
-      <Modal
-        visible={showNotificationHistory}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setShowNotificationHistory(false)}
-      >
-        <Pressable style={styles.modalOverlay} onPress={() => setShowNotificationHistory(false)}>
-          <Pressable style={[styles.modalContent, { backgroundColor: colors.background }]} onPress={() => {}}>
-            <View style={[styles.modalHandle, { backgroundColor: colors.border }]} />
-            <View style={styles.modalHeader}>
-              <Text variant="plain" style={[type.cardTitle, { color: colors.textHeading }]}>
-                Notification history
-              </Text>
-              <RoundButton icon="close" label="Close" onPress={() => setShowNotificationHistory(false)} />
-            </View>
 
-            {notificationHistory.length === 0 ? (
-              <View style={styles.emptyState}>
-                <Ionicons name="notifications-off-outline" size={44} color={colors.textMuted} />
-                <Text variant="plain" style={[type.definition, { color: colors.textHeading }]}>
-                  No notifications yet
-                </Text>
-                <Text variant="plain" style={[type.body, styles.centerText, { color: colors.textBody }]}>
-                  Word reminders will appear here once received
-                </Text>
-              </View>
-            ) : (
-              <FlatList
-                data={notificationHistory}
-                keyExtractor={(item) => item.id}
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={styles.historyList}
-                renderItem={({ item }) => (
-                  <Pressable
-                    onPress={() => {
-                      setShowNotificationHistory(false);
-                      openWord(item.word);
-                    }}
-                    accessibilityRole="button"
-                    style={({ pressed }) => [
-                      styles.historyItem,
-                      { backgroundColor: colors.surface },
-                      pressed && styles.pressed,
-                    ]}
-                  >
-                    <View style={[styles.historyIcon, { backgroundColor: colors.primaryLight }]}>
-                      <Ionicons name="book-outline" size={18} color={colors.primary} />
-                    </View>
-                    <View style={styles.flex}>
-                      <Text variant="plain" style={[styles.historyWord, { color: colors.textHeading }]}>
-                        {item.word}
-                      </Text>
-                      {item.definition ? (
-                        <Text variant="plain" style={[type.body, { color: colors.textBody }]} numberOfLines={2}>
-                          {item.definition}
-                        </Text>
-                      ) : null}
-                      <Text variant="plain" style={[styles.historyTime, { color: colors.textBody }]}>
-                        {new Date(item.receivedAt).toLocaleString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          hour: "numeric",
-                          minute: "2-digit",
-                        })}
-                      </Text>
-                    </View>
-                  </Pressable>
-                )}
-              />
-            )}
-          </Pressable>
-        </Pressable>
-      </Modal>
+      <NotificationHistorySheet
+        visible={showNotificationHistory}
+        onClose={() => setShowNotificationHistory(false)}
+        onOpenWord={openWord}
+      />
     </Container>
   );
 }
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  white: { color: "#FFFFFF" },
   pressed: { opacity: 0.75 },
   screen: { flex: 1, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 12, gap: 12 },
 
@@ -602,68 +322,19 @@ const styles = StyleSheet.create({
   // Bleed to the screen edges so tabs scroll under them, not inside a box.
   tabsScroll: { marginHorizontal: -16, flexGrow: 0 },
   tabsRow: { gap: 8, paddingHorizontal: 12, paddingVertical: 2 },
-  tabFace: { height: 40, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 5 },
-  tabText: { fontSize: 16, fontWeight: "800" },
   goalRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   goalCount: { paddingHorizontal: 9, paddingVertical: 2, borderRadius: radius.chip },
   goalCountText: { fontSize: 14, fontWeight: "900" },
   goalText: { fontSize: 15, fontWeight: "700", flexShrink: 1 },
 
   stageWrap: { flex: 1, minHeight: 0 },
-  stage: { flex: 1, gap: 12 },
-  heroFace: { paddingVertical: 18 },
-  heroTop: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
-  heroWord: { flex: 1, minWidth: 0 },
-  ipa: { fontSize: 17, marginTop: 2 },
-  heroChips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 14 },
-
-  meaningCard: { flex: 1, minHeight: 0, borderRadius: radius.card, padding: 16, gap: 12 },
-  meaningContent: { gap: 10, paddingBottom: 4 },
-  example: { fontStyle: "italic" },
-  synonyms: { gap: 8, marginTop: 4 },
-  chipRow: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  fullEntry: { flexDirection: "row", alignItems: "center", gap: 2, alignSelf: "flex-start", marginTop: 4 },
-  fullEntryText: { fontSize: 15, fontWeight: "800" },
-  actions: { flexDirection: "row", gap: 12 },
-  saveButton: { width: 56 },
-  learnedButton: {
-    flex: 1,
-    height: 56,
-    borderRadius: radius.button,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-  },
-  learnedText: { fontSize: 17, fontWeight: "800" },
 
   stateCard: { flex: 1, borderRadius: radius.card, padding: 24 },
   centerFill: { flex: 1, alignItems: "center", justifyContent: "center", gap: 10 },
   centerText: { textAlign: "center" },
   retry: { marginTop: 8, minWidth: 160 },
-  bonusWord: { marginTop: 8, fontSize: 28, lineHeight: 34, fontWeight: "900" },
-  bonusPos: { fontSize: 14, fontStyle: "italic" },
-  bonusFooter: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 12 },
 
   reviewFace: { height: 48, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16 },
   reviewTitle: { flex: 1, fontSize: 16, fontWeight: "800" },
   reviewMeta: { fontSize: 14, fontWeight: "700" },
-
-  modalOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "flex-end" },
-  modalContent: {
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 32,
-    maxHeight: "75%",
-  },
-  modalHandle: { width: 40, height: 4, borderRadius: 2, alignSelf: "center", marginBottom: 12 },
-  modalHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
-  emptyState: { alignItems: "center", paddingVertical: 40, gap: 8 },
-  historyList: { gap: 8, paddingBottom: 16 },
-  historyItem: { flexDirection: "row", alignItems: "flex-start", gap: 12, borderRadius: radius.card, padding: 16 },
-  historyIcon: { width: 36, height: 36, borderRadius: 18, justifyContent: "center", alignItems: "center" },
-  historyWord: { fontSize: 17, fontWeight: "800" },
-  historyTime: { fontSize: 12, marginTop: 4 },
 });
