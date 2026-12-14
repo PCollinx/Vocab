@@ -113,8 +113,8 @@ export function transformAPIResponse(
       definition: d.definition,
       example: d.example,
     })),
-    synonyms: m.synonyms ?? [],
-    antonyms: m.antonyms ?? [],
+    synonyms: [...new Set([...(m.synonyms ?? []), ...m.definitions.flatMap(d => d.synonyms ?? [])])].slice(0, 8),
+    antonyms: [...new Set([...(m.antonyms ?? []), ...m.definitions.flatMap(d => d.antonyms ?? [])])].slice(0, 8),
   }));
 
   // Flatten synonyms/antonyms from every meaning and definition

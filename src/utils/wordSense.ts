@@ -23,13 +23,37 @@ export function primaryMeaningIndex(meanings: WordMeaning[]): number {
 }
 
 /**
- * The word with its headline sense (part of speech, definition, example)
- * taken from its primary meaning, which also moves to the front of the list.
- * Words without a meanings list are returned unchanged.
+ * Wiktionary marks some definitions with a "heading" label, which the
+ * dictionary API passes through: "(heading) To incise…", "(heading, social)
+ * To separate…". Drop that one label and keep any real ones.
+ */
+export function cleanDefinition(text: string): string {
+  return text.replace(/^\(([^)]*)\)\s*/, (whole, inner: string) => {
+    const labels = inner.split(',').map(l => l.trim()).filter(l => l && l.toLowerCase() !== 'heading');
+    if (labels.length === inner.split(',').length) return whole;
+    return labels.length ? `(${labels.join(', ')}) ` : '';
+  });
+}
+
+function cleanMeaning(m: WordMeaning): WordMeaning {
+  return { ...m, definitions: m.definitions.map(d => ({ ...d, definition: cleanDefinition(d.definition) })) };
+}
+
+/**
+ * The word with its headline sense (part of speech, definition, example,
+ * synonyms, antonyms) taken from its primary meaning, which also moves to
+ * the front of the list. Synonyms and antonyms come from that meaning only:
+ * the dictionary pools them across senses, which put "embankment" (a
+ * railway cutting's opposite) next to the verb "cutting".
+ * Words without a meanings list only get their definition cleaned.
  */
 export function withPrimarySense(word: Word): Word {
-  const meanings = word.meanings;
-  if (!meanings || meanings.length === 0) return word;
+  const raw = word.meanings;
+  if (!raw || raw.length === 0) {
+    const definition = cleanDefinition(word.definition);
+    return definition === word.definition ? word : { ...word, definition };
+  }
+  const meanings = raw.map(cleanMeaning);
   const index = primaryMeaningIndex(meanings);
   const meaning = meanings[index];
   const first = meaning.definitions[0];
@@ -40,6 +64,8 @@ export function withPrimarySense(word: Word): Word {
     partOfSpeech: meaning.partOfSpeech,
     definition: first.definition,
     example,
+    synonyms: meaning.synonyms ?? [],
+    antonyms: meaning.antonyms ?? [],
     meanings: index === 0 ? meanings : [meaning, ...meanings.filter((_, i) => i !== index)],
   };
 }
