@@ -73,6 +73,7 @@ const config: ExpoConfig = {
       },
     ],
     "./plugins/withGoogleServices",
+    "./plugins/withGoogleModularHeaders",
     [
       "@sentry/react-native/expo",
       {
