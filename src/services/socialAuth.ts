@@ -10,7 +10,7 @@ import { auth } from "./firebase";
 import { getAppleCredential, isAppleCancel, isAppleSignInAvailable } from "./appleAuth";
 import { useAppStore } from "../store/appStore";
 
-const IOS_CLIENT_ID = "549372255118-0dh043d953silcnikfn2lddcmlabp2fa.apps.googleusercontent.com";
+const IOS_CLIENT_ID = "549372255118-io53ijmjimaon0d5831nbf5fe7loh6ss.apps.googleusercontent.com";
 const WEB_CLIENT_ID = "549372255118-d1um0k07t0gn4442n4iakg6afe7vs02e.apps.googleusercontent.com";
 
 GoogleSignin.configure({

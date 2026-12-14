@@ -1,9 +1,11 @@
 /**
  * Expo app config (replaces app.json): typed, with comments.
  *
- * There is one bundle ID for every build: Google and Apple sign-in and
- * google-services.json are all registered to com.wordwise.app, so a separate
- * dev app ID would need its own Firebase/Google setup first.
+ * There is one app ID per platform for every build: com.wordwise.app on
+ * Android and com.collinspaul.wordwise on iOS (Apple had com.wordwise.app
+ * taken by another developer). Google and Apple sign-in are registered to
+ * these IDs, so a separate dev app ID would need its own Firebase/Google
+ * setup first.
  *
  * Over-the-air updates (EAS Update): each build listens on the channel set in
  * eas.json and only accepts updates with the same runtime version. The
@@ -36,7 +38,7 @@ const config: ExpoConfig = {
   },
   ios: {
     supportsTablet: false,
-    bundleIdentifier: "com.wordwise.app",
+    bundleIdentifier: "com.collinspaul.wordwise",
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
       EXDevMenuIsOnboardingFinished: true,
@@ -67,7 +69,7 @@ const config: ExpoConfig = {
     [
       "@react-native-google-signin/google-signin",
       {
-        iosUrlScheme: "com.googleusercontent.apps.549372255118-0dh043d953silcnikfn2lddcmlabp2fa",
+        iosUrlScheme: "com.googleusercontent.apps.549372255118-io53ijmjimaon0d5831nbf5fe7loh6ss",
       },
     ],
     "./plugins/withGoogleServices",
