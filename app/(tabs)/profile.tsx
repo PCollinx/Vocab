@@ -294,8 +294,6 @@ export default function ProfileScreen() {
             iconFg={colors.textBody}
             label="Definitions from Wiktionary"
             sub="Adapted under CC BY-SA 3.0"
-            onPress={() => Linking.openURL("https://creativecommons.org/licenses/by-sa/3.0/")}
-            accessibilityLabel="Definitions from Wiktionary, adapted under the Creative Commons BY-SA 3.0 licence. Opens the licence."
           />
           <SettingRow
             icon="information-circle"
