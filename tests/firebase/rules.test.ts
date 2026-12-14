@@ -36,21 +36,19 @@ beforeAll(async () => {
 afterAll(() => env.cleanup());
 
 describe('words cache', () => {
-  beforeAll(() => env.clearFirestore());
+  beforeAll(async () => {
+    await env.clearFirestore();
+    // Seed as the Admin scripts would; clients can never write here.
+    await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'words/apple'), word('apple')));
+  });
 
   it('anyone can read', () => assertSucceeds(getDoc(doc(ctx().anon, 'words/apple'))));
-  it('signed-out users cannot create', () => assertFails(setDoc(doc(ctx().anon, 'words/apple'), word('apple'))));
-  it('signed-in users can create a valid new word', () => assertSucceeds(setDoc(doc(ctx().user, 'words/apple'), word('apple'))));
+  it('signed-in users can read', () => assertSucceeds(getDoc(doc(ctx().user, 'words/apple'))));
+  it('signed-out users cannot create', () => assertFails(setDoc(doc(ctx().anon, 'words/pear'), word('pear'))));
+  it('signed-in users cannot create, even a valid word', () => assertFails(setDoc(doc(ctx().user, 'words/pear'), word('pear'))));
   it('cannot overwrite an existing word', () => assertFails(setDoc(doc(ctx().user, 'words/apple'), word('apple', { definition: 'vandalised' }))));
   it('cannot update an existing word', () => assertFails(updateDoc(doc(ctx().user, 'words/apple'), { definition: 'vandalised' })));
   it('cannot delete', () => assertFails(deleteDoc(doc(ctx().user, 'words/apple'))));
-  it('doc id must match the word', () => assertFails(setDoc(doc(ctx().user, 'words/pear'), word('banana'))));
-  it('rejects unknown fields', () => assertFails(setDoc(doc(ctx().user, 'words/kiwi'), word('kiwi', { spam: 'x' }))));
-  it('rejects an empty definition', () => assertFails(setDoc(doc(ctx().user, 'words/fig'), word('fig', { definition: '' }))));
-  it('rejects a client-chosen cachedAt', () => assertFails(setDoc(doc(ctx().user, 'words/lime'), word('lime', { cachedAt: new Date(0) }))));
-  it('rejects non-https audio', () => assertFails(setDoc(doc(ctx().user, 'words/plum'), word('plum', { audioUrl: 'javascript:alert(1)' }))));
-  it('accepts https audio and an example', () =>
-    assertSucceeds(setDoc(doc(ctx().user, 'words/date'), word('date', { audioUrl: 'https://x/a.mp3', example: 'An example.' }))));
   it('keeps other collections closed', () => assertFails(setDoc(doc(ctx().user, 'stuff/x'), { a: 1 })));
 });
 

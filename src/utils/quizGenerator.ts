@@ -1,5 +1,6 @@
 import { Word, QuizQuestion } from '../types';
 import { withPrimarySense } from './wordSense';
+import { isPackWord } from '../data/wordPack';
 
 function shuffle<T>(arr: T[]): T[] {
   const result = [...arr];
@@ -12,7 +13,8 @@ function shuffle<T>(arr: T[]): T[] {
 
 export function generateQuizQuestions(input: Word[]): QuizQuestion[] {
   // Saved words are stored whole, so they may carry an old, obscure sense.
-  const words = input.map(withPrimarySense);
+  // Pack words keep the sense the pack chose for them.
+  const words = input.map(w => withPrimarySense(w, isPackWord(w.word)));
   return shuffle(words).map((word, index) => {
     const otherWords = shuffle(words.filter(w => w.id !== word.id));
 

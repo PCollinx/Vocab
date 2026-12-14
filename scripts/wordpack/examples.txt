@@ -1,0 +1,3155 @@
+# Hand-written example sentences, one per word: "word: sentence".
+# Each replaces the dictionary example for the word's headline definition.
+# Rebuild after editing: node scripts/buildWordPack.cjs --offline
+
+# ─── a – cal ───
+abhorrence: She could not hide her abhorrence of cruelty to animals.
+abject: The refugees were living in abject poverty.
+abnegation: His years of self-abnegation left him with nothing for himself.
+abolitionist: The abolitionist spoke out against slavery in every town she visited.
+abrasive: Scrub the pan gently, because an abrasive pad will scratch it.
+absolutism: Royal absolutism left the king answerable to no parliament.
+absolutist: As an absolutist, he believed the monarch's word should be law.
+absorb = verb | To take in or soak up a liquid, energy or information.
+absorb: A sponge can absorb several times its own weight in water.
+abstemious: An abstemious eater, he rarely had more than soup and bread.
+abstract = adjective | Existing as an idea or quality rather than as a physical object.
+abstract: Justice is an abstract idea, but its effects are very real.
+abstraction: Good software hides messy details behind a simple abstraction.
+abundance: The garden produced an abundance of tomatoes this summer.
+academic: The conference brought together academics from twenty universities.
+accelerando: The pianist followed the accelerando, playing faster and faster.
+accolade: The film won every major accolade of the season.
+accordion: An old man played the accordion on the street corner.
+accountant: Our accountant helped us file the company's tax return.
+accreditation: The new college is still waiting for accreditation.
+accrue: Interest will accrue on the loan until it is paid off.
+acerbic = adjective | Sharp and cutting in tone or manner, especially in speech or writing.
+acerbic: The critic was famous for her acerbic reviews.
+acid = noun | A chemical substance that releases hydrogen ions in water; acids taste sour and can corrode metals.
+acid: Lemon juice contains citric acid, which gives it its sharp taste.
+acoustic: He swapped his electric guitar for an acoustic one.
+acquiesce: After a long argument, she finally acquiesced to their plan.
+acquiree: The acquiree's staff were nervous about the takeover.
+acrimonious = adjective | Angry and bitter, especially in an argument or relationship.
+acrimonious: The partners went through an acrimonious split.
+acrostic: The first letters of each line of her acrostic spelled her son's name.
+acrylic: She finished the acrylic in a single afternoon.
+action: Most of the novel's action takes place in a small fishing village.
+actor: The actor forgot his lines on opening night.
+actress: The actress won an award for her role in the drama.
+actuary: An actuary calculated how much the insurance premiums should rise.
+acumen: Her business acumen turned a small shop into a national chain.
+adagio: The orchestra played the adagio slowly and tenderly.
+adamant = adjective | Refusing to change your mind; utterly determined.
+adamant: He was adamant that he had locked the door.
+adapt: The recipe is easy to adapt for people who don't eat meat.
+adaptation: The thick fur of the polar bear is an adaptation to the cold.
+adiabatic: As air rises it expands and cools in an adiabatic process.
+adjudicate: A panel of judges will adjudicate the dispute.
+admire = verb | To regard with respect, approval or warm appreciation.
+admire: I admire people who speak their minds.
+admonish: The teacher admonished the students for talking during the test.
+adore = verb | To love and admire someone or something very much.
+adore: The children adore their grandmother.
+adroit: An adroit negotiator, she won concessions from both sides.
+adumbrate: The opening chapter adumbrates the tragedy to come.
+adventure = noun | An exciting, unusual and sometimes risky experience.
+adventure: Sailing around the world was the adventure of a lifetime.
+advocate = noun | A person who publicly supports or speaks up for a cause or another person.
+advocate: She is a passionate advocate for children's rights.
+adware: The free game came bundled with annoying adware.
+aerobic: Running and swimming are good forms of aerobic exercise.
+affable: The affable host greeted every guest by name.
+affection = noun | A feeling of fondness or tenderness for someone.
+affection: The old dog showed great affection for the children.
+affluent = adjective | Having plenty of money; wealthy.
+affluent: They grew up in an affluent suburb with large houses.
+agenda: The first item on the agenda is the budget.
+agent: Her agent negotiated a better contract for her next book.
+aggravate: Scratching will only aggravate the rash.
+aggregate: The team won on aggregate after two matches.
+aggregator: A news aggregator collects headlines from hundreds of sites.
+agreement: Both companies signed the agreement on Friday.
+alacritous: The alacritous waiter refilled our glasses before we asked.
+alacrity: She accepted the invitation with alacrity.
+albedo: Fresh snow has a high albedo, reflecting most sunlight.
+aleatory: The composer left parts of the aleatory piece to chance.
+algae: Green algae covered the surface of the pond.
+algorithm: The app uses an algorithm to suggest new words each day.
+allegiance: The knights swore allegiance to their king.
+allegory: The story of the farm animals is an allegory of revolution.
+allegro: The final movement is a bright allegro.
+allele: Each parent passes on one allele for eye colour.
+allied: Allied troops landed on the beaches at dawn.
+alliteration: "Peter Piper picked a peck" is a famous example of alliteration.
+allocate: The council will allocate more money to libraries.
+allosteric: The drug binds to an allosteric site and switches the enzyme off.
+alloy: Bronze is an alloy of copper and tin.
+allude: In her speech she alluded to the scandal without naming anyone.
+allusion: The title is an allusion to a Shakespeare play.
+allusive: His allusive poems are full of hidden references.
+aloof = adjective | Distant and uninvolved; cool and reserved towards others.
+aloof: The new manager seemed aloof and rarely chatted with staff.
+alter: We had to alter our plans because of the rain.
+ambassador: The ambassador presented her credentials to the president.
+ambivalence: She felt some ambivalence about moving so far from home.
+amenable: The landlord was amenable to lowering the rent.
+amortization: The amortization of the loan is spread over twenty years.
+amortize: The company will amortize the cost of the software over five years.
+amortized: Each insertion takes constant amortized time.
+amphibian: The frog is an amphibian that lives both in water and on land.
+amphibrach: The word "banana" forms an amphibrach: short, long, short.
+amplitude = noun | The greatest extent of a vibration or wave, measured from its resting position.
+amplitude: Turning up the volume increases the amplitude of the sound wave.
+anabasis: The general's anabasis took his army deep into the mountains.
+anachronism: A wristwatch in a film about ancient Rome is an anachronism.
+anacoluthon: "If you think that — well, never mind" is an anacoluthon.
+anacrusis: The tune begins with a short anacrusis before the first full bar.
+anaerobic: Some bacteria thrive in anaerobic conditions deep underground.
+anagnorisis: The play's anagnorisis comes when the king learns who his parents are.
+analepsis: The novel uses analepsis to show the hero's childhood.
+analog: She still prefers an analog watch with hands.
+analogous: The heart is analogous to a pump.
+analogy: The teacher used an analogy between electricity and flowing water.
+analysand: The analysand lay on the couch and talked about her dreams.
+analysis: A careful analysis of the data showed a clear trend.
+analytics: The website's analytics showed most visitors came from phones.
+anamnesis: The smell of bread brought on a sudden anamnesis of her childhood.
+anamorphosis: Seen from the side, the anamorphosis turned into a perfect skull.
+anapest: "In the night" is an anapest: two light beats and a strong one.
+anaphora: The speech's power came from anaphora: "We shall fight..." again and again.
+anarchic: The party became anarchic once the parents left.
+anatomy: Medical students spend months studying human anatomy.
+ancestor: Her ancestors came to the country two hundred years ago.
+ancient: The museum has a collection of ancient Greek pottery.
+andante: The second movement is a gentle andante.
+anecdote: He told a funny anecdote about his first day at work.
+angst: The album captures the angst of being a teenager.
+anguish: She waited in anguish for news of the missing climbers.
+animation: The studio spent four years on the animation.
+animosity: There was no animosity between the two rivals after the game.
+annals: The victory went down in the annals of the club.
+annexation: The annexation of the territory was condemned by its neighbours.
+annotate: Students were asked to annotate the poem with their own notes.
+annuity: After retiring, she lived on a small annuity.
+anodyne: The speech was so anodyne that nobody could disagree with it.
+anomaly: The scientists could not explain the anomaly in the results.
+antagonist: The antagonist of the story is a jealous older brother.
+antecedent: The custom has antecedents in medieval harvest festivals.
+antediluvian: His antediluvian computer still ran on floppy disks.
+anthology: The anthology includes poems from fifty writers.
+antibiotic: The doctor prescribed an antibiotic for the infection.
+antibody: The vaccine trains the body to make antibodies against the virus.
+anticipate = verb | To expect or predict something and prepare for it.
+anticipate: We anticipate heavy traffic over the holiday weekend.
+antigen: The test detects an antigen found on the surface of the virus.
+antihero: The novel's antihero is a charming thief.
+antinomy: The essay explores the antinomy between freedom and security.
+antiquarian: The antiquarian valued the old map at a small fortune.
+antiquity: The statue dates from late antiquity.
+antithesis: Her calm manner was the antithesis of her brother's temper.
+antivirus: Keep your antivirus software up to date.
+anxious: He was anxious about his exam results.
+apartheid = noun | The former South African system of racial segregation and discrimination.
+apartheid: Nelson Mandela spent 27 years in prison for opposing apartheid.
+apathy: Voter apathy led to a very low turnout.
+aphelion: Earth reaches aphelion in early July, when it is farthest from the Sun.
+aphorism: "Less is more" is a well-known aphorism.
+apocope: Saying "photo" for "photograph" is a kind of apocope.
+apogee: The satellite reached its apogee 36,000 kilometres above Earth.
+apoplectic: He was apoplectic when he saw the damage to his car.
+apoptosis: Apoptosis removes damaged cells before they can harm the body.
+aporia: The dialogue ends in aporia, with no answer to the question.
+aposiopesis: "Why, you little—" is a classic aposiopesis.
+apostrophe: Use an apostrophe to show possession, as in "the cat's bowl".
+apotheosis: The cathedral is the apotheosis of Gothic architecture.
+app: I use an app to track my daily walks.
+appeasement: The policy of appeasement failed to prevent the war.
+appendix: The tables are printed in an appendix at the back of the book.
+appetite: The long walk gave us a big appetite.
+applause: The singer bowed as the applause filled the hall.
+appoggiatura: The singer leaned into the appoggiatura before resolving the phrase.
+apposite: She quoted an apposite line from the poem.
+appraisal: The house needs an appraisal before the bank will lend.
+apprehend: Police apprehended the suspect at the airport.
+apprehension = noun | Anxiety or fear that something bad will happen.
+apprehension: She opened the letter with some apprehension.
+apprehensive: He felt apprehensive about his first day at the new school.
+approach: The approach of winter brought shorter days.
+approbation: The plan met with the approbation of the whole committee.
+approximate: Can you approximate the cost of the repairs?
+aquatic: Otters are aquatic mammals that spend much of their lives in water.
+aqueduct: The Romans built an aqueduct to carry water to the city.
+arabesque: The tiles were decorated with an intricate arabesque.
+arbitrage: Traders profited from arbitrage between the two markets.
+arbitrageur: The arbitrageur bought cheap in London and sold high in New York.
+archaeologist: The archaeologist uncovered a Roman coin.
+archaeology: She studied archaeology and spent summers on digs.
+archaism: The poet's use of "thee" and "thou" is a deliberate archaism.
+archetype: The wise old mentor is a common archetype in fantasy stories.
+archive: The newspaper's archive goes back a hundred years.
+ardor: He spoke with great ardor about protecting the forest.
+argument: The strongest argument for the plan is that it saves money.
+aria: The soprano's aria brought the audience to tears.
+aristocracy: The French aristocracy lost its power in the revolution.
+aristocrat: The aristocrat lived in a castle with forty rooms.
+armada: The Spanish Armada sailed to invade England in 1588.
+armistice = noun | An agreement between warring sides to stop fighting; a truce.
+armistice: The armistice ended the fighting at eleven o'clock.
+arpeggio: She warmed up by playing arpeggios on the piano.
+arrant = adjective | Complete and utter (used of something bad).
+arrant: That is arrant nonsense.
+articulate: She gave an articulate explanation of a complex problem.
+articulation: The singer's articulation made every word clear.
+artist: The artist painted the harbour at sunrise.
+artistic: She has always had an artistic streak.
+artwork: The artwork in the lobby was painted by local children.
+assemblage: The sculptor's assemblage combines driftwood and old keys.
+assiduous: Thanks to assiduous practice, he became a fine violinist.
+assonance: "Hear the mellow wedding bells" shows assonance in its vowel sounds.
+assuage: Nothing could assuage her grief.
+assumption: The plan rests on the assumption that prices will stay low.
+asteroid: An asteroid passed safely between Earth and the Moon.
+astonish: Her progress astonished her teachers.
+astronaut: The astronaut spent six months on the space station.
+astronomy: Astronomy helps us understand the origins of the universe.
+asymmetry: The asymmetry of her face made the portrait more interesting.
+asynchronous: Email is a form of asynchronous communication.
+asyndeton: "I came, I saw, I conquered" is a famous asyndeton.
+atelier: The designer showed us around her Paris atelier.
+atmosphere: Mars has a thin atmosphere made mostly of carbon dioxide.
+atom: A water molecule contains one oxygen atom and two hydrogen atoms.
+atrabilious: The atrabilious old critic hated nearly every new book.
+atrophy: Without exercise, the muscles began to atrophy.
+audacious: It was an audacious plan to cross the desert on foot.
+audit = noun | An official inspection of an organization's accounts or records.
+audit: The audit found several errors in the company's books.
+austerity: Years of austerity led to cuts in public services.
+autarky: The country tried to achieve autarky by producing all its own food.
+auteur: The director is regarded as an auteur with a style all her own.
+authentication: Two-factor authentication makes your account much harder to break into.
+authoritarian: An authoritarian government banned all opposition parties.
+autobiography: In her autobiography she writes about growing up on a farm.
+autocomplete: Autocomplete finished the word before I had typed half of it.
+autocorrect: Autocorrect changed "duck" to something embarrassing.
+autocracy: Under the autocracy, one man made every decision.
+automation: Automation has replaced many jobs on the factory floor.
+automaton: The museum's clockwork automaton can write a short letter.
+autonomy = noun | The freedom to govern yourself or to act independently.
+autonomy: Teachers want more autonomy in how they run their classes.
+autotroph: Plants are autotrophs that make their own food from sunlight.
+avarice: The merchant's avarice made him rich but friendless.
+avaricious: The avaricious landlord raised the rent every year.
+avuncular: Their avuncular coach treated the players like his own family.
+axiom: It is an axiom of the theory that energy is conserved.
+axiomatic: It is axiomatic that a healthy diet improves wellbeing.
+backlog = noun | An accumulation of work or orders still waiting to be dealt with.
+backlog: The office has a backlog of hundreds of applications.
+backstage: The band relaxed in the backstage area before the show.
+bacteria: Some bacteria help us digest our food.
+badinage: The two old friends enjoyed a bit of witty badinage.
+bagatelle: Beethoven wrote "Für Elise" as a short bagatelle.
+bailiwick: Finance is outside my bailiwick, so ask the accountant.
+ballade: Chopin's first ballade is one of his most dramatic works.
+ballerina: The ballerina spun gracefully across the stage.
+ballet: We went to see the ballet "Swan Lake".
+banal: The film's plot was banal and predictable.
+band = noun | A group of musicians who play together.
+band: The band played until midnight.
+bandwidth: Streaming video uses a lot of bandwidth.
+banish: The king banished the traitor from the kingdom.
+bank: She opened an account at the local bank.
+bankrupt: The company went bankrupt after losing its biggest customer.
+banter = noun | Playful, friendly teasing conversation.
+banter: The two presenters are known for their on-air banter.
+barbarian: Roman writers described the invading tribes as barbarian hordes.
+bard: The bard sang tales of ancient heroes.
+bargain: The coat was a bargain at half the usual price.
+baritone: He sings baritone in the church choir.
+baroque: The church has a richly decorated baroque interior.
+barrow = noun | An ancient burial mound of earth or stones.
+barrow: Archaeologists excavated a Bronze Age barrow on the hill.
+bashful: The bashful boy hid behind his mother.
+bassist: The bassist laid down a steady groove.
+bastion: The town was the last bastion of the rebels.
+bathos: The dramatic speech collapsed into bathos when he tripped over the chair.
+battery: My phone battery is almost flat.
+battle: The battle lasted three days.
+battlement: Archers fired from the battlements of the castle.
+beguile: She was beguiled by the charming stranger's stories.
+belletrist: As a belletrist, he cared more for style than for argument.
+bellicose: The leader's bellicose speech alarmed the neighbouring countries.
+belligerent: He became belligerent after losing the argument.
+bellwether: Apple's shares are seen as a bellwether for the tech industry.
+benchmark: The test results set a new benchmark for the school.
+benchmarking: We are benchmarking our prices against our competitors'.
+benefit: He receives a disability benefit from the government.
+besmirch: The false rumours besmirched her good name.
+bestseller: Her first novel became an instant bestseller.
+bias: The judge must decide the case without bias.
+bibliography = noun | A list of the books and other sources used in a piece of work.
+bibliography: Include a bibliography at the end of your essay.
+bibliophile: The bibliophile owned more than ten thousand books.
+bijection: A bijection pairs every element of one set with exactly one element of another.
+bildungsroman: "Great Expectations" is a classic bildungsroman.
+biodiversity: Rainforests are home to extraordinary biodiversity.
+biogenesis: Pasteur's experiments supported biogenesis over spontaneous generation.
+biographer: Her biographer spent ten years researching her life.
+biography = noun | A written account of someone's life by another person.
+biography: I am reading a biography of Marie Curie.
+bioluminescence: The bay glowed blue with bioluminescence at night.
+biome: The tundra is a cold, treeless biome.
+biosphere: Pollution threatens the whole biosphere.
+bitrate: Choose a higher bitrate for better sound quality.
+blandishment: She resisted all his blandishments and said no.
+blatant = adjective | Done openly and unashamedly; very obvious.
+blatant: It was a blatant lie, and everybody knew it.
+bleak = adjective | Bare, cold and unwelcoming; or offering little hope.
+bleak: The future looked bleak after the factory closed.
+blissful: They spent a blissful week by the sea.
+blockade: The navy set up a blockade of the port.
+blockchain: Every bitcoin transaction is recorded on the blockchain.
+blog: She writes a blog about vegetarian cooking.
+bloviate: The senator bloviated for an hour without saying anything new.
+blunt = adjective | Saying what you think directly, without trying to be polite.
+blunt: To be blunt, your essay needs a lot more work.
+boast: He likes to boast about his fast car.
+boisterous: The boisterous crowd cheered every goal.
+bold = adjective | Confident and willing to take risks; brave.
+bold: It was a bold decision to quit her job and start a business.
+bolster = verb | To support or strengthen something.
+bolster: The good news bolstered the team's confidence.
+bombastic: The bombastic speech was full of grand promises.
+bonhomie: The party was full of warmth and bonhomie.
+bookmark: Add a bookmark so you can find the page again.
+boolean: The function returns a boolean value: true or false.
+bootloader: The bootloader starts the operating system when you switch on the phone.
+botanist: The botanist identified three new species of orchid.
+botany: She studied botany because she loved plants.
+botnet: The botnet sent millions of spam emails from infected computers.
+bourgeoisie: The novel mocks the comfortable habits of the bourgeoisie.
+bourse: Shares fell sharply on the Paris bourse.
+boyar: The boyars resisted the tsar's reforms.
+boycott: Customers boycotted the company after the scandal.
+brand = noun | A name, symbol or design that identifies a company's products.
+brand: The brand is famous for its red logo.
+bricolage: Her sculpture is a bricolage of broken toys and old wire.
+brief: The lawyer filed a brief with the court.
+broadband: The village finally got fast broadband.
+brokerage: She opened an account with an online brokerage.
+browser: Open the link in your web browser.
+brummagem: The shop was full of brummagem jewellery.
+brusque: The receptionist's brusque manner upset the patients.
+budget: We need to stay within our budget.
+buffer: The video pauses while the buffer fills.
+buoyancy: Salt water gives swimmers extra buoyancy.
+buoyant: The life jacket keeps you buoyant in the water.
+burden: She didn't want to be a burden to her family.
+bureaucracy: Endless bureaucracy delayed the project for months.
+burgher: The wealthy burghers built fine houses near the market square.
+burlesque = noun | A comic imitation that mocks a serious work by exaggerating it.
+burlesque: The play is a burlesque of old adventure stories.
+byte: Each character in the file takes up one byte.
+cacophonous: The cacophonous traffic kept us awake all night.
+cadence: The piece ends with a perfect cadence.
+cadenza: The violinist dazzled the audience in the cadenza.
+caesura: The caesura in the middle of the line creates a dramatic pause.
+cairn: Hikers added a stone to the cairn at the summit.
+cajole: She cajoled her brother into helping her move.
+calibrate: Scientists calibrate the scales before each experiment.
+# words that had a dictionary example, but an archaic or off-topic headline or a poor example
+abundant: The region has abundant rainfall in spring.
+acknowledge: He acknowledged that he had made a mistake.
+antebellum: The town is known for its antebellum mansions built before the Civil War.
+aristocratic: She came from an old aristocratic family.
+asperity = noun | Harshness of tone or manner.
+asperity: "Sit down," she said with some asperity.
+attribute = noun | A quality or feature regarded as typical of someone or something.
+attribute: Patience is an important attribute for a teacher.
+balance = noun | The amount of money in an account, or still owed after a payment.
+balance: Check your balance before you make a big purchase.
+berate: The coach berated the players for their lack of effort.
+cache = noun | A small, fast store of data kept so it can be retrieved quickly later.
+cache: Clearing the browser cache fixed the problem.
+# ─── cal – con ───
+caliphate: Baghdad was the capital of the Abbasid caliphate.
+calligram: The poem about rain is a calligram, its words falling down the page like drops.
+calligraphy: She wrote the wedding invitations in elegant calligraphy.
+callous = adjective | Showing a cruel lack of concern for other people's feelings.
+callous: It was callous of him to laugh at her misfortune.
+calm: She stayed calm even when the fire alarm went off.
+candid = adjective | Truthful and straightforward; frank.
+candid: Thank you for your candid feedback on my presentation.
+candor = noun | The quality of being open and honest; frankness.
+candor: She spoke with surprising candor about her mistakes.
+canonical: The canonical version of the story differs from the film.
+canopy = noun | The upper layer of a forest, formed by the tops of the trees.
+canopy: Monkeys live high in the rainforest canopy.
+cantankerous: The cantankerous old man shouted at the children to get off his lawn.
+cantata: The choir performed a Bach cantata on Sunday.
+cantilena: The cello played a long, singing cantilena.
+canto: Dante's "Inferno" is divided into thirty-four cantos.
+canvas = noun | A strong cloth on which artists paint, or a painting made on it.
+canvas: The artist stretched a fresh canvas over the frame.
+capillary: Oxygen passes from the capillaries into the surrounding tissue.
+capitalism: Under capitalism, businesses are owned privately and run for profit.
+capitation: The medieval capitation was a tax on every head.
+captcha: Prove you are not a robot by solving the captcha.
+captious = adjective | Inclined to find fault, especially over small matters.
+captious: The captious reviewer complained about every comma.
+captivate: The magician's tricks captivated the audience.
+caravel: Columbus sailed with two caravels and a larger ship.
+carbon: Diamonds and graphite are both made of carbon.
+career: She built a long career in medicine.
+caricature: The newspaper printed a caricature of the prime minister with an enormous nose.
+cartography: Modern cartography relies on satellite images.
+cartoon: He drew a cartoon of the teacher on the back of his notebook.
+cartoonist: The cartoonist's daily strip runs in fifty newspapers.
+cartouche: The pharaoh's name was carved inside a cartouche.
+carve = verb | To cut a shape or design into wood, stone or another material.
+carve: He carved a small bird out of a block of wood.
+cashier: The cashier counted out my change.
+castle = noun | A large fortified building from the Middle Ages, home to a lord or monarch.
+castle: The castle stands on a hill above the town.
+casuistry: His argument was clever casuistry rather than honest reasoning.
+catachresis: Calling a short meeting a "mini-marathon" is a playful catachresis.
+catalysis: Enzymes speed up reactions in the body through catalysis.
+catalyst: Her speech was the catalyst for real change.
+catapult: The soldiers used a catapult to hurl stones over the walls.
+categorical = adjective | Absolute and without any doubt or conditions.
+categorical: The minister gave a categorical denial.
+catharsis: Writing about her loss was a kind of catharsis.
+caudillo: The caudillo ruled the country for thirty years.
+caustic = adjective | Sarcastic in a scathing and bitter way.
+caustic: His caustic remarks made the meeting uncomfortable.
+cavalry: The cavalry charged across the open field.
+caveat = noun | A warning or condition that limits what has just been said.
+caveat: The offer comes with one caveat: you must sign up this week.
+cell = noun | The smallest unit of a living thing that can function on its own.
+cell: Every living thing is made of cells.
+cellist: The cellist played a solo by Bach.
+cello: She has played the cello since she was seven.
+censorious: Her censorious neighbours disapproved of everything she did.
+census: The census counts everyone living in the country every ten years.
+cento: The poem is a cento stitched together from lines by famous poets.
+centrifuge: The lab used a centrifuge to separate the blood samples.
+centurion: The centurion led eighty men into battle.
+century = noun | A period of one hundred years.
+century: The cathedral took more than a century to build.
+chaconne: Bach's chaconne for solo violin is famously difficult.
+chagrin = noun | Annoyance or embarrassment at having failed or been made to look foolish.
+chagrin: To her chagrin, she had forgotten his name.
+chaos = noun | Complete disorder and confusion.
+chaos: The storm left the town in chaos.
+character: The main character is a young girl who runs away to sea.
+characterization: The novel's strength is its vivid characterization.
+chariot: Two chariots raced around the arena.
+charlatan = noun | A person who falsely claims special knowledge or skill; a fraud.
+charlatan: The so-called healer turned out to be a charlatan.
+chastise = verb | To scold or criticize someone severely.
+chastise: The coach chastised the team for their sloppy play.
+chatroom: They met in an online chatroom for gardeners.
+chattel: In law, a car is a chattel, while a house is not.
+checksum: The download includes a checksum so you can verify the file.
+chemical: Wear gloves when handling these chemicals.
+chemistry: In chemistry we learned how salt dissolves in water.
+chemosynthesis: Bacteria near deep-sea vents make food by chemosynthesis.
+chemotaxis: Bacteria swim towards sugar through chemotaxis.
+cherish: I will always cherish the memories of that summer.
+chiaroscuro: Caravaggio is famous for his dramatic chiaroscuro.
+chiasmus: "Ask not what your country can do for you" uses chiasmus.
+chicanery: The election was won through bribery and chicanery.
+chinoiserie: The room was decorated in eighteenth-century chinoiserie.
+chipset: The new phone has a faster chipset.
+chivalry: Tales of chivalry celebrate brave and courteous knights.
+chlorophyll: Chlorophyll gives leaves their green colour.
+choleric: Her choleric boss shouted at the slightest mistake.
+chorale: The congregation sang a chorale by Bach.
+choreograph: She choreographed the dance for the school show.
+choreographer: The choreographer taught the dancers a new routine.
+chorus = noun | A group of singers, or the part of a song repeated after each verse.
+chorus: Everyone joined in for the chorus.
+chrestomathy: The Latin chrestomathy contains short passages for beginners.
+chromatic = adjective | In music, using notes that lie outside the usual scale of the key.
+chromatic: The melody climbs through a chromatic scale.
+chronicle: The book is a chronicle of the town's history.
+chronicler: A monk was the chronicler of the abbey's affairs.
+churlish = adjective | Rude and mean-spirited; lacking good manners.
+churlish: It would be churlish to refuse such a kind offer.
+cinematographer: The cinematographer filmed the desert at sunrise.
+cinematography: The film won an award for its stunning cinematography.
+cipher: The spies wrote their messages in a cipher.
+circadian: Jet lag disrupts your circadian rhythm.
+circuit: The lights went out when the circuit overloaded.
+circumlocution: Stop the circumlocution and tell me what happened.
+circumscribe: Her freedom was circumscribed by strict rules.
+citadel = noun | A fortress, usually on high ground, protecting or overlooking a city.
+citadel: The citadel overlooks the old city.
+cite: The essay cites three recent studies.
+citizen = noun | A legally recognized member of a country, with its rights and duties.
+citizen: She became a citizen after living there for ten years.
+civilization = noun | An advanced human society with its own culture, government and way of life.
+civilization: The Maya built a remarkable civilization in Central America.
+cladistics: Cladistics groups animals by the features they inherited from a common ancestor.
+clarify = verb | To make something easier to understand by explaining it more fully.
+clarify: Could you clarify what you mean?
+clarinet: He plays the clarinet in the school orchestra.
+classicism: The building's columns are typical of classicism.
+clay: The potter shaped the wet clay into a bowl.
+clemency: The governor showed clemency and pardoned the prisoner.
+clerihew: She wrote a funny clerihew about her history teacher.
+clickbait = noun | Online content with a sensational headline designed to make people click on it.
+clickbait: "You won't believe what happened next!" is classic clickbait.
+client: The lawyer met her client at the courthouse.
+cliffhanger: The episode ended on a cliffhanger.
+climate = noun | The usual weather conditions in a region over a long period.
+climate: The island has a mild climate all year round.
+climax = noun | The most intense or important point of a story or event.
+climax: The novel reaches its climax in a storm at sea.
+coax = verb | To persuade someone gently and patiently to do something.
+coax: She coaxed the cat out from under the bed.
+coda: The symphony ends with a triumphant coda.
+coerce = verb | To force someone to do something by using threats or pressure.
+coerce: The witness said she had been coerced into signing.
+cogency: The cogency of her argument persuaded the jury.
+cogent: He made a cogent case for lowering taxes.
+cognition: The study looks at how sleep affects cognition.
+coherence: The essay lacks coherence; the ideas jump around.
+coherent: She gave a clear and coherent explanation.
+cohesion = noun | The force that makes particles of the same substance stick together.
+cohesion: Cohesion allows water to form droplets.
+collage: The children made a collage from old magazines.
+collate: The teacher collated the results from every class.
+collateral: He used his house as collateral for the loan.
+collateralize: The bank asked them to collateralize the loan with their shares.
+colloquialism: "Gonna" is a colloquialism for "going to".
+colonialism: The book examines the legacy of colonialism in Africa.
+colonize: European powers colonized much of the world.
+colony: The island was a British colony until 1960.
+coloratura: The soprano's coloratura was dazzling.
+columnist: The columnist writes about politics every Sunday.
+combustion: Combustion of petrol releases carbon dioxide.
+comedy = noun | A play, film or story meant to make people laugh, usually with a happy ending.
+comedy: We watched a romantic comedy on Friday night.
+comet: Halley's Comet returns every 76 years.
+commensalism: The barnacles on a whale are an example of commensalism.
+commensurate = adjective | In proportion to something; matching it in size or degree.
+commensurate: Pay will be commensurate with experience.
+commerce: The port was a centre of commerce for centuries.
+commission = noun | A payment to a salesperson based on the value of what they sell.
+commission: She earns a commission on every car she sells.
+commitment = noun | A promise to do something, or dedication to a cause or activity.
+commitment: Learning a language takes real commitment.
+compass: Use a compass to find north.
+compel = verb | To force or strongly push someone to do something.
+compel: The law compels companies to publish their accounts.
+compendium: The book is a compendium of folk tales.
+compete: Six teams will compete for the trophy.
+competitor: The company's main competitor cut its prices.
+compiler: The compiler turns your code into a program the computer can run.
+complacent: The team became complacent after a string of easy wins.
+compliance: The bank was fined for poor compliance with the rules.
+complicit: He was complicit in the fraud.
+comply: All visitors must comply with the safety rules.
+composer: Mozart was a composer of extraordinary talent.
+composition: Her composition for piano won first prize.
+composure: She kept her composure despite the insults.
+compradore: The compradore acted as a go-between for foreign traders.
+comprehend = verb | To understand something fully.
+comprehend: She could not comprehend why he had left.
+compression: File compression makes the download much smaller.
+compunction: He felt no compunction about lying.
+computer: She saved the file on her computer.
+conceit: The poem's central conceit compares love to a compass.
+concept: The concept of time is hard to explain to children.
+conception: His conception of a perfect holiday is lying on a beach.
+concerto: She played a violin concerto with the city orchestra.
+conciliatory: He made a conciliatory phone call to end the feud.
+# words with a dictionary example but an off headline or poor example
+cinematic = adjective | Relating to films, or having the dramatic quality of a film.
+cinematic: The game's cinematic opening looks like a movie.
+clarification = noun | An explanation that makes something easier to understand.
+clarification: I asked the teacher for clarification of the homework.
+coincide = verb | To happen at the same time as something else.
+coincide: My birthday coincides with the start of the holidays.
+compassionate: The compassionate nurse sat with the frightened patient.
+# ─── con – dia ───
+concise: Keep your answers concise; one sentence is enough.
+concomitant: Fatigue is a common concomitant of the illness.
+concurrent: The two concurrent sessions start at nine.
+condense: Steam condenses into water on the cold window.
+condescending = adjective | Acting as though you are more important or cleverer than other people.
+condescending: He spoke to the new staff in a condescending tone.
+condottiere: The city hired a condottiere to defend it against its rivals.
+conduction: Heat travels along the metal spoon by conduction.
+conductor: Copper is an excellent conductor of electricity.
+confederacy: The tribes formed a loose confederacy for mutual defence.
+confederation: Canada began as a confederation of four provinces.
+confide = verb | To tell someone a secret or private matter, trusting them to keep it.
+confide: She confided in her sister about her worries.
+conflate: The article conflates two very different problems.
+conflict = noun | In a story, the struggle between opposing forces or characters that drives the plot.
+conflict: The central conflict is between the hero and her father.
+conform: Students must conform to the dress code.
+conglomerate = noun | A large company made up of several businesses in different industries.
+conglomerate: The media conglomerate owns newspapers, TV stations and a film studio.
+connoisseur: He is a connoisseur of fine wine.
+connotation: The word "cheap" has a negative connotation.
+conquest = noun | The act of taking control of a country or people by force.
+conquest: The Norman conquest of England began in 1066.
+conquistador: The conquistador Hernán Cortés arrived in Mexico in 1519.
+conscription: The country introduced conscription when the war began.
+consensus: The committee reached a consensus after a long debate.
+console: The pilot checked the readings on the console.
+consolidate: She took out one loan to consolidate her credit card debts.
+consonance: "Pitter-patter" shows consonance in its repeated t sounds.
+consortium: A consortium of banks financed the new bridge.
+constellation: Orion is one of the easiest constellations to spot.
+consternation: The news caused consternation among the staff.
+constitute = verb | To make up or form something.
+constitute: Women constitute more than half of the workforce.
+constitution: The constitution guarantees freedom of speech.
+construe = verb | To interpret or understand something in a particular way.
+construe: His silence was construed as agreement.
+consul: Julius Caesar was elected consul in 59 BC.
+contemplation: He sat by the lake in quiet contemplation.
+contempt = noun | The feeling that someone or something is worthless or deserves no respect.
+contempt: She looked at the cheat with contempt.
+contend: Three teams are contending for the title.
+contentious: Immigration remains a contentious issue.
+contingency = noun | A possible future event, or money or plans set aside in case it happens.
+contingency: We kept some money aside as a contingency.
+contingent: The offer is contingent on a satisfactory interview.
+contract: Read the contract carefully before you sign it.
+contralto: The contralto sang the low part with a rich, dark voice.
+contrapposto: The statue stands in contrapposto, its weight on one leg.
+contrast: Black text on a white page gives strong contrast.
+contrite: He was contrite and promised never to do it again.
+conundrum: Where to put all the books is a real conundrum.
+convection: Convection carries warm air up from the radiator.
+conventional: They chose a conventional wedding in a church.
+convoluted = adjective | Extremely complicated and difficult to follow.
+convoluted: The film's plot was too convoluted to follow.
+copious: She took copious notes during the lecture.
+cordial = adjective | Warm and friendly.
+cordial: The two leaders had a cordial meeting.
+corporate = adjective | Relating to a large company or business.
+corporate: She left her corporate job to open a bakery.
+corporation: The corporation employs fifty thousand people worldwide.
+corroborate: Two witnesses corroborated her account of the accident.
+corrosion: Salt water causes corrosion on the car's underside.
+coruscate: Sunlight coruscated on the waves.
+corvee: Peasants owed the lord several days of corvee each year.
+counterpoint: The flute plays a counterpoint to the main melody.
+coup = noun | A sudden, illegal seizure of power from a government.
+coup: The president was overthrown in a military coup.
+couplet: Each of Shakespeare's sonnets ends with a rhyming couplet.
+courtier: The courtiers bowed as the queen entered.
+covenant: The house deeds include a covenant against building extensions.
+covet: He coveted his neighbour's new car.
+coy: She gave a coy smile and looked away.
+cozy = adjective | Warm, comfortable and snug.
+cozy: We spent a cozy evening by the fire.
+craft = noun | An activity that involves making things skilfully by hand.
+craft: Pottery is a craft that takes years to master.
+crapulous: After the feast, the guests sat around in a crapulous stupor.
+crater = noun | A large bowl-shaped hole in the ground, made by an impact or a volcano.
+crater: The meteor left a crater a kilometre wide.
+crayon = noun | A stick of coloured wax used for drawing.
+crayon: The child drew a house with a red crayon.
+credible: The witness gave a credible account of the robbery.
+credulous: Credulous readers believed the fake news story.
+crescendo: The music built to a thunderous crescendo.
+criteria = noun | The standards by which something is judged (the plural of criterion).
+criteria: The judges explained their criteria for choosing the winner.
+critique = noun | A detailed analysis and assessment of something.
+critique: She wrote a sharp critique of the government's plan.
+crossbow: The hunter loaded a bolt into his crossbow.
+crosshatch: The artist used crosshatch to shade the shadows.
+crowdfunding: The band paid for its album through crowdfunding.
+crowdsource: The museum crowdsourced the names of people in old photographs.
+crusade: The First Crusade set out for Jerusalem in 1096.
+cryogenics: Cryogenics studies materials at extremely low temperatures.
+cryptanalysis: Wartime cryptanalysis cracked the enemy's codes.
+cryptography: Cryptography keeps your online banking secure.
+crystal: Salt forms tiny cube-shaped crystals.
+cubism: Picasso and Braque founded cubism.
+cultivate: They cultivate rice in the flooded fields.
+culture: She loves learning about Japanese culture.
+cuneiform: The clay tablets are covered in cuneiform.
+cupidity: The bankers' cupidity caused the crash.
+curator: The curator chose the paintings for the exhibition.
+curriculum: Coding is now part of the school curriculum.
+cursor = noun | The moving marker on a screen that shows where you are typing or pointing.
+cursor: Move the cursor to the end of the line.
+curt: Her curt reply showed she was annoyed.
+cutting = adjective | Hurtful and unkind.
+cutting: He made a cutting remark about her cooking.
+cyberattack: The cyberattack shut down the hospital's computers.
+cybernetics: Cybernetics studies how machines and living things control themselves.
+cybersecurity: The bank hired more experts to improve its cybersecurity.
+cyberspace: Her ideas spread quickly through cyberspace.
+cyborg: In the film, the hero is a cyborg with a metal arm.
+cynical: He is cynical about politicians' promises.
+cytokine: The infection triggered a flood of cytokines.
+cytoplasm: The cell's organelles float in the cytoplasm.
+czar = noun | The title of the emperor of Russia before 1917.
+czar: The last czar was overthrown in 1917.
+dactyl: "Merrily" is a dactyl: one stressed syllable and two light ones.
+daemon: A daemon runs in the background and checks for updates.
+dance: She studied dance at a school in London.
+dancer: The dancer leapt across the stage.
+dashboard = noun | A screen that shows key information and figures at a glance.
+dashboard: The sales dashboard shows today's orders in real time.
+data: The scientists collected data from a thousand volunteers.
+dazzle = verb | To amaze someone with brilliance, or to blind them briefly with bright light.
+dazzle: The young pianist dazzled the judges.
+deadlock: The two programs froze in a deadlock, each waiting for the other.
+debacle: The product launch was a complete debacle.
+debenture: The company raised money by issuing debentures.
+debris: Workers cleared the debris after the storm.
+debt: They worked hard to pay off their debt.
+debtor: The debtor agreed to repay the loan in monthly instalments.
+debugger: Step through the code in the debugger to find the error.
+debugging: She spent the afternoon debugging the app.
+decalcomania: The artist used decalcomania to create strange, blotted textures.
+decent: He earns a decent salary.
+decompile: The engineers decompiled the old program to see how it worked.
+decomposition: Fallen leaves return nutrients to the soil through decomposition.
+decorum: The guests behaved with perfect decorum.
+decoupage: She covered the box in decoupage made from old maps.
+decree: The king issued a decree banning the festival.
+decrypt: Only the recipient can decrypt the message.
+dedicate = verb | To give your time and effort entirely to a task or purpose.
+dedicate: She dedicated her life to helping refugees.
+deduce: From the footprints, the detective deduced the thief was tall.
+deduction: Sherlock Holmes is famous for his powers of deduction.
+default = noun | A failure to repay a loan or meet another financial obligation.
+default: The country is at risk of default on its debts.
+deficit = noun | The amount by which spending is greater than income.
+deficit: The government is trying to reduce the budget deficit.
+define = verb | To state or explain exactly what something means.
+define: Can you define the word "irony"?
+deflation: Deflation means prices fall across the economy.
+defragment: Defragmenting the old hard drive made it faster.
+defunct = adjective | No longer existing or working.
+defunct: The defunct factory has been empty for years.
+delegate: Each country sent two delegates to the conference.
+delegation = noun | A group of people sent to represent others.
+delegation: A trade delegation visited China last month.
+delineate: The map delineates the border between the two farms.
+demagogue: The demagogue stirred up the crowd with lies.
+demand: Demand for electric cars is rising fast.
+democracy: In a democracy, citizens choose their leaders by voting.
+demonstrate = verb | To show clearly that something is true, by giving proof or evidence.
+demonstrate: The experiment demonstrates that plants need light.
+demurrage: The shipping company charged demurrage for every day the ship waited.
+denigrate: Don't denigrate other people's achievements.
+denouement: In the denouement, the missing heir is finally found.
+density: Lead has a higher density than aluminium.
+depreciation: The car's depreciation was steep in its first year.
+deprive: Lack of sleep deprives the brain of time to recover.
+deride: Critics derided the film as boring.
+derivative: Traders bought derivatives linked to oil prices.
+derive: We can derive the answer from the first two equations.
+desideratum: A quiet office was the chief desideratum for the new building.
+design: The plate has a blue floral design.
+designer: The designer created a new logo for the company.
+desktop: The desktop version of the app has more features.
+despondent: He grew despondent after months without work.
+desuetude: The old law has fallen into desuetude.
+destiny: She believed it was her destiny to become a doctor.
+destitute = adjective | So poor that you lack the basic things needed to live.
+destitute: The war left thousands of families destitute.
+deter: The high fence is meant to deter burglars.
+deterministic: The program is deterministic: the same input always gives the same output.
+devious: He came up with a devious plan to win.
+devour: The hungry boys devoured the pizza in minutes.
+diachronic: A diachronic study traces how the word changed over centuries.
+dialectic: Hegel's dialectic moves from thesis to antithesis to synthesis.
+debilitate: The long illness debilitated her for months.
+# ─── dia – ent ───
+dialectical: The seminar took a dialectical approach, weighing each argument against its opposite.
+diamagnetic: Water is weakly diamagnetic, so a strong magnet pushes it away.
+diaspora = noun | A people scattered away from their original homeland.
+diaspora: The Irish diaspora numbers tens of millions worldwide.
+dichotomy: The film plays on the dichotomy between good and evil.
+dictatorship: The country lived under a military dictatorship for decades.
+diction: The poet's diction is simple and direct.
+diffident = adjective | Shy and lacking in self-confidence.
+diffident: The diffident student rarely spoke in class.
+diffusion = noun | The spreading of particles from where they are crowded to where they are sparse.
+diffusion: The smell of coffee spread through the house by diffusion.
+digestion: Fibre helps your digestion.
+dignity: She faced her illness with great dignity.
+digress: Let me digress for a moment to tell you a story.
+dilemma: She faced a dilemma: take the job or stay near her family.
+dilute: Dilute the juice with water before giving it to children.
+diminish: The pain will diminish over the next few days.
+diminuendo = noun | A gradual decrease in loudness in a piece of music.
+diminuendo: The song fades out in a long diminuendo.
+dinosaur: The museum has the skeleton of a huge dinosaur.
+diorama: The children built a diorama of a rainforest in a shoebox.
+diploid: Human body cells are diploid, with two sets of chromosomes.
+diplomacy: The crisis was resolved through careful diplomacy.
+diptych: The altarpiece is a diptych of two hinged panels.
+director = noun | The person who directs the making of a film or play.
+director: The director shouted "Action!"
+dirge: The band played a slow dirge at the funeral.
+discern: It was hard to discern the path in the dark.
+disconcert: His long silence disconcerted her.
+discount = noun | A reduction in the usual price.
+discount: Students get a ten per cent discount.
+discourse: The book has changed the public discourse on climate.
+disgruntled: Disgruntled customers waited hours for a refund.
+disintermediation: Online banking led to the disintermediation of many financial services.
+disparage = verb | To speak about someone or something as if they had little value.
+disparage: He never disparages his rivals in public.
+disparity: There is a wide disparity between rich and poor.
+dispassionate: A judge must remain dispassionate.
+dispel: The new data dispelled any doubts about the plan.
+disputation: The scholars spent the evening in lively disputation.
+disquisition: He launched into a long disquisition on the history of tea.
+dissemble: She dissembled her disappointment with a smile.
+disseminate: The charity disseminates health information to rural villages.
+dissertation: She wrote her dissertation on medieval music.
+dissident: The dissident was jailed for criticizing the government.
+dissolve: Sugar dissolves quickly in hot tea.
+dissonance: The dissonance of the chords made the audience uneasy.
+distill = verb | To extract the most important parts of something, such as ideas or information.
+distill: She distilled a long report into one page of key points.
+distinguish: Can you distinguish between the two birds' songs?
+dithyramb = noun | A wild, passionate poem or speech, originally a hymn to the Greek god Dionysus.
+dithyramb: His speech became a dithyramb in praise of the city.
+diverse: The city has a diverse population.
+diversify: The farm diversified into tourism and cheese making.
+divertimento: Mozart wrote the divertimento for a garden party.
+dividend: The company paid shareholders a dividend of ten cents a share.
+docile: The horse was docile enough for children to ride.
+document: Keep a copy of every document you sign.
+documentary: We watched a documentary about whales.
+doggerel = noun | Badly written, clumsy verse, often meant to be comic.
+doggerel: The birthday card was full of cheerful doggerel.
+dogma: The scientist challenged the accepted dogma.
+dogmatic = adjective | Insisting that your beliefs are right and refusing to consider other views.
+dogmatic: He is so dogmatic that arguing with him is pointless.
+dolmen: The ancient dolmen stands alone in the field.
+dolorous: A dolorous bell rang out across the valley.
+dominant = adjective | In genetics, describing a trait that appears even when only one parent passes on the gene.
+dominant: Brown eyes are dominant over blue eyes.
+dongle: Plug the dongle into a USB port to connect the mouse.
+downtime: The website had two hours of downtime during the upgrade.
+draft = noun | An early version of a piece of writing.
+draft: Send me the first draft of your essay by Friday.
+drama: The school is putting on a drama about the gold rush.
+dramatist: Ibsen was a Norwegian dramatist.
+dramaturgy: The play's dramaturgy keeps the tension rising scene by scene.
+draw = verb | To make a picture with a pencil, pen or crayon.
+draw: She likes to draw the birds in her garden.
+drawbridge: The guards raised the drawbridge as the enemy approached.
+drawing: The museum has drawings by Leonardo da Vinci.
+drummer: The drummer counted the band in.
+duet: The two sisters sang a duet.
+dumping: The government accused the foreign firm of dumping cheap steel.
+dungeon: The prisoner was thrown into the dungeon.
+duopoly: Two airlines have a duopoly on flights to the island.
+duplicity: Her duplicity was exposed when the emails leaked.
+duumvirate: Rome was briefly governed by a duumvirate of two consuls.
+dwindle: Their savings dwindled as the months went by.
+dynasty: The Ming dynasty ruled China for nearly three centuries.
+dystopia: The novel describes a dystopia where books are banned.
+eager = adjective | Wanting very much to do or have something.
+eager: The children were eager to open their presents.
+earnest: He made an earnest promise to change.
+easel: The painter set up her easel on the beach.
+ebook: I downloaded the ebook to read on the train.
+ebullience = noun | Cheerful, bubbling enthusiasm.
+ebullience: Her ebullience lit up the whole room.
+ebullient: The ebullient host greeted everyone with a hug.
+eccentric = adjective | Unusual and a little strange in behaviour or appearance.
+eccentric: Her eccentric aunt wears a different hat every day.
+ecological: The oil spill was an ecological disaster.
+ecology: She studies the ecology of coral reefs.
+ecommerce: Ecommerce has changed how people shop.
+economy = noun | The system of trade, industry and money in a country or region.
+economy: The economy grew by two per cent last year.
+ecosystem: Wolves play a key role in the forest ecosystem.
+ecphrasis: The poem is an ecphrasis of a Greek vase.
+ecstasy: The fans screamed in ecstasy when the band appeared.
+ecumenical: The ecumenical service brought together several churches.
+edict: The emperor issued an edict banning the religion.
+edition: This is the first edition of the novel.
+effervescent: She has an effervescent personality.
+efficacy: Trials proved the efficacy of the new vaccine.
+effulgent: An effulgent sunset filled the sky.
+egalitarian: They want a more egalitarian society.
+ekphrasis: Keats's ode is a famous ekphrasis of an ancient urn.
+elated = adjective | Extremely happy and excited.
+elated: She was elated when she got the job.
+electricity = noun | A form of energy carried by charged particles and used for light, heat and power.
+electricity: The storm cut off the town's electricity.
+electrolyte: Sports drinks replace electrolytes lost through sweat.
+electron: An electron carries a negative charge.
+elegiac = adjective | Sad and thoughtful, like a poem of mourning.
+elegiac: The film ends on an elegiac note.
+elegy: He wrote an elegy for his late father.
+element = noun | A substance, such as oxygen or gold, made of only one kind of atom.
+element: Gold is a chemical element.
+elicit: The question elicited a surprised laugh.
+elision: Saying "fish 'n' chips" is an example of elision.
+eloquence: The audience was moved by her eloquence.
+eloquent: He gave an eloquent speech at the wedding.
+elucidate: The teacher elucidated the poem's hidden meaning.
+emancipation: Lincoln's proclamation began the emancipation of enslaved people.
+embargo: The country imposed an embargo on oil imports.
+embellishment: The singer added an embellishment to the final note.
+embezzle: The treasurer embezzled money from the charity.
+embezzlement: The accountant was jailed for embezzlement.
+embrace: She embraced her son at the airport.
+embroidery: The tablecloth has beautiful embroidery.
+embryo: The embryo develops inside the egg.
+emerge: The sun emerged from behind the clouds.
+eminent = adjective | Famous and respected within a particular field.
+eminent: An eminent surgeon performed the operation.
+emissary: The king sent an emissary to negotiate peace.
+emoji: She replied with a laughing emoji.
+emolument: The director's emoluments rose sharply last year.
+emoticon: He ended the message with a smiley emoticon.
+empathy: Nurses need a great deal of empathy.
+empiricism: Empiricism holds that knowledge comes from experience.
+empiricism = noun | The idea that knowledge comes mainly from experience and observation.
+employer: Her employer gave her a week off.
+emulate: He hopes to emulate his father's success.
+emulation: The emulation lets you play old console games on a laptop.
+encapsulate = verb | To express the most important parts of something briefly.
+encapsulate: The photo encapsulates the joy of the moment.
+encapsulation: Encapsulation wraps the data in headers before sending it.
+encaustic: The encaustic glowed with layers of coloured wax.
+encode: The program encodes the video for streaming.
+encomium = noun | A speech or piece of writing that praises someone highly.
+encomium: The obituary was an encomium to a generous man.
+encrypt: Encrypt your files before sending them.
+encryption: End-to-end encryption keeps messages private.
+encumbrance: The heavy coat was an encumbrance on the long walk.
+endeavor = noun | A serious attempt to achieve something.
+endeavor: Climbing the mountain was a dangerous endeavor.
+endocrine: The thyroid is part of the endocrine system.
+endosymbiosis: Mitochondria probably began as bacteria through endosymbiosis.
+endothermic: Melting ice is an endothermic process.
+energy = noun | The capacity to do work, in forms such as heat, light or motion.
+energy: Solar panels turn sunlight into energy.
+engender = verb | To cause or give rise to a feeling or situation.
+engender: Her kindness engendered loyalty among her staff.
+engraving = noun | A design cut into metal, wood or stone, or a print made from it.
+engraving: The book is illustrated with old engravings.
+enhance = verb | To improve the quality or value of something.
+enhance: Good lighting can enhance a photograph.
+enigma: How the thief escaped remains an enigma.
+enigmatic: The Mona Lisa's enigmatic smile has puzzled viewers for centuries.
+enjambment: The poet uses enjambment to carry the sentence across the line break.
+enlightenment = noun | The 18th-century European movement that promoted reason, science and individual rights.
+enlightenment: Voltaire was a leading thinker of the Enlightenment.
+enmity: There was long-standing enmity between the two families.
+ennui = noun | A feeling of boredom and listlessness.
+ennui: The long, empty afternoons filled him with ennui.
+enormous = adjective | Very large in size or amount.
+enormous: An enormous whale swam beside the boat.
+ensemble = noun | A group of musicians, actors or dancers who perform together.
+ensemble: The jazz ensemble played every Friday night.
+entablature: The entablature rests on top of the columns.
+enthusiasm = noun | Strong excitement and interest in something.
+enthusiasm: The children showed great enthusiasm for the project.
+enthymeme = noun | An argument in which one of the premises is left unstated.
+enthymeme: "He's a politician, so he must be lying" is an enthymeme.
+entrechat: The dancer performed a flawless entrechat.
+# had a dictionary example, but an off headline or poor example
+disperse: The crowd dispersed after the concert.
+emendation = noun | A correction made to a text.
+emendation: The editor's emendations fixed the errors in the manuscript.
+emperor = noun | The ruler of an empire.
+emperor: Napoleon crowned himself emperor in 1804.
+# ─── ent – fre ───
+entrepreneur: The young entrepreneur started her first company at nineteen.
+entrepreneurial: His entrepreneurial spirit showed early, when he sold lemonade at age six.
+entropy = noun | A measure of disorder; in physics, the energy in a system that cannot be used for work.
+entropy: Without upkeep, the old house slid towards entropy.
+enumerate = verb | To name or list things one by one.
+enumerate: She enumerated the reasons for her decision.
+envoy: The president sent a special envoy to the peace talks.
+enzyme: Enzymes in saliva begin to break down food.
+ephemeral: Fame on social media is often ephemeral.
+epidemic: The flu epidemic closed schools across the region.
+epigenetics: Epigenetics studies how diet and stress can switch genes on and off.
+epigram: Oscar Wilde was famous for his witty epigrams.
+epigraph: The novel opens with an epigraph from the Bible.
+epigraphy: Epigraphy helped historians read the temple inscriptions.
+epilogue: In the epilogue we learn what happened to each character.
+epiphany = noun | A sudden, striking moment of insight or understanding.
+epiphany: He had an epiphany: he didn't want to be a lawyer at all.
+epistemic: The debate raised epistemic questions about how we can know anything for sure.
+epistolary: "Dracula" is an epistolary novel told through letters and diaries.
+epistrophe: "Of the people, by the people, for the people" ends with an epistrophe.
+epithet = noun | A descriptive word or phrase added to a name, such as "the Great" in "Alexander the Great".
+epithet: King Richard earned the epithet "the Lionheart".
+epitome: She is the epitome of elegance.
+epoch: The invention of printing marked a new epoch.
+epyllion: The poet wrote a short epyllion about Hero and Leander.
+equanimity: She accepted the bad news with equanimity.
+equilibrium = noun | A state of balance between opposing forces or influences.
+equilibrium: The seesaw rested in equilibrium.
+equinox = noun | One of the two days each year when day and night are about equal in length.
+equinox: The spring equinox falls around the twentieth of March.
+equitable = adjective | Fair and reasonable; treating everyone equally.
+equitable: We want an equitable division of the profits.
+equity = noun | The value of a company's shares, or of a property minus what is still owed on it.
+equity: They have built up a lot of equity in their house.
+era: The fall of the Berlin Wall marked the end of an era.
+eradicate = verb | To destroy something completely.
+eradicate: Vaccination eradicated smallpox.
+eristic: The debate was pure eristic, aimed at winning rather than finding the truth.
+erosion: Coastal erosion is eating away at the cliffs.
+erudite: The professor gave an erudite lecture on Greek poetry.
+eschatology: The course covers eschatology in several world religions.
+escheat: With no heirs, the estate passed to the state by escheat.
+escrow: The deposit is held in escrow until the sale completes.
+essay: Write a short essay on the causes of the war.
+essential: Water is essential for life.
+estimate: The builder gave us an estimate for the new roof.
+etching: The gallery displays Rembrandt's etchings.
+ethernet: Connect the computer to the router with an ethernet cable.
+ethnarch: The Romans appointed an ethnarch to govern the province.
+etude: She practised a Chopin etude for weeks.
+etymology: The etymology of "salary" goes back to the Latin word for salt.
+eukaryote: Animals, plants and fungi are all eukaryotes.
+euphemism: "Passed away" is a euphemism for "died".
+euphonious: The poem is full of euphonious words like "lullaby" and "willow".
+euphony: The euphony of the verse makes it a pleasure to read aloud.
+euphuism: The play mocks the euphuism of courtly speech.
+eutrophication: Fertilizer runoff causes eutrophication in lakes.
+evaporate: Puddles evaporate quickly in the sun.
+everlasting: They promised each other everlasting love.
+evolution = noun | The gradual development of living things over many generations through natural selection.
+evolution: Darwin's theory of evolution changed biology forever.
+exarch: The exarch governed Ravenna on behalf of the emperor.
+exasperate: His constant lateness exasperated his boss.
+excavate = verb | To dig carefully to uncover buried objects or remains.
+excavate: Archaeologists excavated a Viking ship.
+excoriate = verb | To criticize someone or something very severely.
+excoriate: The review excoriated the film's lazy writing.
+excursus: The book includes a long excursus on Roman coins.
+execrable: The food at the hotel was execrable.
+exegesis: The priest offered an exegesis of the parable.
+exegete: The exegete spent years interpreting a single chapter.
+exemplary: She received an award for her exemplary service.
+exemplify: These buildings exemplify the Art Deco style.
+exemplum: The preacher told an exemplum about a greedy merchant.
+exhibition = noun | A public display of works of art or other items.
+exhibition: The museum is holding an exhibition of Van Gogh's paintings.
+exoplanet: Astronomers have found thousands of exoplanets.
+exothermic = adjective | Describing a chemical reaction that gives off heat.
+exothermic: Burning wood is an exothermic reaction.
+expansionism: The empire's expansionism alarmed its neighbours.
+expectation: The results exceeded all our expectations.
+expedition = noun | A journey made by a group for a purpose such as exploration or research.
+expedition: The expedition reached the South Pole in January.
+experiment: We did an experiment to test how plants grow in the dark.
+explorer: The explorer mapped the river's source.
+expressionism: Expressionism uses distorted shapes and colours to show emotion.
+extirpate = verb | To destroy something completely; to root it out.
+extirpate: The government vowed to extirpate corruption.
+extol = verb | To praise something enthusiastically.
+extol: The brochure extols the island's beautiful beaches.
+extrapolate: From the survey, we can extrapolate trends for the whole country.
+extravagant = adjective | Spending far more money than is reasonable.
+extravagant: They threw an extravagant party with fireworks and a live band.
+exuberance: The puppy's exuberance made everyone laugh.
+fable = noun | A short story, often about animals, that teaches a moral lesson.
+fable: In the fable, the slow tortoise beats the hare.
+fabliau: The fabliau tells of a foolish husband tricked by his wife.
+fabulist: Aesop was a famous fabulist.
+facade: The building's facade is made of white marble.
+facilitate: The new software will facilitate communication between teams.
+factoring: The small firm used factoring to get paid sooner.
+faience: The museum displays blue Egyptian faience.
+failover: When the main server crashed, failover switched to the backup.
+fallacy: It's a fallacy that you lose most heat through your head.
+fallible: Even experts are fallible.
+falsetto: The singer hit the high note in falsetto.
+famine: The famine killed thousands of people.
+fantasy: She loves fantasy novels full of dragons and magic.
+fastidious: He is fastidious about keeping his desk tidy.
+fatuous: He made a fatuous remark about the weather.
+fauvism: Fauvism is known for its wild, bright colours.
+feckless: Her feckless brother never kept a job for long.
+fecund: The fecund valley produces fruit all year.
+federalism: Under federalism, states keep some of their own powers.
+felicitous = adjective | Well chosen and apt; pleasingly suited to the situation.
+felicitous: It was a felicitous choice of words.
+fermata: The singer held the note under the fermata.
+fermentation: Fermentation turns grape juice into wine.
+ferocious: A ferocious storm battered the coast.
+ferromagnetic: Iron is ferromagnetic, so it sticks to a magnet.
+fervent: She is a fervent supporter of animal rights.
+festival: The town holds a music festival every summer.
+fetter: The prisoner's fetters were removed.
+feudalism: Under feudalism, peasants worked the lord's land.
+fiasco: The party was a fiasco: the food burned and nobody came.
+fiat = noun | An official order given by someone in authority.
+fiat: The new rules were imposed by fiat, without any debate.
+fickle: Fans can be fickle and quickly turn against a team.
+fiduciary = adjective | Involving trust, especially a duty to manage money or property for someone else.
+fiduciary: Trustees have a fiduciary duty to act in the beneficiaries' interests.
+filename: Give the file a clear filename.
+filigree: The silver brooch has delicate filigree.
+filmmaker: The filmmaker spent two years in the jungle.
+finale: The fireworks were the finale of the festival.
+firewall = noun | Software or hardware that blocks unauthorized access to a computer or network.
+firewall: The firewall blocked the suspicious connection.
+firmware: Update the router's firmware to fix the security flaw.
+fiscal: The government announced new fiscal measures to cut the deficit.
+fission: Nuclear power stations generate energy by fission.
+flagrant: It was a flagrant breach of the rules.
+flamenco: We watched a flamenco show in Seville.
+flashback: The film tells his childhood in a series of flashbacks.
+flaw = noun | A fault or weakness that makes something imperfect.
+flaw: There is a serious flaw in your argument.
+flippant: His flippant answer annoyed the teacher.
+florilegium = noun | A collection of selected passages from writings; an anthology.
+florilegium: The monk compiled a florilegium of wise sayings.
+flummox: The last question flummoxed every student.
+flute = noun | A woodwind instrument played by blowing across a hole near one end.
+flute: She plays the flute in the school band.
+foil: Watson is a foil to the brilliant Sherlock Holmes.
+folklore: In local folklore, the lake is home to a monster.
+foreshadow: Dark clouds in the first scene foreshadow the tragedy.
+foreshortening: The painter used foreshortening to make the arm reach out of the canvas.
+forlorn: A forlorn puppy waited at the gate.
+formulate: The team formulated a plan to cut costs.
+fort: Soldiers built a fort on the hill.
+fortissimo: The orchestra played the final chord fortissimo.
+fortitude: She showed great fortitude during her long illness.
+fortress: The fortress withstood a siege of six months.
+fortuitous: Their meeting was entirely fortuitous.
+fossil: We found a fossil of a shell on the beach.
+foxtrot: They danced a foxtrot at their wedding.
+fractious: The fractious children argued all the way home.
+framework = noun | A basic structure of ideas that supports a theory, plan or system.
+framework: The report provides a framework for future research.
+franchisee: The franchisee runs three burger restaurants.
+franchisor: The franchisor sets the menu for every branch.
+frantic = adjective | Wild with fear, worry or hurry.
+frantic: There was a frantic search for the missing child.
+freelance: She works as a freelance photographer.
+freeware: The editor is freeware, so you can download it for nothing.
+# had a dictionary example, but an off headline or poor example
+equation = noun | A mathematical statement that two expressions are equal.
+equation: Solve the equation for x.
+exaggerate: He exaggerated how big the fish was.
+exhibit = verb | To show works of art publicly in a gallery or museum.
+exhibit: The gallery will exhibit her photographs next month.
+exhilarating = adjective | Making you feel very happy, excited and full of energy.
+exhilarating: The roller coaster ride was exhilarating.
+exonerate = verb | To officially clear someone of blame or guilt.
+exonerate: New evidence exonerated the prisoner.
+expense = noun | Money spent on something; a cost.
+expense: The trip was worth the expense.
+fiber = noun | A thin glass strand that carries data as pulses of light.
+fiber: The town now has fiber broadband.
+fluent = adjective | Able to speak or write a language easily and accurately.
+fluent: She is fluent in three languages.
+# ─── fre – imm ───
+fresco = noun | A painting made on fresh, wet plaster on a wall or ceiling.
+fresco: Michelangelo painted the famous fresco on the chapel ceiling.
+friction: Friction between the tyres and the road helps the car stop.
+frieze = noun | A long band of carved or painted decoration along the top of a wall.
+frieze: A marble frieze of horsemen runs around the temple.
+frivolous: Don't waste money on frivolous things.
+frontier: Settlers moved west to the frontier.
+frottage: The children made frottage rubbings of leaves and coins.
+froward: The froward child refused every instruction.
+frugal: Thanks to their frugal habits, they saved enough for a house.
+fugato: A short fugato breaks out in the middle of the movement.
+fugue: Bach wrote some of the greatest fugues ever composed.
+fulsome = adjective | Excessively flattering or effusive.
+fulsome: He gave a fulsome tribute to his boss.
+fund = noun | A sum of money saved or collected for a particular purpose.
+fund: They set up a fund to repair the church roof.
+fungible: Money is fungible: one dollar is as good as any other.
+fungus: A fungus was growing on the damp wall.
+fusion = noun | The joining of atomic nuclei to form a heavier nucleus, which releases energy.
+fusion: The Sun produces its energy through nuclear fusion.
+fustian = noun | Pompous, inflated speech or writing.
+fustian: The speech was mere fustian, full of big words and little sense.
+futile: It was futile to argue with him.
+gadget = noun | A small, clever mechanical or electronic device.
+gadget: His kitchen is full of the latest gadgets.
+gaffe: The minister made an embarrassing gaffe on live television.
+gainsay: Nobody can gainsay her talent.
+galaxy = noun | A huge system of millions or billions of stars, held together by gravity.
+galaxy: The Andromeda galaxy is our nearest large neighbour.
+gallant: The gallant firefighters saved the children.
+galleon: The Spanish galleon was loaded with silver.
+gallery: We spent the afternoon at the art gallery.
+gamer: The new console is popular with gamers.
+gamification: Gamification turns chores into a game with points and badges.
+garrison = noun | A group of soldiers stationed in a town or fort to defend it.
+garrison: The garrison held the fort for three months.
+garrulous: The garrulous taxi driver talked the whole way.
+gauche: He felt gauche and awkward at the formal dinner.
+gazump: They were gazumped when another buyer offered more.
+gene: A single gene can affect eye colour.
+generalize: It is unfair to generalize about a whole country from one visit.
+generation: Three generations of the family live in the house.
+genetics = noun | The study of genes and how characteristics are passed from parents to offspring.
+genetics: Genetics explains why children often look like their parents.
+genome: Scientists have mapped the human genome.
+genotype: Two plants with the same genotype can look different in different soils.
+genuine = adjective | Truly what it is said to be; real, not fake.
+genuine: The bag is made of genuine leather.
+geofence: The app sends an alert when the dog leaves the geofence around the garden.
+geolocation: The app uses geolocation to find restaurants near you.
+geology: She studied geology because she loved collecting rocks.
+georgic: Virgil's georgic gives advice on farming and keeping bees.
+geotag: The phone geotags every photo you take.
+germ = noun | A tiny living thing, such as a bacterium, that can cause disease.
+germ: Wash your hands to stop germs spreading.
+germinate: The beans germinated after three days.
+gerontocracy: Critics called the party a gerontocracy run by men in their eighties.
+gestation: An elephant's gestation lasts almost two years.
+ghazal: She recited a ghazal about lost love.
+gigabit = noun | A unit of data equal to one billion bits.
+gigabit: The office has a gigabit internet connection.
+gigabyte = noun | A unit of data equal to about one billion bytes.
+gigabyte: The film is about two gigabytes.
+gigahertz = noun | A unit of frequency equal to one billion cycles per second.
+gigahertz: The processor runs at three gigahertz.
+gilding: The gilding on the picture frame had begun to flake.
+gladiator: The gladiator fought a lion in the arena.
+glib: He gave a glib answer that avoided the question.
+glissando: The harpist swept her hand across the strings in a glissando.
+glossary: Look up difficult terms in the glossary.
+gluon: Gluons hold quarks together inside protons.
+gormless: He stood there with a gormless look on his face.
+gothic = adjective | In literature, a style of fiction with gloomy settings, mystery and horror.
+gothic: "Frankenstein" is a classic gothic novel.
+gouache: She painted the poster in bright gouache.
+grammar: Good grammar makes your writing easier to read.
+grandiloquent: The mayor's grandiloquent speech promised a golden age.
+grandiose: He had grandiose plans to build a theme park.
+grandiosity: The grandiosity of the palace was meant to impress visitors.
+graph = noun | A diagram showing how two or more sets of numbers relate to each other.
+graph: The graph shows sales rising every month.
+gratuitous = adjective | Done without good reason; unnecessary.
+gratuitous: Critics complained about the film's gratuitous violence.
+gravity: Gravity keeps the Moon in orbit around the Earth.
+gregarious: Dolphins are gregarious animals that live in groups.
+grievance = noun | A complaint about something believed to be unfair.
+grievance: Workers met to discuss their grievances about pay.
+grisaille: The artist painted the study in grisaille, using only shades of grey.
+grotesquerie: The story is full of Southern grotesquerie.
+grudge = noun | A lasting feeling of resentment against someone for a past wrong.
+grudge: She held a grudge against him for years.
+guerrilla: Guerrillas attacked the army supply lines.
+guild: The weavers' guild set prices for cloth.
+guile: The fox used guile to steal the chickens.
+guitar: He learned to play the guitar at fourteen.
+guitarist: The guitarist played a long solo.
+hackathon: The team built the app during a weekend hackathon.
+hacker: A hacker broke into the company's database.
+hackneyed = adjective | Used so often that it has become dull and unoriginal.
+hackneyed: The film is full of hackneyed lines.
+hadron: The Large Hadron Collider smashes particles together.
+haggard = adjective | Looking exhausted and unwell, especially from worry or lack of sleep.
+haggard: After the night shift she looked haggard.
+hagiographer: The hagiographer described the saint's many miracles.
+hagiography: The biography is pure hagiography, ignoring all his faults.
+hamartia: Othello's jealousy is his hamartia.
+hapless: The hapless tourist lost his wallet and his passport.
+haploid = adjective | Having a single set of chromosomes, as egg and sperm cells do.
+haploid: Egg and sperm cells are haploid.
+harbinger: The first swallows are a harbinger of summer.
+hardcover: The hardcover edition costs twice as much as the paperback.
+hardware: You may need new hardware to run the latest games.
+harmonica: He played a blues tune on his harmonica.
+harmony: The choir sang in perfect harmony.
+harp: The harp's gentle notes filled the hall.
+harpist: The harpist played at their wedding.
+hashtag = noun | A word or phrase after a # symbol, used to group posts on social media.
+hashtag: The hashtag was trending within an hour.
+haughty: The haughty waiter looked down on customers.
+hazardous: The company must dispose of hazardous waste safely.
+headline = noun | The title printed in large letters above a newspaper story.
+headline: The headline read "Man Bites Dog".
+headphones: She put on her headphones and closed her eyes.
+hedge: Gold is often bought as a hedge against inflation.
+hegemon: Rome became the hegemon of the Mediterranean.
+hegemony: The country seeks regional hegemony.
+helot: Sparta depended on the labour of its helots.
+hemiola: The hemiola makes the dance seem to stumble before the cadence.
+hemoglobin: Hemoglobin carries oxygen in the blood.
+hendiadys: "Nice and warm" is a hendiadys meaning "pleasantly warm".
+heptarchy: Anglo-Saxon England is sometimes called a heptarchy of seven kingdoms.
+herbivore: The cow is a herbivore that eats only grass.
+heredity: Heredity plays a part in many diseases.
+heritage = noun | The history, traditions and buildings that a country or group has passed down.
+heritage: The old town is part of our national heritage.
+hermeneutic: The scholar took a hermeneutic approach to the ancient text.
+hermeneutics: Hermeneutics asks how we should interpret texts.
+hero: The hero of the story is a young farm boy.
+heroic = adjective | Very brave, like a hero.
+heroic: The lifeguard made a heroic rescue.
+heroine: The heroine of the novel is a fearless pilot.
+heteroglossia: The novel's heteroglossia mixes slang, legal jargon and poetry.
+heterozygous: A heterozygous plant carries two different versions of the gene.
+hetman: The Cossack hetman led his army against the invaders.
+heuristic: The program uses a heuristic approach to find a good route quickly.
+hexadecimal: The colour white is FFFFFF in hexadecimal.
+hibernate: Bears hibernate through the winter.
+hierarchy: She rose quickly through the company hierarchy.
+hieroglyph = noun | A picture or symbol representing a word or sound, as in ancient Egyptian writing.
+hieroglyph: The tomb walls are covered in hieroglyphs.
+highlight: The report highlights the need for more teachers.
+hirsute: The hirsute actor had to shave for the role.
+historicism: Historicism explains ideas by the times in which they arose.
+historiography: Her book is a study of Victorian historiography.
+histrionic = adjective | Overly dramatic and emotional, to get attention.
+histrionic: Her histrionic sobbing fooled nobody.
+hologram: A hologram of the singer appeared on stage.
+homeostasis: Sweating helps the body maintain homeostasis.
+homepage: Click the logo to return to the homepage.
+homeric: The battle was of Homeric proportions.
+homiletics: The minister studied homiletics at college.
+homozygous: A homozygous pea plant has two identical alleles.
+hormone: Adrenaline is a hormone released when you are afraid.
+hortatory = adjective | Strongly urging or encouraging someone to do something.
+hortatory: The coach gave a hortatory speech before the final.
+hotspot = noun | A place where a wireless internet connection is available.
+hotspot: The café is a free wifi hotspot.
+hubris: The general's hubris led to a crushing defeat.
+hudibrastic: The poet mocked the politicians in hudibrastic verse.
+hurricane: The hurricane destroyed hundreds of homes.
+hybrid: A mule is a hybrid of a horse and a donkey.
+hydraulic = adjective | Operated by the pressure of a liquid moving through pipes.
+hydraulic: The truck uses a hydraulic lift.
+hydrogen: Water is made of hydrogen and oxygen.
+hydrolysis: Hydrolysis breaks down proteins into amino acids.
+hydrophilic: Hydrophilic materials soak up water easily.
+hydrophobic: The jacket has a hydrophobic coating that sheds rain.
+hypallage: "A sleepless night" is a hypallage: the person, not the night, is sleepless.
+hyperbole: Saying "I've told you a million times" is hyperbole.
+hyperbolic = adjective | Greatly exaggerated.
+hyperbolic: The newspaper's hyperbolic headline caused panic.
+hypertext: Websites are built from hypertext linked to other pages.
+hypocrite: He is a hypocrite who preaches honesty but cheats on his taxes.
+hypostasis = noun | The underlying reality or essence of something.
+hypostasis: The philosopher asked whether the soul is a separate hypostasis.
+hypotaxis: Academic prose relies on hypotaxis, with many subordinate clauses.
+hypothecate: The government hypothecated the new tax to fund hospitals.
+hypothermia: The climbers were treated for hypothermia.
+hypothesis: The experiment was designed to test her hypothesis.
+iamb: "Today" is an iamb: a light beat then a strong one.
+icon = noun | A small picture on a screen that represents a program, file or command.
+icon: Tap the camera icon to take a photo.
+iconoclast: The young architect was an iconoclast who rejected every tradition.
+idempotent: Pressing the save button is idempotent: doing it twice changes nothing.
+identify: Can you identify the man in the photograph?
+idiographic: The idiographic method studies each person as a unique case.
+idiosyncrasy: Wearing odd socks is one of his idiosyncrasies.
+idle = adjective | Not working or active; doing nothing.
+idle: The machines stood idle during the strike.
+idyll: The poem is a pastoral idyll about shepherds.
+ignite: A spark ignited the dry grass.
+ignominious: The champion suffered an ignominious defeat.
+illuminate: Lanterns illuminated the garden.
+illustrate = verb | To explain or make something clear by using examples or pictures.
+illustrate: Let me illustrate the point with a story.
+illustration = noun | A picture or drawing in a book or magazine.
+illustration: The book has beautiful illustrations of birds.
+imagery: The poem's imagery of the sea is unforgettable.
+imagism: Ezra Pound helped found imagism.
+imminent: The forecast warned of an imminent storm.
+# had a dictionary example, but an off headline or poor example
+gesture: She made a gesture for him to sit down.
+hamper = verb | To slow down or get in the way of something.
+hamper: Heavy snow hampered the rescue effort.
+# ─── imm – lap ───
+immunity = noun | The body's ability to resist a particular infection or disease.
+immunity: Vaccines help build immunity to measles.
+impartial: The referee must stay impartial.
+impartiality: Judges are expected to show complete impartiality.
+impasse = noun | A situation in which no progress is possible, especially in a disagreement.
+impasse: Talks reached an impasse over pay.
+impasto = noun | Paint laid on so thickly that the brush marks show.
+impasto: Van Gogh's thick impasto makes his skies seem to swirl.
+impatient: The children grew impatient waiting for lunch.
+impecunious: The impecunious student lived on noodles.
+imperial: The imperial palace stands at the heart of the city.
+imperialism: The book traces the history of British imperialism in India.
+imperious: She dismissed the waiter with an imperious wave.
+impetuous: In an impetuous moment, he quit his job.
+implacable: The general faced an implacable enemy.
+implication: The implication of the report is that the plan will fail.
+implicit: There was an implicit threat in his words.
+imply: Are you implying that I lied?
+import: Coffee is one of the country's biggest imports.
+importune = verb | To ask someone persistently and annoyingly for something.
+importune: Beggars importuned the tourists for coins.
+imprecation: He muttered imprecations under his breath.
+impressionism: Monet is the most famous painter of impressionism.
+impressionist: The impressionist captured the changing light on the river.
+impulse = noun | A sudden strong urge to do something.
+impulse: On impulse, she booked a flight to Rome.
+impulsive = adjective | Acting suddenly without thinking carefully first.
+impulsive: His impulsive spending left him broke.
+incentive = noun | Something that encourages a person to do something.
+incentive: The bonus is an incentive to work harder.
+inchoate = adjective | Only just begun and not yet fully formed.
+inchoate: Her ideas for the novel were still inchoate.
+incongruous: The modern glass tower looks incongruous among the old houses.
+incubate: The hen incubated her eggs for three weeks.
+inculcate: Parents try to inculcate good manners in their children.
+incumbent = noun | The person who currently holds an official position.
+incumbent: The incumbent won a second term as mayor.
+incursion: Border guards repelled the incursion.
+indefatigable: The indefatigable volunteers worked through the night.
+indemnify: The contract indemnifies the builder against any claims.
+indemnity: The insurance policy provides indemnity against fire damage.
+indenture: He served a seven-year indenture as an apprentice.
+independence: The country gained independence in 1960.
+indeterminate: The patient's condition is indeterminate.
+index: Array indexes in most programming languages start at zero.
+indignation: She expressed her indignation at the unfair decision.
+indolence: His indolence cost him the job.
+indomitable: Her indomitable spirit carried her through the illness.
+induction = noun | Reasoning from particular examples to a general rule.
+induction: Seeing that every swan she had met was white, she concluded by induction that all swans were white.
+industrialization: Industrialization drew millions of people into the cities.
+ineffable: The view from the summit filled him with ineffable joy.
+ineluctable: Change is an ineluctable part of life.
+inertia: Inertia keeps a moving object moving.
+inexorable: The inexorable rise of sea levels threatens the coast.
+infantry: The infantry advanced behind the tanks.
+infer: From her smile, I inferred that she had passed.
+inference: The obvious inference is that he was never there.
+inflation: Inflation pushed up the price of food.
+inflexible: The rules are too inflexible to deal with special cases.
+infographic: The infographic shows how the city's population has grown.
+infrared: Night-vision cameras detect infrared light.
+infrastructure: The government is investing in roads, railways and other infrastructure.
+infuse: She infused the team with fresh energy.
+ingenuous: Her ingenuous questions made the audience smile.
+inherent: There are risks inherent in any surgery.
+inheritance = noun | In programming, the way one class takes on the properties and behaviour of another.
+inheritance: Through inheritance, the Dog class gets the Animal class's methods.
+inimical: Too much sugar is inimical to good health.
+inimitable: She told the story in her own inimitable style.
+inlay = noun | A design made by setting pieces of one material into the surface of another.
+inlay: The table has a mother-of-pearl inlay.
+innate: Children have an innate ability to learn language.
+innovation: The company is known for its innovation in design.
+inquisition: The Spanish Inquisition persecuted people for their beliefs.
+inquisitive: The inquisitive child asked endless questions.
+insalubrious: They lived in an insalubrious part of town near the factory.
+insider: According to an insider, the company will be sold.
+insight = noun | A clear, deep understanding of a complicated problem or situation.
+insight: The book gives real insight into the life of a nurse.
+insolent: The insolent boy laughed at the teacher.
+inspire = verb | To fill someone with the urge or ability to do something, especially something creative.
+inspire: Her grandmother inspired her to become a doctor.
+installation: The gallery's new installation fills an entire room with light.
+instantiate: The program instantiates a new object for each user.
+insuperable: The team faced insuperable odds.
+insurrection: The insurrection was crushed by the army.
+intaglio: The ring has an intaglio of a lion carved into the stone.
+integral: Music is an integral part of the festival.
+integrate = verb | To combine two or more things so that they work together as a whole.
+integrate: The app integrates with your calendar.
+integrity: She is a woman of great integrity.
+intermediary: The lawyer acted as an intermediary between the two families.
+intermission: We bought ice cream during the intermission.
+internet: She looked up the answer on the internet.
+interoperability: Interoperability lets different phones send each other messages.
+interoperable: The two systems are fully interoperable.
+interpolate = verb | To estimate a value that lies between two known values.
+interpolate: We can interpolate the missing temperature from the readings on either side.
+interpretation: The court's interpretation of the law surprised many.
+intractable: The city faces intractable traffic problems.
+intrepid: The intrepid explorers crossed the desert.
+intrigue = verb | To arouse someone's curiosity or interest.
+intrigue: The mysterious letter intrigued her.
+intuition: My intuition told me something was wrong.
+invaluable: Your advice has been invaluable.
+invasion: The invasion began at dawn.
+invective: The speech was a torrent of invective against the government.
+invertebrate: Worms and jellyfish are invertebrates.
+invest: She invested her savings in a small business.
+investment: Buying the house was a good investment.
+investor: Investors were worried about the company's debts.
+invidious: It is invidious to compare the two sisters.
+invocation: The poem begins with an invocation to the Muse.
+invoice: Please pay the invoice within thirty days.
+ion: Salt dissolves into sodium and chloride ions.
+irascible: The irascible chef shouted at his staff.
+irate: Irate passengers demanded a refund.
+ironic: It's ironic that the fire station burned down.
+irony: The irony is that he was the one who warned us.
+irredentism: Irredentism has fuelled many border wars.
+isobar = noun | A line on a weather map joining places with the same air pressure.
+isobar: Closely packed isobars on the map mean strong winds.
+isomer = noun | One of two or more compounds with the same atoms arranged differently.
+isomer: Glucose and fructose are isomers.
+isomorphic: The two networks are isomorphic, with the same shape of connections.
+isotope: Carbon-14 is a radioactive isotope used to date fossils.
+isotropic: Glass is isotropic, behaving the same in every direction.
+iteration: Each iteration of the loop adds one to the counter.
+jaded = adjective | Tired and bored, especially after having too much of something.
+jaded: Even jaded critics loved the new show.
+janissary: The janissaries were the sultan's elite troops.
+jazz: They listened to jazz in a small club.
+jejune: His jejune remarks showed how little he knew.
+jeremiad: The article is a long jeremiad about modern manners.
+jongleur: A jongleur entertained the court with songs and juggling.
+journal = noun | A magazine that publishes academic articles in a particular field.
+journal: Her research was published in a medical journal.
+jovial: The jovial innkeeper welcomed us warmly.
+joystick: He steered the plane with a joystick.
+jubilant: Jubilant fans poured onto the pitch.
+judicious: A judicious use of spices makes the dish.
+juggernaut: The company has become a retail juggernaut.
+junta = noun | A military group that rules a country after taking power by force.
+junta: The junta suspended the constitution.
+juvenilia: The collection includes the poet's juvenilia.
+juxtapose: The exhibition juxtaposes old and new photographs.
+juxtaposition: The juxtaposition of wealth and poverty in the city is striking.
+karyotype: The karyotype showed an extra chromosome.
+kenning: "Whale-road" is a kenning for the sea.
+kernel: The kernel controls the computer's memory and processes.
+kerning: Good kerning makes a logo look balanced.
+keyboard = noun | A set of keys used to type into a computer.
+keyboard: The keyboard is missing the letter Q.
+keylogger: A keylogger secretly recorded his passwords.
+keystroke: The program records every keystroke.
+keyword = noun | A word typed into a search engine to find information.
+keyword: Choose the right keywords to find what you need.
+kickback: The official was arrested for taking kickbacks.
+kiln: The pots were fired in a kiln.
+kilobyte = noun | A unit of data equal to about one thousand bytes.
+kilobyte: The text file is only a few kilobytes.
+kinetic: A moving car has kinetic energy.
+kingdom: The kingdom was divided between the king's three sons.
+knight = noun | A man given a high rank by a monarch; in the Middle Ages, a soldier who fought on horseback.
+knight: The knight rode out to defend the castle.
+labor: The workers were paid for their labor.
+laboratory: The samples were sent to a laboratory for testing.
+lachrymose: The lachrymose film left the audience in tears.
+laconic: His laconic reply was simply "No."
+lacquer: The box is finished with red lacquer.
+lacuna = noun | A gap or missing part, especially in a text or an argument.
+lacuna: There is a lacuna in the manuscript where pages were torn out.
+lament: The nation lamented the death of its king.
+lampoon: The magazine published a lampoon of the president.
+landscape = noun | A painting or view of an area of countryside.
+landscape: She painted a landscape of rolling hills.
+languor: The heat filled the afternoon with languor.
+laptop: He works on his laptop in the café.
+# had a dictionary example, but an off headline or poor example
+inclined = adjective | Tending or wanting to do something.
+inclined: I'm inclined to agree with you.
+insect = noun | A small animal with six legs and a body in three parts, such as an ant or bee.
+insect: Bees are insects that make honey.
+install = verb | To put software or equipment in place so that it is ready to use.
+install: Install the update before Friday.
+# ─── lar – mod ───
+largo: The slow largo is the heart of the symphony.
+larva = noun | The young, wingless form of an insect after it hatches, such as a caterpillar.
+larva: The larva will turn into a beetle.
+lassitude: The heat brought on a feeling of lassitude.
+latency: Low latency matters for online games.
+latifundia: The country's farmland was split into vast latifundia owned by a few families.
+latitude = noun | The distance of a place north or south of the equator, measured in degrees.
+latitude: London lies at a latitude of about 51 degrees north.
+launch: The company will launch its new phone in May.
+lava: Lava flowed down the side of the volcano.
+lease: They signed a two-year lease on the flat.
+legacy = noun | Something handed down from the past, such as ideas, buildings or problems.
+legacy: The Romans left a legacy of roads and laws.
+legato = adjective | Played smoothly, with no breaks between the notes.
+legato: Play the melody legato, letting each note flow into the next.
+legend = noun | A traditional story about the past, which may or may not be true.
+legend: The legend of King Arthur has been told for centuries.
+legion: The Roman legion marched north.
+legionary: A legionary carried his armour, weapons and food.
+leitmotif: Each character in the opera has a leitmotif.
+leitmotiv: The horn call is the hero's leitmotiv.
+lepton: The electron is the best-known lepton.
+lethargic: The heat made everyone lethargic.
+lethargy: A poor diet can cause lethargy.
+levee: The levee broke and the river flooded the town.
+lexicographer: The lexicographer added five hundred new words to the dictionary.
+lexicography: Samuel Johnson's dictionary was a landmark in lexicography.
+lexicon: "Selfie" has entered the English lexicon.
+liability: The company has liabilities of ten million dollars.
+liberty = noun | The freedom to live and act as you choose.
+liberty: The prisoners were given their liberty.
+librarian: The librarian helped me find the book.
+libretto: Da Ponte wrote the libretto for Mozart's opera.
+liege: The knight knelt before his liege.
+lien: The bank has a lien on the house until the loan is repaid.
+limerick: He wrote a funny limerick about a cat from Peru.
+linger: The smell of smoke lingered in the room.
+linguistics: She studied linguistics at university.
+lipid: Fats and oils are lipids.
+liquidate: The company was liquidated to pay its debts.
+listless: The heat left the dog listless.
+litany: The meeting heard a litany of complaints.
+literacy: Adult literacy classes are held every evening.
+lithograph = noun | A print made by lithography.
+lithograph: The gallery sells signed lithographs.
+lithography: Many posters of the 1890s were printed by lithography.
+litotes: "Not bad at all" is a litotes meaning "very good".
+livestream: The band will livestream the concert on Saturday.
+lofty: The palace has lofty ceilings.
+logarithm: The logarithm of 100 to base 10 is 2.
+logic: Your logic is flawed.
+logistics = noun | The detailed organization of moving goods, people or supplies.
+logistics: The logistics of feeding ten thousand runners are complex.
+logo: The company's logo is a green leaf.
+logomachy: The debate turned into a logomachy over the word "fair".
+logorrhea: His speech suffered from logorrhea, going on for two hours.
+longbow: English archers were famous for the longbow.
+longing = noun | A strong, lasting desire for something.
+longing: She felt a deep longing for home.
+longitude: Greenwich marks zero degrees longitude.
+longship: The Vikings crossed the sea in longships.
+loquacious: The loquacious guide never stopped talking.
+loyal: The dog stayed loyal to its owner.
+lubricious: The road was lubricious with ice.
+lucid: She gave a lucid account of what happened.
+lucidity = noun | Clearness of thought or expression.
+lucidity: The lucidity of her writing makes difficult ideas easy.
+lucrative: Selling software proved very lucrative.
+luminescence: Some mushrooms give off a faint luminescence.
+luminous: The clock has luminous hands.
+lurk: A crocodile lurked beneath the water.
+lyric: The song's lyric is about first love.
+lyrical: She wrote a lyrical description of the countryside.
+lyricist: The lyricist wrote the words and her partner wrote the music.
+lyrics: I can never remember the lyrics.
+lysosome: Lysosomes break down waste inside the cell.
+macro: She recorded a macro to format the spreadsheet automatically.
+macroeconomics: Macroeconomics looks at unemployment and inflation across a whole country.
+madrigal: The choir sang an Elizabethan madrigal.
+maestro: The maestro raised his baton.
+maieutic: The teacher used a maieutic method, drawing answers out through questions.
+mainframe: The bank still runs its accounts on a mainframe.
+maintain = verb | To state firmly that something is true.
+maintain: He maintains that he is innocent.
+majestic: The majestic mountains rose above the lake.
+maladroit: His maladroit handling of the crisis made it worse.
+malaise: An economic malaise settled over the country.
+malapropism: Saying "a pineapple of politeness" is a malapropism.
+malevolent: The villain gave a malevolent grin.
+malfeasance: The mayor was charged with malfeasance.
+malign: The newspaper maligned him unfairly.
+malleable: Gold is soft and malleable.
+malversation: The official was accused of malversation of public funds.
+malware: The malware stole passwords from infected computers.
+mammal: Whales are mammals, not fish.
+manager: The manager apologized for the delay.
+mandate = noun | The authority to carry out a policy, given by voters in an election.
+mandate: The landslide win gave the government a strong mandate.
+mannerism: Mannerism followed the High Renaissance, with its stretched figures.
+manufacture: The factory specializes in the manufacture of bicycles.
+manuscript: She sent her manuscript to a publisher.
+maquette: The sculptor made a small clay maquette first.
+margrave: The margrave guarded the empire's eastern border.
+marionette: The marionette danced on its strings.
+marquetry: The cabinet is decorated with fine marquetry.
+martial: He has studied martial arts for ten years.
+mass = noun | The amount of matter in an object.
+mass: An object's mass is the same on Earth and on the Moon.
+masterpiece: The painting is considered his masterpiece.
+matriarchy: The elephant herd is a matriarchy led by the oldest female.
+matrix: The display uses a matrix of tiny LEDs.
+matter = noun | Physical substance that occupies space and has mass.
+matter: Everything around us is made of matter.
+maudlin: After a few drinks he became maudlin about his childhood.
+mawkish = adjective | Sentimental in an exaggerated or sickly way.
+mawkish: The film's mawkish ending made me cringe.
+maxim: Her favourite maxim is "Waste not, want not."
+meager = adjective | Lacking in quantity or quality; scant.
+meager: They lived on a meager income.
+mediate: A neutral judge was asked to mediate the dispute.
+mediation: The strike ended after weeks of mediation.
+medieval: The town still has its medieval walls.
+mediocre = adjective | Of only average quality; not very good.
+mediocre: The food was mediocre and overpriced.
+medley = noun | A piece of music made up of parts of several songs.
+medley: The band played a medley of their greatest hits.
+megabyte = noun | A unit of data equal to about one million bytes.
+megabyte: The photo is about three megabytes.
+megalith: Stonehenge is built from huge megaliths.
+meiosis: Calling a hurricane "a bit of wind" is meiosis.
+melancholy = noun | A deep, lasting sadness.
+melancholy: A sense of melancholy hung over the empty house.
+melisma: The singer stretched the word across a long melisma.
+mellifluous: She has a mellifluous voice.
+melodrama: The film is a Victorian melodrama full of villains and heroines.
+melody: She hummed a simple melody.
+membrane: A thin membrane surrounds each cell.
+menace: Speeding drivers are a menace to everyone.
+mendacious: The report was full of mendacious claims.
+mendacity: The scandal exposed the minister's mendacity.
+menhir: A lone menhir stands in the middle of the field.
+mercantile: Venice grew rich as a mercantile power.
+mercantilism: Mercantilism encouraged exports and discouraged imports.
+mercenary: The king hired mercenaries to fight his war.
+meretricious: The film was praised by some but dismissed by others as meretricious.
+merger: The merger created the country's largest bank.
+merit: The idea has some merit.
+meritocracy: In a meritocracy, people advance through ability, not connections.
+mesosphere: Most meteors burn up in the mesosphere.
+metabolism: Exercise can speed up your metabolism.
+metafiction: In this metafiction, the narrator argues with the author.
+metamorphosis = noun | The change in form of some animals as they grow, as from caterpillar to butterfly.
+metamorphosis: The caterpillar's metamorphosis into a butterfly takes two weeks.
+metaphor: "Time is a thief" is a metaphor.
+metaphysical = adjective | Relating to the 17th-century poets, such as John Donne, known for clever, complex images.
+metaphysical: Donne is the best known of the metaphysical poets.
+metaverse: The company is building shops in the metaverse.
+meteor: We saw a meteor streak across the sky.
+meteorology: Meteorology helps us predict the weather.
+meter: The poem is written in a regular meter.
+method = noun | A particular way of doing something, especially a planned one.
+method: This is the quickest method of learning new words.
+meticulous: She keeps meticulous records of her spending.
+metonymy: Saying "the crown" for the monarch is an example of metonymy.
+mettle: The final match tested the team's mettle.
+mezzotint: The portrait is a fine eighteenth-century mezzotint.
+microbe: Some microbes in the soil help plants grow.
+microchip: The vet put a microchip in the puppy.
+microcontroller: A tiny microcontroller runs the washing machine.
+microeconomics: Microeconomics studies how households and firms make choices.
+microkernel: A microkernel keeps only the most basic functions in the core of the system.
+microphone: Speak into the microphone.
+microprocessor: The microprocessor is the brain of the computer.
+microscope: We looked at pond water under a microscope.
+microtransaction: The free game makes money through microtransactions.
+middleware: Middleware connects the app to the database.
+migration: The migration of workers changed the city.
+militia: The village militia guarded the bridge.
+millisecond: The race was won by a few milliseconds.
+mimesis: Aristotle saw tragedy as a form of mimesis.
+mimic: Parrots can mimic human speech.
+mineral: Calcium is a mineral that keeps bones strong.
+minimalism: The apartment is decorated in a style of strict minimalism.
+minuet: The orchestra played a stately minuet.
+mirth: The joke caused great mirth.
+misanthrope: The old misanthrope refused to speak to anyone.
+miscellany: The drawer held a miscellany of keys, string and coins.
+miserly: The miserly old man never gave anyone a gift.
+misprision: The guard was charged with misprision for ignoring the theft.
+mitigate: Planting trees can help mitigate flooding.
+mitigation: The plan includes mitigation measures to protect wildlife.
+mitochondria: Mitochondria produce energy for the cell.
+mitosis: The cell divides into two by mitosis.
+mixture: Stir the mixture until it is smooth.
+moat: A moat surrounds the castle.
+modality = noun | A particular mode or form in which something exists or is experienced.
+modality: Vision and hearing are different sensory modalities.
+# had a dictionary example, but an off headline or poor example
+magnet = noun | A piece of iron or other material that attracts iron and steel.
+magnet: She stuck the note to the fridge with a magnet.
+magnetic = adjective | Able to attract iron and steel, or very attractive to people.
+magnetic: The singer has a magnetic personality.
+market = verb | To promote and sell a product.
+market: The drink is marketed to teenagers.
+marketing = noun | The work of promoting and selling products, including advertising.
+marketing: She works in marketing for a sports brand.
+merchant = noun | A person who buys and sells goods, especially in large amounts.
+merchant: The merchant sold silk and spices.
+# ─── mod – pai ───
+modem: The modem connects your home to the internet.
+modernism: Modernism broke with traditional forms in art and writing.
+modernist = adjective | Relating to modernism, the early 20th-century break with traditional styles in art and writing.
+modernist: The museum is a modernist building of glass and steel.
+modest: She is modest about her many achievements.
+modify: We modified the design to make it lighter.
+modular: The modular kitchen can be rearranged easily.
+molecular = adjective | Relating to or made of molecules.
+molecular: She is studying molecular biology.
+mollusk: The snail is a mollusk with a spiral shell.
+momentum: The ball gathered momentum as it rolled downhill.
+monarch: The monarch opened parliament.
+monarchist: The monarchists celebrated the king's return.
+monarchy: The country has been a monarchy for a thousand years.
+monochromatic = adjective | Using shades of only one colour.
+monochromatic: The room is decorated in a monochromatic blue.
+monochrome: The gallery shows a monochrome in shades of grey.
+monograph: She published a monograph on medieval bells.
+monolithic: The old system is a monolithic program that is hard to update.
+monologue: The play opens with a long monologue.
+monopoly: The company has a monopoly on the city's water supply.
+monopsony: As the town's only employer, the mill was a monopsony.
+montage: The film opens with a montage of city scenes.
+mood: The music sets a gloomy mood.
+moratorium: The government declared a moratorium on new drilling.
+mordant = adjective | Sharply sarcastic or biting in humour.
+mordant: The comedian is known for her mordant wit.
+morose: He became morose and withdrawn after losing his job.
+morphogenesis: Morphogenesis shapes a single cell into a complex body.
+mortification: To her mortification, she tripped on stage.
+mosaic: The floor is decorated with a Roman mosaic.
+motet: The choir sang a Renaissance motet.
+motherboard: The motherboard holds the processor and memory.
+mourn: The whole town mourned the young firefighter.
+mulct = verb | To take money from someone by fines, taxes or trickery.
+mulct: The swindlers mulcted the elderly couple of their savings.
+multimedia: The museum has a multimedia guide with videos and music.
+multitask: She can multitask, answering emails while on the phone.
+multithreading: Multithreading lets the app download files while you keep working.
+mummify: The ancient Egyptians mummified their dead.
+mundane = adjective | Ordinary and dull; lacking interest or excitement.
+mundane: She was tired of her mundane routine.
+munificent: The munificent donor paid for the new hospital wing.
+mural: Children painted a mural on the school wall.
+museum: We spent the day at the science museum.
+music: She listens to music while she studies.
+musician: The street musician played the violin.
+mutate: Viruses mutate over time.
+mutation: A mutation in a single gene can cause the disease.
+mutiny: The sailors staged a mutiny against the cruel captain.
+myriad = adjective | Countless; extremely many.
+myriad: The reef is home to myriad species of fish.
+myth: The myth explains how the world began.
+mythology: Zeus is the king of the gods in Greek mythology.
+nadir = noun | The lowest point of something.
+nadir: The defeat was the nadir of his career.
+naive: It was naive to think the job would be easy.
+nanobot: In the future, nanobots may repair cells inside the body.
+nanometer = noun | One billionth of a metre.
+nanometer: The chip's features are only a few nanometers wide.
+nanosecond: Light travels about thirty centimetres in a nanosecond.
+nanotechnology: Nanotechnology may lead to stronger, lighter materials.
+narrate: Her grandfather narrated the story of his escape.
+narrator: The narrator of the novel is a young boy.
+nationalism: Nationalism swept through Europe in the nineteenth century.
+naturalism: The play's naturalism makes the characters feel like real people.
+navy: He joined the navy at eighteen.
+nebula: The nebula is a vast cloud of gas where stars are born.
+nebulous = adjective | Vague and unclear.
+nebulous: The plan is still nebulous.
+nectar: Bees collect nectar from flowers.
+negligent: The company was found negligent for ignoring safety rules.
+negotiable: The price is negotiable.
+negotiate = verb | To discuss something with others to reach an agreement.
+negotiate: The union negotiated a pay rise.
+negotiation: After weeks of negotiation, they signed the deal.
+nemesis: The detective finally met his nemesis.
+neoclassical: The bank is a grand neoclassical building with tall columns.
+neologism: "Podcast" was once a neologism.
+netbook: She takes her netbook on every trip.
+network: The show was cancelled by the network.
+neuron: Neurons carry messages from the brain to the body.
+neurotransmitter: Dopamine is a neurotransmitter linked to pleasure.
+neutrino: Billions of neutrinos pass through your body every second.
+neutron: A neutron has no electric charge.
+nitrogen: Air is mostly nitrogen.
+nocturne = noun | A dreamy piece of music, often for piano, suggesting the night.
+nocturne: She played a Chopin nocturne.
+nomad: The nomads moved their herds with the seasons.
+nomenclature: Scientific nomenclature gives every species two Latin names.
+nomothetic: The nomothetic approach looks for general laws that apply to everyone.
+nonplussed: She was nonplussed by the strange question.
+nostalgia = noun | A wistful longing for a happier time in the past.
+nostalgia: The old songs filled him with nostalgia.
+nostalgic = adjective | Feeling or causing a wistful longing for the past.
+nostalgic: Looking at old photos made her nostalgic.
+notion: She had no notion of what to expect.
+noumenon: Kant argued that we can never know the noumenon behind appearances.
+nourish: Good food nourishes the body.
+novation: The contract was transferred to the new owner by novation.
+novel: They came up with a novel solution to the problem.
+novelette: She published a romantic novelette.
+novelist: The novelist is working on her fifth book.
+novella: "Animal Farm" is often described as a novella.
+nuance: The translation loses some of the poem's nuance.
+nucleotide: DNA is built from four kinds of nucleotide.
+nucleus: The nucleus holds the cell's DNA.
+nugatory: The changes were nugatory and made no real difference.
+numismatics: His interest in numismatics began with an old Roman coin.
+nursery = noun | A room or school for babies and very young children.
+nursery: The children learned nursery rhymes at the nursery.
+nurture = verb | To care for and encourage the growth of someone or something.
+nurture: Good teachers nurture their students' talents.
+nutrient: Plants take nutrients from the soil.
+nutrition: Good nutrition is vital for growing children.
+obbligato: A solo violin plays an obbligato above the singer.
+obdurate: The obdurate official refused to change the decision.
+obelisk = noun | A tall, four-sided stone pillar that narrows to a pyramid-shaped top.
+obelisk: An ancient Egyptian obelisk stands in the square.
+obfuscate: The spokesman tried to obfuscate the facts.
+obfuscation: The report was a masterpiece of obfuscation.
+objective = adjective | Based on facts rather than personal feelings or opinions.
+objective: Try to give an objective account of what happened.
+objectivity: Journalists should strive for objectivity.
+obliterate: The bombing obliterated the old town.
+oblivious: He was oblivious to the danger.
+obloquy: The minister faced public obloquy after the scandal.
+oboe: The oboe gives the orchestra its tuning note.
+obscure = adjective | Not well known, or not easy to understand.
+obscure: The film is based on an obscure novel.
+obsequious = adjective | Too eager to please or obey; fawning.
+obsequious: The obsequious waiter laughed at all the guest's jokes.
+observation: Scientists made careful observations of the comet.
+obsolescence: Planned obsolescence means phones stop working after a few years.
+obstinate: The obstinate mule refused to move.
+obstreperous: The obstreperous fans were thrown out of the stadium.
+obtain: You must obtain a permit to build here.
+obtuse = adjective | Slow to understand or notice things.
+obtuse: He's being deliberately obtuse.
+oceanography: Oceanography studies currents, tides and sea life.
+ochlocracy: The ancient writers feared democracy would sink into ochlocracy.
+octave: The sonnet's octave sets out the problem.
+octavo: The library owns a rare octavo of the poems.
+ode: Keats wrote an ode to a nightingale.
+oeuvre = noun | All the works produced by an artist, writer or composer.
+oeuvre: The exhibition covers the painter's entire oeuvre.
+office = noun | A room or building where people work, especially at desks.
+office: She works in an office in the city centre.
+officious = adjective | Too eager to tell people what to do; bossy and interfering.
+officious: An officious guard told us we couldn't sit on the steps.
+oligarch: The oligarch owns a football club and a fleet of yachts.
+oligarchy: A small oligarchy of wealthy families ran the city.
+oligopoly: The four big supermarkets form an oligopoly.
+oligopsony: A few large buyers created an oligopsony in the coffee market.
+ominous = adjective | Suggesting that something bad is going to happen.
+ominous: Ominous black clouds gathered overhead.
+oncogene: The mutation turned a normal gene into an oncogene.
+onerous: The new rules place an onerous burden on small businesses.
+online: More people shop online every year.
+onomatopoeia: "Buzz" and "sizzle" are examples of onomatopoeia.
+ontogeny = noun | The development of a single organism from egg to adult.
+ontogeny: The frog's ontogeny includes a tadpole stage.
+ontology: Ontology asks what kinds of things really exist.
+opera: We saw an opera by Verdi.
+operetta: The operetta is full of comic songs.
+opprobrium: The decision drew international opprobrium.
+optimize: We optimized the code to run twice as fast.
+opulent: The hotel lobby was opulent, with marble and gold.
+oratorio: Handel's "Messiah" is a famous oratorio.
+orbit = noun | The curved path of an object around a star, planet or moon.
+orbit: The Moon's orbit around Earth takes about a month.
+orchestra: She plays the cello in an orchestra.
+ordeal: The hostages' ordeal lasted ten days.
+organic = adjective | Relating to living things; in chemistry, containing carbon.
+organic: Compost is made from organic waste.
+organism: Bacteria are single-celled organisms.
+origami: She folded a paper crane in origami.
+ornate = adjective | Elaborately decorated.
+ornate: The theatre has an ornate gold ceiling.
+orogeny: The Alps were formed by an orogeny millions of years ago.
+orthodoxy: He challenged the economic orthodoxy of his time.
+osmosis: Water enters plant roots by osmosis.
+ostensible: The ostensible reason for the trip was business.
+ostentatious = adjective | Designed to impress or attract attention; showy.
+ostentatious: He wore an ostentatious gold watch.
+ostinato: A repeated bass ostinato drives the music forward.
+otiose: The extra rules are otiose and should be removed.
+outline: Write an outline before you start your essay.
+outrageous: The prices at the airport were outrageous.
+overclock: Gamers overclock their processors for more speed.
+overclocking: Overclocking can make the chip run hot.
+overhead: Rent is the shop's biggest overhead.
+overture: The orchestra played the overture before the curtain rose.
+oxidation: Rust is caused by the oxidation of iron.
+oxygen: Fish take oxygen from the water.
+oxymoron: "Deafening silence" is an oxymoron.
+pacify: The mother tried to pacify the crying baby.
+pagination: The app uses pagination to load fifty results at a time.
+paint = noun | A coloured liquid that is spread on a surface to decorate or protect it.
+paint: The paint on the door is still wet.
+# had a dictionary example, but an off headline or poor example
+neolithic = adjective | Relating to the later Stone Age, when people began farming and using polished stone tools.
+neolithic: Neolithic farmers built the first villages.
+# ─── pai – pot ───
+painter: The painter worked on the portrait for a year.
+painting = noun | A picture made with paint.
+painting: The painting hangs in the National Gallery.
+palaeography: Palaeography helped scholars date the letter to the twelfth century.
+palatine: The count palatine ruled his lands almost like a king.
+paleolithic: Paleolithic hunters made tools from flint.
+paleontology: Paleontology has revealed thousands of dinosaur species.
+palette: The artist mixed blue and white on her palette.
+palimpsest = noun | A manuscript written over after the original text was scraped away; anything with many layers of history.
+palimpsest: The old city is a palimpsest of Roman, medieval and modern buildings.
+palliate: The medicine can palliate the pain but not cure the disease.
+panacea: There is no panacea for unemployment.
+pandemonium = noun | Wild and noisy disorder.
+pandemonium: Pandemonium broke out when the winning goal was scored.
+panegyric: The speech was a panegyric to the retiring headmaster.
+pantomime = noun | Telling a story through gestures and movement without words.
+pantomime: He acted out the story in pantomime.
+pantoum: In a pantoum, lines from each stanza return in the next.
+paperback: The paperback edition comes out next spring.
+papyrus = noun | A paper-like material made from the papyrus plant, used in ancient Egypt.
+papyrus: The ancient text was written on papyrus.
+paradigmatic = adjective | Serving as a typical example or model.
+paradigmatic: Her career is a paradigmatic success story.
+paradox: "Less is more" is a famous paradox.
+paradoxical: It is paradoxical that the richest countries often have the unhappiest people.
+paragraph: Start a new paragraph for each new idea.
+paralipsis: "I won't mention his many debts" is a paralipsis.
+parallelism: Parallelism lets the computer work on several tasks at once.
+paralogism: The argument rests on a paralogism that confuses cause and effect.
+paramagnetic: Aluminium is slightly paramagnetic.
+parameter: Pass the user's name as a parameter to the function.
+parapet: Soldiers fired over the parapet.
+paraphrase: Write a paraphrase of the poem in your own words.
+parataxis: "The sun rose; the birds sang" is an example of parataxis.
+pariah: After the scandal, he became a pariah in the industry.
+parliament: Parliament passed the new law yesterday.
+parody: The film is a parody of old spy movies.
+paronomasia: The headline was a clever paronomasia on the minister's name.
+parser: The parser reads the file and turns it into data the program can use.
+parsimonious: The parsimonious landlord refused to fix the heating.
+parthenogenesis = noun | Reproduction from an egg without fertilization.
+parthenogenesis: Some lizards reproduce by parthenogenesis.
+particle: Dust particles floated in the sunlight.
+partita: She played a Bach partita for solo violin.
+partition: India was partitioned in 1947.
+partner = noun | A person who owns a business together with others.
+partner: She became a partner in the law firm.
+partnership: The two friends formed a partnership to open a café.
+pasquinade: A pasquinade mocking the pope was pinned to the statue.
+passacaglia: The organ piece is built on a passacaglia.
+passcode: Enter your passcode to unlock the phone.
+password: Choose a strong password.
+pastel: The artist drew the sunset in pastel.
+pastiche: The novel is a pastiche of Victorian ghost stories.
+pastoral: The poem is a pastoral about shepherds in spring.
+patch = noun | A piece of software that fixes a problem in a program.
+patch: Install the security patch as soon as possible.
+patent: She holds a patent for her new type of lock.
+pathogen: The pathogen spreads through contaminated water.
+pathos: The final scene is full of pathos.
+patina: The bronze statue has a green patina.
+patriarchy: In a patriarchy, men hold most of the power.
+patrician: The patricians held most of the power in Rome.
+patrimony = noun | Property or heritage passed down from your father or ancestors.
+patrimony: The castle is part of the family's patrimony.
+patriot: The patriot fought for his country's independence.
+paucity: There is a paucity of evidence for the claim.
+payment: Payment is due at the end of the month.
+payola: The DJ was fired for taking payola.
+payroll: The company has two hundred people on its payroll.
+paywall: The newspaper put its articles behind a paywall.
+peasant: The peasants worked the land for the lord.
+pecksniffian: His pecksniffian sermons about honesty hid a life of fraud.
+pecuniary: He had a pecuniary interest in the deal.
+pedagogue: The old pedagogue insisted on perfect grammar.
+pedagogy: She is interested in pedagogy and how children learn.
+pedantic: He was pedantic about the exact meaning of every word.
+pellucid: The stream was pellucid, and we could see every pebble.
+pendulum: The clock's pendulum swung back and forth.
+penitent: The penitent confessed his sins to the priest.
+pensive: She sat by the window in a pensive mood.
+pentameter: Shakespeare wrote much of his verse in iambic pentameter.
+pentimento: An X-ray revealed a pentimento of a hand under the paint.
+perambulate: They perambulated around the park after lunch.
+perception: Our perception of time changes as we age.
+percussion: The percussion section includes drums and cymbals.
+peremptory: The judge's peremptory tone allowed no argument.
+perfidious: The perfidious ally switched sides during the war.
+performance = noun | An act of performing a play, concert or other entertainment.
+performance: The evening performance starts at eight.
+perigee: The Moon looks largest when it is at perigee.
+perihelion: Earth reaches perihelion in early January.
+periodic = adjective | Happening at regular intervals.
+periodic: The machine needs periodic checks.
+peripeteia: The peripeteia comes when the hero discovers the truth.
+peripheral: The meeting dealt only with peripheral issues.
+periphrasis: "The thing you sit on" is a periphrasis for "chair".
+periphrastic: His periphrastic style uses ten words where two would do.
+peristalsis: Food moves through the gut by peristalsis.
+pernicious: Gossip had a pernicious effect on the team.
+perpetual: The city suffers from perpetual traffic jams.
+perseverance: Her perseverance finally paid off.
+persona = noun | The voice or character a writer or performer adopts.
+persona: The singer's stage persona is very different from her real self.
+perspective = noun | The technique of showing depth and distance on a flat surface.
+perspective: The artist used perspective to make the road vanish into the distance.
+perspicacious: A perspicacious reader will spot the clue early.
+pertinent: Please keep your questions pertinent to the topic.
+pessimist: The pessimist expected the picnic to be rained off.
+petabyte = noun | A unit of data equal to about one million gigabytes.
+petabyte: The company stores several petabytes of video.
+petrichor: After the drought, the petrichor of the first rain was wonderful.
+petroglyph: Ancient petroglyphs of deer are carved into the rocks.
+petty = adjective | Small-minded and spiteful, or of little importance.
+petty: Don't be petty; let her have the last word.
+pharaoh: The pharaoh was buried in a great pyramid.
+phenomenology: Phenomenology studies experience from the point of view of the person having it.
+phenomenon: The northern lights are a natural phenomenon.
+phenotype: Height is part of a person's phenotype.
+pheromone: Ants leave a pheromone trail for others to follow.
+philippic = noun | A bitter verbal attack on someone.
+philippic: The senator delivered a philippic against the president.
+philology: Philology traces how languages have changed over time.
+phishing: The phishing email pretended to be from her bank.
+phlegmatic: The phlegmatic captain stayed calm in the storm.
+photograph: She keeps a photograph of her parents on her desk.
+photography: He took up photography after he retired.
+photolithography: Photolithography prints tiny circuits onto silicon chips.
+photon: A photon is a particle of light.
+photosphere: The photosphere is the part of the Sun we can see.
+photosynthesis: Leaves use photosynthesis to turn sunlight into food.
+phylogeny: The phylogeny shows birds descended from dinosaurs.
+pianissimo: The orchestra ended the piece pianissimo, barely a whisper.
+pianist: The pianist played a Chopin waltz.
+picaresque: "Don Quixote" is a famous picaresque novel.
+picaro: The novel's picaro lives by his wits.
+piezoelectric = adjective | Producing electricity when squeezed or bent.
+piezoelectric: A piezoelectric crystal makes the spark in a gas lighter.
+pilgrim: Pilgrims walked hundreds of miles to the shrine.
+pioneer = noun | One of the first people to explore or settle a new area, or to develop something new.
+pioneer: The pioneers crossed the plains in covered wagons.
+pique: Her curiosity was piqued by the strange noise.
+pirouette: The dancer spun in a perfect pirouette.
+pithy: She gave a pithy summary of the book.
+pixel: The image is 1,000 pixels wide.
+pixelate: The TV station pixelated the faces of the children.
+pizzicato = noun | Playing a stringed instrument by plucking the strings with the fingers.
+pizzicato: The violins switch to pizzicato in the second movement.
+placate: The manager tried to placate the angry customer.
+placebo: Half the patients were given a placebo.
+plagiarize: The student was caught plagiarizing an essay from the internet.
+plaintext: Never store passwords in plaintext.
+planet: Mars is the fourth planet from the Sun.
+plankton: Whales feed on tiny plankton.
+plasma: Lightning is a form of plasma.
+plasmid: Scientists inserted the gene into a plasmid.
+platitudinous: The speech was platitudinous and forgettable.
+plausibility = noun | The quality of seeming reasonable or likely to be true.
+plausibility: The detective doubted the plausibility of his alibi.
+playwright: The playwright wrote her first play at twenty.
+playwriting: She teaches playwriting at the drama school.
+plebeian: The plebeian citizens demanded a voice in government.
+plebiscite: A plebiscite decided the region's future.
+plenitude: The market offered a plenitude of fresh fruit.
+plight: The film highlights the plight of refugees.
+plot: The plot has a surprising twist at the end.
+plugin = noun | A piece of software that adds a feature to a program.
+plugin: Install the plugin to add a spell checker.
+plutocracy: Critics say the country has become a plutocracy.
+plutocrat: The plutocrat funded both political parties.
+pococurante: His pococurante attitude infuriated his teachers.
+podcast: I listen to a history podcast on my way to work.
+poem: She wrote a poem for her mother's birthday.
+poet: The poet read her work aloud.
+poetaster: The critic dismissed him as a mere poetaster.
+poetry: He started writing poetry as a teenager.
+pogrom = noun | An organized massacre of a particular group, especially of Jews in Eastern Europe.
+pogrom: Her grandparents fled a pogrom in 1905.
+poignant = adjective | Causing a sharp feeling of sadness or regret.
+poignant: The letter was a poignant reminder of her father.
+pointillism: Seurat painted in pointillism, using tiny dots of colour.
+polemic: The book is a fierce polemic against the tax system.
+pollen: Pollen makes many people sneeze in spring.
+pollinate: Bees pollinate the apple blossom.
+pollution: Air pollution is a serious problem in big cities.
+polymer: Plastic is a polymer.
+polymerase: Polymerase copies DNA when a cell divides.
+polymorphic: A polymorphic function can work with many types of data.
+polymorphism: Polymorphism lets different objects respond to the same command in their own way.
+polyphony: Renaissance choirs sang rich polyphony.
+ponder: She pondered the question for a long time.
+ponderous: The elephant moved with ponderous steps.
+porcelain = noun | A fine, delicate white ceramic, also called china.
+porcelain: The teacups are made of porcelain.
+portable = adjective | Light and small enough to be carried easily.
+portable: We took a portable speaker to the beach.
+portamento: The singer slid between the notes with a portamento.
+portentous: The meeting had a portentous air.
+portfolio: Her portfolio includes shares and property.
+portrait: The portrait shows the queen as a young woman.
+positivism: Positivism holds that only science gives real knowledge.
+postmodernism: Postmodernism often mixes styles and plays with the reader.
+postulate: The theory rests on a single postulate.
+potential = noun | The energy stored in an object because of its position, also called potential energy.
+potential: A ball at the top of a hill has gravitational potential.
+potter: The potter shaped the clay on her wheel.
+# had a dictionary example, but an off headline or poor example
+parched = adjective | Very dry, or very thirsty.
+parched: After the long walk we were parched.
+piercing = adjective | Very loud and high, or seeming to see right through you.
+piercing: She let out a piercing scream.
+# ─── pot – rel ───
+pottery: She took a pottery class and made a vase.
+pragmatism = noun | A practical approach to problems, focused on what works rather than on theory.
+pragmatism: The new leader was known for her pragmatism.
+praxis: The course links theory with praxis in real classrooms.
+precedent: The ruling set a precedent for future cases.
+precept: Honesty was the first precept of his life.
+precipitation: Heavy precipitation is expected this weekend.
+precise: Give me the precise time you arrived.
+predator: The lion is a powerful predator.
+predicament = noun | A difficult, unpleasant or embarrassing situation.
+predicament: Locked out without a phone, she was in a real predicament.
+predict: Experts predict a cold winter.
+prelude: The argument was a prelude to the divorce.
+premise: The film's premise is that dreams can be shared.
+premium = noun | The amount paid regularly for an insurance policy.
+premium: Her car insurance premium went up this year.
+preponderance: The preponderance of evidence points to his guilt.
+prescriptive: The style guide is prescriptive about the use of commas.
+president: The president gave a speech on television.
+presuppose: Your question presupposes that I was there.
+prevalent: Flu is prevalent in the winter months.
+prey = noun | An animal hunted and eaten by another animal.
+prey: The hawk swooped on its prey.
+primogeniture = noun | The rule by which the eldest son inherits all of his parents' property.
+primogeniture: Under primogeniture, the eldest son inherited the estate.
+printout: She brought a printout of the boarding pass.
+pristine: The old car is in pristine condition.
+probity: Her probity was never in doubt.
+procedure: Follow the safety procedure exactly.
+proconsul: The proconsul governed the province of Asia.
+procurement = noun | The process of obtaining goods or services, especially for a business or government.
+procurement: The army's procurement of new helicopters was delayed.
+prodigious: She has a prodigious memory.
+profit: The shop made a small profit this year.
+profligate: The government was accused of profligate spending.
+programmable = adjective | Able to be programmed to do different tasks.
+programmable: The oven is programmable, so dinner can start cooking before you get home.
+programmer = noun | A person who writes computer programs.
+programmer: She works as a programmer for a games company.
+prokaryote: Bacteria are prokaryotes with no nucleus.
+prolegomenon: The first chapter is a prolegomenon to the whole study.
+prolepsis: The novel opens with a prolepsis showing the hero's death.
+proletariat = noun | The working class, who earn wages rather than own property.
+proletariat: Marx believed the proletariat would rise up.
+prolific = adjective | Producing a great deal of work, fruit or offspring.
+prolific: Agatha Christie was a prolific writer.
+prologue: The prologue sets the scene for the story.
+prominent = adjective | Important and well known, or easy to see.
+prominent: A prominent scientist spoke at the conference.
+promissory: He signed a promissory note to repay the loan.
+prompt = adjective | Done without delay; on time.
+prompt: Thank you for your prompt reply.
+propaedeutic: The first-year course is propaedeutic to the advanced classes.
+propaganda: The posters were wartime propaganda.
+prophetic: Her warning turned out to be prophetic.
+proponent = noun | A person who argues in favour of an idea or plan.
+proponent: He is a leading proponent of electric cars.
+proprietor: The proprietor greeted us at the door.
+propriety = noun | Behaviour that is socially acceptable and correct.
+propriety: She always behaved with perfect propriety.
+prorogue: The king prorogued parliament for three months.
+proscenium: The actors stepped out in front of the proscenium arch.
+prosody: The poem's prosody gives it a gentle rhythm.
+prosopography: The prosopography lists every Roman senator of the period.
+prosopopoeia: In the poem, Death speaks through prosopopoeia.
+prospectus: Read the prospectus before investing.
+prosper = verb | To succeed and do well, especially financially.
+prosper: The town prospered after the railway arrived.
+protagonist: The protagonist is a young detective.
+protectionism: Protectionism raises the price of imported goods.
+protectorate = noun | A country that is controlled and protected by a more powerful one.
+protectorate: The island became a British protectorate.
+protein: Eggs are a good source of protein.
+protocol: HTTPS is a protocol for secure communication on the web.
+proton: A proton has a positive charge.
+prototype = noun | An early sample or model built to test an idea or product.
+prototype: The engineers tested a prototype of the new car.
+proverb: "Too many cooks spoil the broth" is a proverb.
+provincial = adjective | Narrow-minded or unsophisticated in outlook.
+provincial: Her city friends thought her tastes were provincial.
+provisional = adjective | Arranged for now, but likely to change.
+provisional: The dates are provisional until we confirm the venue.
+proxy = noun | A server that passes requests between your computer and the internet.
+proxy: The office routes all traffic through a proxy.
+prudence: Financial prudence helped them survive the recession.
+prudent: It would be prudent to save some money.
+psychometrics: Psychometrics is used to design personality tests.
+publication: The book is due for publication in March.
+publisher: The publisher accepted her first novel.
+puerile: The comedian's puerile jokes fell flat.
+pulchritude: The painting celebrates the pulchritude of its subject.
+pulsar: The pulsar flashes thirty times a second.
+punctual: Please be punctual for the meeting.
+puppet: The puppet show delighted the children.
+pusillanimous: The pusillanimous leader refused to take a stand.
+putto: A chubby putto floats above the Madonna in the painting.
+quaint = adjective | Attractively unusual or old-fashioned.
+quaint: We stayed in a quaint village with thatched cottages.
+qualify = verb | To add limits to a statement to make it less absolute.
+qualify: Let me qualify that: the plan works, but only in summer.
+quandary: She was in a quandary about which job to accept.
+quantify: It's hard to quantify the benefits of a good night's sleep.
+quantum: Quantum physics describes the behaviour of very small particles.
+quark: Protons are made of three quarks.
+quarrel: The children quarrelled over the last biscuit.
+quasar: Quasars are among the brightest objects in the universe.
+quatrain: Each stanza is a quatrain.
+quattrocento: The museum's quattrocento paintings glow with gold.
+qubit: A qubit can be zero and one at the same time.
+queen = noun | A female ruler of a country, or the wife of a king.
+queen: The queen opened the new bridge.
+querulous: The querulous patient complained about everything.
+query = noun | A request for information from a database.
+query: The query returned ten thousand results.
+quiddity: The poem tries to capture the quiddity of a summer afternoon.
+quill = noun | A pen made from a large feather.
+quill: The letter was written with a quill.
+quilt: Her grandmother made a patchwork quilt.
+quisling: The quisling helped the invaders run the country.
+quixotic: His quixotic plan to save every stray dog in the city failed.
+quodlibet: Medieval scholars debated any question at a quodlibet.
+quota: Each fishing boat has a quota for its catch.
+quotidian = adjective | Ordinary and everyday.
+quotidian: The novel finds beauty in quotidian life.
+raconteur = noun | A person who tells stories in a skilful and amusing way.
+raconteur: Her grandfather was a born raconteur.
+rallentando: The music slows in a gentle rallentando.
+rampart: Soldiers patrolled the ramparts.
+ransomware: Ransomware locked the hospital's files.
+rapacious: Rapacious developers bulldozed the old park.
+rapture: The audience listened in rapture.
+rasterize: The program rasterizes the vector image for printing.
+ratify: Parliament must ratify the treaty.
+rationale: Explain the rationale behind your decision.
+ravenous: After the hike we were ravenous.
+reader = noun | A person who reads, especially books.
+reader: She has been a keen reader since childhood.
+realism: The film is praised for its gritty realism.
+realm = noun | A kingdom, or a field of activity or interest.
+realm: Time travel is still in the realm of fantasy.
+realpolitik: The alliance was pure realpolitik.
+rebarbative: His rebarbative manner made him few friends.
+rebate: The company rebated part of the cost.
+rebel: The rebels seized the capital.
+recalcitrant: The recalcitrant pupil refused to do his homework.
+receipt: Keep your receipt in case you need to return it.
+receivership: The failing firm went into receivership.
+recension = noun | A revised edition of a text.
+recension: Scholars compared two recensions of the ancient text.
+recession: Many people lost their jobs during the recession.
+recessive = adjective | In genetics, describing a trait that appears only when inherited from both parents.
+recessive: Blue eyes are a recessive trait.
+recital = noun | A performance of music or poetry by one person or a small group.
+recital: She gave a piano recital at the town hall.
+recitative: The singers move the story along in recitative.
+recite: She recited the poem from memory.
+reckless: Reckless driving causes accidents.
+recluse: The old writer became a recluse.
+recondite: The lecture was full of recondite references.
+recursive: A recursive function calls itself.
+redress = verb | To put right a wrong or an injustice.
+redress: The new law aims to redress the inequality.
+redshift: The galaxy's redshift shows it is moving away from us.
+redundancy: The system has redundancy, so it keeps running if one part fails.
+redundant: Delete the redundant code.
+reference: List every reference at the end of your essay.
+reflection = noun | The throwing back of light, heat or sound from a surface.
+reflection: She saw her reflection in the lake.
+reformation: The reformation of the prison system took ten years.
+refraction: Refraction makes a straw look bent in a glass of water.
+refrain: The crowd sang the refrain.
+refuge: The cave offered refuge from the storm.
+refugee: The refugees crossed the border to safety.
+refulgent: A refulgent moon lit the path.
+refute: She refuted every one of his claims.
+regency: During the regency, the queen's uncle ruled.
+regicide: The regicide shocked the whole of Europe.
+rehearsal: The final rehearsal went well.
+reimburse: The company will reimburse your travel costs.
+reiterate: Let me reiterate how important this is.
+relativism = noun | The idea that truth, and right and wrong, depend on culture or point of view.
+relativism: Moral relativism says there is no single right answer.
+relief = noun | A sculpture in which figures stand out from a flat background.
+relief: The temple wall is carved in relief.
+reluctant = adjective | Unwilling and hesitant.
+reluctant: He was reluctant to admit his mistake.
+# had a dictionary example, but an off headline or poor example
+praetorian = adjective | Relating to the Praetorian Guard, the Roman emperor's personal bodyguard.
+praetorian: The praetorian guard protected the emperor.
+prohibitive = adjective | So high that it prevents people from buying or doing something.
+prohibitive: The cost of the treatment was prohibitive.
+quotation = noun | A passage or phrase repeated from a book, speech or writer.
+quotation: The essay opens with a quotation from Shakespeare.
+reasoning = noun | The process of thinking about something in a logical way.
+reasoning: I don't follow your reasoning.
+rebuke: The judge rebuked the lawyer for interrupting.
+# ─── rem – slu ───
+remedy = noun | A medicine or treatment for an illness, or a way of fixing a problem.
+remedy: Honey and lemon is an old remedy for a sore throat.
+remonstrate: She remonstrated with the referee about the decision.
+remorse: He felt deep remorse for what he had said.
+remuneration: The job offers generous remuneration.
+renaissance: The city's old docks are enjoying a renaissance.
+rentier: As a rentier, he lived on the rent from his properties.
+repentance: The priest spoke of forgiveness and repentance.
+repertory: She spent five years acting in repertory.
+replete: The film is replete with jokes for adults.
+repository: The code is stored in a shared repository.
+reptile = noun | A cold-blooded animal with scaly skin, such as a snake, lizard or crocodile.
+reptile: The zoo's reptile house has a huge python.
+repudiate: The minister repudiated the claims.
+requiem: The choir sang Mozart's Requiem.
+resent: He resented being told what to do.
+resign = verb | To give up a job or position.
+resign: The manager resigned after the scandal.
+resilient = adjective | Able to recover quickly from difficulty.
+resilient: Children are often more resilient than we think.
+resolution = noun | A firm decision to do or not to do something.
+resolution: My New Year's resolution is to read more.
+resonance = noun | The quality of a sound that is deep, full and echoing; or the power to bring back feelings and memories.
+resonance: The song has a special resonance for anyone who grew up in the 1990s.
+respiration: Plants release oxygen during respiration and photosynthesis.
+resplendent: The bride looked resplendent in white silk.
+restitution: The court ordered him to make restitution to his victims.
+restive: The crowd grew restive as the delay went on.
+restructure = verb | To organize a company or system in a new way.
+restructure: The firm will restructure and close two offices.
+retailer: The retailer is opening ten new stores.
+retain: The town has retained its old charm.
+reticent: She was reticent about her past.
+revanchism: Revanchism drove the country to try to win back its lost provinces.
+revenue: Advertising is the website's main source of revenue.
+reverence: The pilgrims spoke of the shrine with reverence.
+reverie: The doorbell broke her reverie.
+revise: She revised her essay before handing it in.
+revive: The paramedics revived the swimmer.
+revolution: The French Revolution began in 1789.
+revulsion: She turned away in revulsion.
+rhapsody: The orchestra played Gershwin's Rhapsody in Blue.
+rhymester: The rhymester churned out greeting-card verses.
+ribosome: Ribosomes build proteins inside the cell.
+rigid: The rules are too rigid to allow any exceptions.
+ringtone: Her ringtone is a duck quacking.
+ritornello: The ritornello returns between each of the singer's verses.
+robocall: I hung up on another robocall about my car warranty.
+robot: A robot vacuums the floor every morning.
+robotics: She is studying robotics at university.
+rococo: The palace is decorated in the rococo style.
+rodomontade: The general's speech was pure rodomontade.
+romance = noun | A story of chivalry and adventure, or a love story.
+romance: Medieval romances tell of knights on quests.
+romanticism = noun | An artistic movement of the late 1700s and 1800s that valued emotion, imagination and nature.
+romanticism: Wordsworth's poems are key works of English romanticism.
+rowdy: The rowdy fans were thrown out of the stadium.
+royal = adjective | Relating to a king or queen or their family.
+royal: Crowds gathered for the royal wedding.
+royalty = noun | A payment made to an author, composer or inventor each time their work is sold or used.
+royalty: The author earns a royalty on every copy sold.
+rubato: The pianist played the waltz with a gentle rubato.
+rubric: The teacher shared the marking rubric before the test.
+ruin = noun | The remains of a building that has fallen down or been destroyed.
+ruin: We explored the ruins of an old castle.
+ruler: The ruler of the kingdom was only twelve.
+rustic: The cottage has a rustic charm.
+saga: The saga tells of a feud between two Icelandic families.
+sagacious: The sagacious old judge saw through the lie.
+sagacity = noun | Good judgement and wisdom.
+sagacity: She showed great sagacity in her business dealings.
+salary: Her salary is paid monthly.
+samurai: The samurai served their lord with absolute loyalty.
+sanctimonious: I'm tired of his sanctimonious lectures.
+sanguinary: The war ended in a sanguinary battle.
+sanguine = adjective | Cheerfully hopeful, even in a difficult situation.
+sanguine: She remains sanguine about the company's future.
+sapling: We planted an oak sapling in the garden.
+sapphic = adjective | Relating to the Greek poet Sappho, or to love between women.
+sapphic: The novel tells a sapphic love story.
+sarcophagus = noun | A stone coffin, often decorated with carvings.
+sarcophagus: The pharaoh's sarcophagus was carved from granite.
+sartorial: He was famous for his sartorial elegance.
+satire: The show is a satire on modern politics.
+satirist: Jonathan Swift was a brilliant satirist.
+satrap: Each province of the Persian Empire was ruled by a satrap.
+satrapy: Egypt became a satrapy of the Persian Empire.
+saturation = noun | The state of being completely full, so that no more can be absorbed.
+saturation: The market for smartphones has reached saturation.
+saturnine: His saturnine face rarely broke into a smile.
+savor = verb | To enjoy food or an experience slowly and completely.
+savor: She savored every bite of the cake.
+saxophone: He plays the saxophone in a jazz band.
+scalable = adjective | Able to grow or handle more work without major changes.
+scalable: The app runs on a scalable cloud platform.
+scansion: The class practised the scansion of iambic verse.
+scarce: Water is scarce in the desert.
+scathing = adjective | Harshly critical.
+scathing: The film got a scathing review.
+scene = noun | A part of a play or film in which the action happens in one place.
+scene: The final scene takes place on a beach.
+scenography: The scenography transformed the stage into a forest.
+schema: The database schema defines every table and column.
+scherzo: The symphony's third movement is a lively scherzo.
+schism = noun | A split between groups, especially within a religion.
+schism: The Great Schism of 1054 divided the Eastern and Western churches.
+scholar: She is a scholar of ancient Greek.
+scholarship = noun | Money given to a student to help pay for their education.
+scholarship: He won a scholarship to study music.
+scholasticism: Thomas Aquinas was a leading figure of scholasticism.
+screencast: The tutorial is a ten-minute screencast.
+screenplay: She wrote the screenplay for the film.
+screenwriter: The screenwriter changed the ending.
+scribe: A scribe copied the manuscript by hand.
+scrimshaw: The museum displays whale-tooth scrimshaw carved by sailors.
+script: The actors read through the script together.
+scrivener: The scrivener drew up the contract.
+scrutiny: The minister's spending came under scrutiny.
+sculptor: Rodin was a French sculptor.
+sculpture: A bronze sculpture stands in the square.
+scumble: The painter scumbled white over the blue to soften the sky.
+scurrilous: The newspaper printed scurrilous rumours about her.
+secco: The artist added the details in secco once the fresco had dried.
+section = noun | One of the parts that something is divided into.
+section: Read the first section of the report.
+secularism: Secularism keeps religion out of government.
+securitize: The bank securitized its mortgages and sold them to investors.
+sedimentary: Sandstone is a sedimentary rock.
+sedition: The journalist was charged with sedition.
+seedling: Water the seedlings every day.
+seigneur: The seigneur collected rents from the peasants on his land.
+seigniorage: Governments earn seigniorage when they issue currency.
+seismic: Seismic activity was recorded near the volcano.
+semantics: Semantics is the study of meaning in language.
+semester: The autumn semester starts in September.
+semiconductor: Silicon is the most widely used semiconductor.
+seminar: The history seminar meets on Thursdays.
+semiotics: Semiotics studies how signs and symbols carry meaning.
+senate: The senate voted on the new law.
+seneschal: The seneschal managed the lord's estate.
+sensor: A sensor turns on the lights when someone enters.
+sententious = adjective | Given to moralizing in a pompous way.
+sententious: The film is spoiled by its sententious speeches.
+sequel: The sequel was even better than the first book.
+sequestration = noun | The taking or holding of property by legal authority until a debt is paid; also, the capture and storage of carbon dioxide.
+sequestration: Carbon sequestration could help slow climate change.
+serenade: He sang a serenade beneath her window.
+serendipity: By pure serendipity, they met again in Paris.
+serenity: The garden has an air of serenity.
+serf: The serf could not leave his lord's land.
+serfdom: Russia abolished serfdom in 1861.
+serialize: The app serializes the data to JSON before saving it.
+server: The website is down because the server crashed.
+sesquipedalian: His sesquipedalian vocabulary confused his students.
+sestet: The sonnet's sestet answers the question posed in the first eight lines.
+sestina: Writing a sestina means repeating the same six end-words.
+settlement = noun | A place where people have come to live, or an official agreement that ends a dispute.
+settlement: The Vikings founded a settlement on the coast.
+sfumato: Leonardo used sfumato to soften the Mona Lisa's smile.
+sgraffito: The potter decorated the bowl with sgraffito.
+shareware: You could try the shareware before paying for it.
+shipment: The shipment arrived a week late.
+shortage: There is a shortage of nurses.
+shrewd: She is a shrewd businesswoman.
+siege = noun | A military operation in which an army surrounds a town to force it to surrender.
+siege: The city survived a siege of nine hundred days.
+simulator: Pilots train in a flight simulator.
+sinecure: His job on the board was a sinecure.
+sinfonia: The opera opens with a short sinfonia.
+sinfonietta: The composer wrote a sinfonietta for a small orchestra.
+sitcom: They watched an old sitcom every evening.
+skeleton: The human skeleton has 206 bones.
+sketch: She made a quick sketch of the harbour.
+sketchbook: He always carries a sketchbook.
+skulduggery: The election was marred by skulduggery.
+slavery: Britain abolished slavery in its colonies in 1833.
+slogan: The company's new slogan is catchy.
+slovenly: His slovenly habits annoyed his flatmates.
+sluggard: Get out of bed, you sluggard!
+# had a dictionary example, but an off headline or poor example
+rendering = noun | The process of producing an image from a model by computer.
+rendering: Rendering the animated film took months.
+reparation = noun | Making amends for a wrong by paying money or helping those harmed.
+reparation: The company offered reparation to the families.
+reparations = noun | Payments made by a country defeated in war to cover damage it caused.
+reparations: After the war, Germany was ordered to pay reparations.
+retail = noun | The sale of goods to the public in shops or online.
+retail: She has worked in retail for ten years.
+review = noun | A critical assessment of a book, film, play or product.
+review: The film got a glowing review in the paper.
+revolutionary: The internet was a revolutionary invention.
+rhetoric = noun | The art of persuasive speaking or writing; also, language that sounds impressive but lacks sincerity.
+rhetoric: His speech was full of empty rhetoric.
+rhyme = noun | A word that has the same sound as another, or a short poem with rhyming words.
+rhyme: "Cat" is a rhyme for "hat".
+rhythm = noun | A strong, regular, repeated pattern of sound or movement.
+rhythm: The drummer kept a steady rhythm.
+rigorous: The drug went through rigorous testing.
+risible = adjective | So silly that it makes people laugh.
+risible: The excuse was risible.
+roundel: The plane's wings carry a red, white and blue roundel.
+ruminate = verb | To think deeply about something for a long time.
+ruminate: She ruminated on his words all evening.
+sales = noun | The number of items sold, or the work of selling.
+sales: Sales of electric cars rose last year.
+schedule = noun | A plan listing when things will happen.
+schedule: The project is behind schedule.
+scold = verb | To speak angrily to someone because they have done something wrong.
+scold: Mum scolded us for coming home late.
+selfie: She took a selfie in front of the Eiffel Tower.
+setting = noun | The time and place in which a story happens.
+setting: The novel's setting is Victorian London.
+settler: The settlers built log cabins.
+significant: There has been a significant rise in prices.
+simulation = noun | A model of a real situation, used for training or study.
+simulation: The computer simulation showed how the flood would spread.
+skald: The skald sang of the king's victories.
+skeptical: Scientists are skeptical about the claim.
+sleek: The cat had a sleek black coat.
+# ─── slu – thu ───
+smartcard: Swipe your smartcard to enter the building.
+smartphone: Almost everyone on the bus was looking at a smartphone.
+smartwatch: Her smartwatch counts her steps.
+socialist: The socialist party promised free healthcare.
+software: Install the latest software update.
+soldier: The soldier returned home after two years.
+solecism: Using "less" for "fewer" is a common solecism.
+solemn: The funeral was a solemn occasion.
+soliloquy = noun | A speech in a play in which a character speaks their thoughts aloud, alone on stage.
+soliloquy: Hamlet's "To be or not to be" is a famous soliloquy.
+solipsism: His solipsism made him blind to other people's needs.
+solitary: The old man took a solitary walk every evening.
+soloist: The soloist stepped forward to sing.
+solstice: The summer solstice is the longest day of the year.
+solution: Salt water is a solution of salt in water.
+solvency: The bank's solvency was in question.
+somber: The mood at the meeting was somber.
+somnolent: The heat made the class somnolent.
+sonata: She played a Beethoven sonata.
+sonatina: Beginners often learn a simple sonatina.
+sonnet: Shakespeare wrote 154 sonnets.
+soothe: A warm bath soothed her aching muscles.
+sophistry: His argument was clever sophistry, not real reasoning.
+soprano = noun | The highest singing voice, or a singer with this voice.
+soprano: The soprano hit the high note perfectly.
+sostenuto: The cellist played the long phrase sostenuto.
+soubrette: She played the soubrette, a cheeky maid, in the comic opera.
+soundtrack = noun | The music recorded for a film.
+soundtrack: The film's soundtrack won an award.
+sovereign = noun | A king or queen.
+sovereign: The sovereign opened parliament.
+sovereignty: The island gained sovereignty in 1960.
+sparse: Vegetation is sparse in the desert.
+speciation = noun | The formation of new species during evolution.
+speciation: Isolation on islands often leads to speciation.
+species = noun | A group of living things that can breed with each other.
+species: Thousands of species are at risk of extinction.
+specify: Please specify your shoe size.
+spectroscopy: Astronomers use spectroscopy to find out what stars are made of.
+spectrum = noun | The range of colours seen when light is split, or a full range of something.
+spectrum: Views from across the political spectrum were heard.
+speculate = verb | To guess about something without firm evidence; or to invest riskily hoping for profit.
+speculate: Reporters speculated about who would win.
+speculation: Speculation about the merger pushed up the share price.
+spellchecker: The spellchecker missed the error.
+sphinx: The Great Sphinx guards the pyramids of Giza.
+spiccato: The violinists played the passage spiccato.
+spiteful: The spiteful comment hurt her.
+splenetic: The splenetic critic attacked every new film.
+spondee: "Heartbreak" is a spondee.
+spoonerism: Saying "tease my ears" for "ease my tears" is a spoonerism.
+sporadic = adjective | Happening occasionally and irregularly.
+sporadic: There was sporadic fighting through the night.
+spore: Ferns reproduce by releasing spores.
+spreadsheet = noun | A computer program or document that arranges data in rows and columns and can calculate with it.
+spreadsheet: She tracks her budget in a spreadsheet.
+sprezzatura: The dancer moved with effortless sprezzatura.
+sprout: Green sprouts pushed up through the soil.
+spyware: Spyware was secretly recording his keystrokes.
+squander: He squandered his inheritance on gambling.
+staccato: The notes should be played staccato.
+stadtholder: William of Orange was stadtholder of the Dutch Republic.
+stagflation: The 1970s brought stagflation to many economies.
+staid: The staid old bank finally opened a mobile app.
+stakeholder = noun | A person or group with an interest in a business or project, such as an investor, employee or customer.
+stakeholder: The plan was shared with every stakeholder.
+stanza: The poem has four stanzas.
+startup: She left her job to join a tech startup.
+statistic: One shocking statistic stood out in the report.
+steadfast: He remained steadfast in his support.
+stemmatics: Stemmatics helps scholars trace which manuscript was copied from which.
+stencil: The children used a stencil to paint stars.
+stern: The teacher gave a stern warning.
+stichomythia: The quarrel is written in stichomythia, each character speaking a single line.
+stifle = verb | To stop something from happening or developing; to hold back.
+stifle: She stifled a yawn.
+stimulus: A loud noise is a stimulus that makes us jump.
+stipulate: The contract stipulates payment within thirty days.
+stochastic: The weather model uses stochastic methods.
+stock = noun | A share in a company, or the supply of goods a shop has.
+stock: She bought stock in a tech company.
+stoic: She remained stoic throughout the ordeal.
+stoichiometry: Stoichiometry tells you how much product a reaction will make.
+stoneware: The mugs are made of stoneware.
+storybook: She read a storybook to her son.
+storyteller: The storyteller held the children spellbound.
+strategy: The company needs a new strategy.
+stratosphere = noun | The layer of the atmosphere above the one where weather happens, about 10 to 50 km above the Earth.
+stratosphere: The ozone layer lies in the stratosphere.
+streaming: Streaming has replaced DVDs for most viewers.
+structuralism = noun | A way of studying language, culture or literature that looks at the underlying structures and relationships within them.
+structuralism: Structuralism shaped literary theory in the 1960s.
+stucco: The house has white stucco walls.
+stupor: He woke from a drunken stupor.
+subjective: Taste in music is subjective.
+sublime = adjective | So beautiful or excellent that it inspires awe.
+sublime: The view from the mountain was sublime.
+subnet: Each department has its own subnet.
+subplot: The romance is just a subplot.
+subroutine: The program calls a subroutine to sort the list.
+subsidiary: The firm is a subsidiary of a larger group.
+substantiate: Can you substantiate your claims?
+subtext = noun | A meaning that is not stated directly but can be understood.
+subtext: The subtext of the scene is jealousy.
+succinct: Her answer was succinct.
+suffrage: Women's suffrage was won in 1918 in Britain.
+sullen: The sullen teenager refused to speak.
+supercilious: The waiter gave us a supercilious look.
+supercomputer: The supercomputer predicts the weather.
+superconductor: A superconductor carries electricity with no loss of energy.
+superficial = adjective | Existing only on the surface; not deep or thorough.
+superficial: The cut was only superficial.
+supernova: The supernova was visible in daylight.
+superposition = noun | In quantum physics, the ability of a system to be in several states at once until it is measured.
+superposition: Quantum computers rely on superposition.
+supine: He lay supine on the grass.
+supplier: The shop changed its coffee supplier.
+supply = noun | An amount of something available for use.
+supply: The town's water supply was cut off.
+supposition: The theory is based on pure supposition.
+surfeit = noun | Too much of something.
+surfeit: There was a surfeit of food at the party.
+surplus: The government ran a budget surplus.
+surrealism: Dalí was a leading figure of surrealism.
+surrealist: The surrealist painted melting clocks.
+surreptitious: She took a surreptitious glance at her phone.
+suspense: The film kept us in suspense until the end.
+suzerain: The empire acted as suzerain over the smaller states.
+swift = adjective | Happening quickly or promptly.
+swift: Thank you for your swift reply.
+sycophant: The boss was surrounded by sycophants.
+syllable: "Water" has two syllables.
+syllabus: The syllabus lists all the books for the course.
+syllogism: All men are mortal; Socrates is a man; so Socrates is mortal. That is a syllogism.
+symbiosis: The clownfish and the anemone live in symbiosis.
+symbolism: The dove carries a symbolism of peace.
+symmetry: The building's symmetry is pleasing to the eye.
+sympathy: We sent our sympathy to the family.
+symphony = noun | A long piece of music for an orchestra, usually in four movements.
+symphony: Beethoven wrote nine symphonies.
+symposium: She spoke at a symposium on climate change.
+synaesthesia: "A loud shirt" is an example of synaesthesia.
+synapse: Signals cross the synapse between nerve cells.
+synchronic: A synchronic study looks at English as it is spoken today.
+syndicate: A syndicate of investors bought the club.
+synecdoche: Calling a car "wheels" is synecdoche.
+synergistic: The two drugs have a synergistic effect.
+synergy = noun | The extra benefit when two or more people or things work together.
+synergy: The merger created synergy between the two firms.
+synesthesia: The poet's synesthesia describes colours as sounds.
+synopsis: Read the synopsis on the back cover.
+syntax: The sentence's syntax is confusing.
+synthesis: Her essay is a synthesis of several theories.
+synthetic: Nylon is a synthetic fibre.
+systematic: They made a systematic search of the house.
+tableau: The actors froze in a dramatic tableau.
+tablet: She reads books on her tablet.
+tactful: It was a tactful way of saying no.
+tadpole: The tadpoles turned into frogs.
+tambourine = noun | A small drum with metal discs around the edge that jingle when it is shaken.
+tambourine: She shook the tambourine in time with the music.
+tangential = adjective | Only slightly connected to the main subject.
+tangential: His comment was tangential to the discussion.
+tango = noun | A passionate dance from Argentina, or music for it.
+tango: They danced the tango.
+tantamount = adjective | Equal in effect or seriousness to something.
+tantamount: His silence was tantamount to a confession.
+tapestry: A huge tapestry hangs in the great hall.
+target = noun | A goal to aim for, or something you aim at.
+target: We hit our sales target.
+tariff: The government put a tariff on imported steel.
+tautology = noun | Saying the same thing twice in different words.
+tautology: "A free gift" is a tautology.
+tax: Income tax is taken from your pay.
+taxonomy: Taxonomy classifies living things into groups.
+technique: She has a good technique for remembering names.
+tectonic: Tectonic plates move a few centimetres a year.
+tedious: The journey was long and tedious.
+telecommute: She telecommutes three days a week.
+teleconference: The teleconference linked offices in five countries.
+telehealth: Telehealth lets patients see a doctor from home.
+telemedicine: Telemedicine brings specialists to rural areas.
+telemetry: Telemetry from the rocket was sent back to the ground.
+teleology: Teleology asks what things are for.
+teleoperation: Surgeons used teleoperation to control the robot.
+telescope: We saw Saturn's rings through a telescope.
+telomere: Telomeres get shorter as cells divide.
+telos: For Aristotle, happiness is the telos of human life.
+tempera: The icon is painted in egg tempera.
+temperament = noun | A person's nature, especially as it affects how they behave.
+temperament: She has a calm temperament.
+temperature: The temperature dropped below freezing.
+tempo = noun | The speed of a piece of music.
+tempo: The song has a fast tempo.
+tenacious = adjective | Holding firmly to something; determined.
+tenacious: She is a tenacious defender of human rights.
+tenant: The tenant pays rent every month.
+tendentious: The article was a tendentious attack on the government.
+tenebrism: Caravaggio is famous for his tenebrism.
+tenebrous: They entered the tenebrous forest.
+tenet: Non-violence is a key tenet of the movement.
+tenor = noun | The highest ordinary male singing voice, or a singer with this voice.
+tenor: The tenor sang a beautiful aria.
+tentative = adjective | Not certain or fixed; hesitant.
+tentative: We made tentative plans to meet on Friday.
+tenure = noun | The period of time someone holds a job or position.
+tenure: During his tenure as mayor, crime fell.
+terabyte = noun | A unit of computer storage equal to about a million million bytes.
+terabyte: The laptop has a one-terabyte hard drive.
+teraflop: The supercomputer can perform hundreds of teraflops.
+teratogen: Alcohol is a teratogen and should be avoided in pregnancy.
+tercet: The poem ends with a tercet.
+termagant: The play's termagant scolds everyone around her.
+terminal: Type the command into the terminal.
+terminology: Medical terminology can be confusing.
+terracotta = noun | A brownish-red clay that has been baked, used for pots and tiles.
+terracotta: The terracotta pots were full of herbs.
+terrestrial = adjective | Relating to the Earth or to land.
+terrestrial: Most terrestrial animals breathe air.
+tessitura: The role has a high tessitura.
+tetralogy: Wagner's Ring cycle is a tetralogy of operas.
+tetrameter: The poem is written in iambic tetrameter.
+textbook: Open your textbook at page fifty.
+thane: Macbeth was the Thane of Glamis.
+theater: We went to the theater to see a play.
+thematic = adjective | Relating to a subject or theme.
+thematic: The exhibition is arranged in thematic sections.
+theme = noun | The main subject or idea of a talk, book or piece of art.
+theme: Love is the main theme of the novel.
+theorem: Pythagoras' theorem is about right-angled triangles.
+theory: Darwin's theory of evolution changed science.
+thermal: She wore thermal underwear in the snow.
+thermocline: Divers felt the cold water below the thermocline.
+thermodynamics: The laws of thermodynamics govern engines.
+thesis = noun | A long essay written for a university degree, or an idea that someone argues for.
+thesis: She wrote her thesis on renewable energy.
+threnody: The poet wrote a threnody for her friend.
+thrifty: Thrifty shoppers buy in bulk.
+thriller: The thriller kept me up all night.
+throne = noun | The ceremonial chair of a king or queen, or their power.
+throne: The prince came to the throne at eighteen.
+throughput: The new server doubled the network's throughput.
+thumbnail = noun | A small version of a picture, used as a preview.
+thumbnail: Click the thumbnail to see the full photo.
+# had a dictionary example, but an off headline or poor example
+sluggish = adjective | Moving or working slowly.
+sluggish: The economy has been sluggish this year.
+solar: Solar panels cover the roof.
+solid = noun | A substance that keeps its shape, unlike a liquid or gas.
+solid: Ice is water in solid form.
+stage = noun | The raised floor in a theatre where actors perform.
+stage: The band walked on stage.
+stagnant: Mosquitoes breed in stagnant water.
+source = noun | A place, person or thing that something comes from.
+source: The journalist would not reveal her source.
+summary = noun | A short statement of the main points.
+summary: Write a summary of the chapter.
+syndicate: A syndicate of banks lent the money for the new stadium.
+tacit: They had a tacit agreement not to talk about it.
+tale: He told a tale of pirates and treasure.
+tenuous = adjective | Very weak or slight.
+tenuous: The link between the two events is tenuous.
+texting: Stop texting at the dinner table.
+texture: The fabric has a soft texture.
+# ─── tid – z ───
+tide: The tide comes in twice a day.
+timeline = noun | A list or chart of events in the order they happened.
+timeline: The museum shows a timeline of the war.
+timestamp = noun | A record of the date and time when something happened.
+timestamp: Every message has a timestamp.
+tirade: He launched into a tirade about the traffic.
+tissue: Muscle tissue repairs itself after exercise.
+tmesis: "Abso-blooming-lutely" is an example of tmesis.
+toccata: The organist played Bach's Toccata and Fugue.
+toggle = noun | A switch or button that turns a setting on and off.
+toggle: Tap the toggle to turn on dark mode.
+tokenize: The payment system tokenizes card numbers so they are never stored.
+tondo: Michelangelo's tondo shows the Holy Family in a circle.
+tone: I didn't like the tone of his email.
+tontine: In a tontine, the last surviving investor takes everything.
+toolbar: The save button is on the toolbar.
+topic = noun | A subject that people talk or write about.
+topic: Climate change was the main topic of the debate.
+topography = noun | The shape and features of the land in an area, such as hills and rivers.
+topography: The map shows the island's rugged topography.
+topology = noun | The way the parts of a network are arranged and connected.
+topology: The office network uses a star topology.
+torpor: The heat left everyone in a state of torpor.
+touchpad: Scroll with two fingers on the touchpad.
+touchscreen: The kiosk has a touchscreen.
+toxin: Some mushrooms contain a deadly toxin.
+tractable: The problem turned out to be more tractable than we feared.
+trade = noun | The buying and selling of goods, or a skilled job.
+trade: Trade between the two countries has grown.
+trademark: The swoosh is a famous trademark.
+tradition: Eating turkey at Christmas is a family tradition.
+tragedy: Romeo and Juliet is a tragedy.
+tragic = adjective | Causing great sadness, especially involving death or suffering.
+tragic: The tragic accident shocked the town.
+tragicomedy: The film is a tragicomedy about a failing circus.
+trajectory: The ball's trajectory took it over the wall.
+tranquil: The lake was tranquil at dawn.
+transcoding = noun | Converting video or audio from one digital format to another.
+transcoding: Transcoding the video for mobile took an hour.
+transcript = noun | A written copy of something spoken, or an official record of a student's courses and grades.
+transcript: The university sent a copy of her transcript.
+transhumanism: Transhumanism imagines humans enhanced by technology.
+transistor: A modern chip contains billions of transistors.
+transitive = adjective | In grammar, describing a verb that takes a direct object.
+transitive: "Kick" is a transitive verb, as in "kick the ball".
+transitory: Fame can be transitory.
+transpiration: Transpiration draws water up from a plant's roots.
+treasury = noun | The government department that manages a country's money.
+treasury: The Treasury announced new tax rules.
+treatise: He wrote a treatise on economics.
+treaty: The two nations signed a peace treaty.
+tremolo: The guitar has a tremolo effect.
+tremulous: She answered in a tremulous voice.
+trenchant = adjective | Sharp, clear and forceful in expression.
+trenchant: She is a trenchant critic of the government.
+tribal = adjective | Relating to a tribe or tribes.
+tribal: The tribal elders met to settle the dispute.
+tribe: The tribe lived along the river.
+tribunal: The tribunal ruled in her favour.
+tributary = noun | A river or stream that flows into a larger river.
+tributary: The Missouri is a tributary of the Mississippi.
+tribute = noun | Something said or done to show respect or admiration.
+tribute: The concert was a tribute to the late singer.
+trio: A jazz trio played in the bar.
+triptych: The altar holds a painted triptych.
+trireme: The Athenian fleet had two hundred triremes.
+triumvirate: Caesar, Pompey and Crassus formed the First Triumvirate.
+trivial: Don't worry about such trivial details.
+trochee: "Garden" is a trochee.
+trope: The "chosen one" is a common trope in fantasy.
+tropism: A plant bending toward light is a form of tropism.
+tropology: Medieval preachers used tropology to draw moral lessons from scripture.
+troposphere: Weather happens in the troposphere.
+troubadour: The troubadour sang of courtly love.
+troubleshoot: The engineer troubleshot the network problem.
+truce: The two sides agreed to a truce.
+truckle = verb | To submit or behave humbly towards someone more powerful.
+truckle: He refused to truckle to the new boss.
+tsar = noun | The emperor of Russia before 1917.
+tsar: The last tsar was Nicholas II.
+tsunami = noun | A huge sea wave caused by an earthquake or volcano under the sea.
+tsunami: The tsunami destroyed coastal villages.
+tumult: Her voice was lost in the tumult.
+tune: She hummed a cheerful tune.
+turmoil = noun | A state of great confusion or disturbance.
+turmoil: The country was in political turmoil.
+turpitude: The lawyer was struck off for moral turpitude.
+turret = noun | A small tower on a building, or a rotating structure on a tank holding a gun.
+turret: The castle has four turrets.
+tutor = noun | A private teacher, or a teacher responsible for a small group of students.
+tutor: She hired a maths tutor for her son.
+typology: The study offers a typology of leadership styles.
+tyrannicide: Brutus justified Caesar's murder as tyrannicide.
+tyranny: The people rose up against tyranny.
+ubiquity: The ubiquity of smartphones has changed how we live.
+ukulele: He strummed a tune on his ukulele.
+ultraviolet: Sunscreen protects against ultraviolet rays.
+umbrage: She took umbrage at his remark.
+unassuming: The star was friendly and unassuming.
+unctuous = adjective | Excessively flattering or friendly in a way that seems insincere.
+unctuous: The unctuous salesman kept calling me "my friend".
+understatement = noun | A statement that makes something seem less important or serious than it really is.
+understatement: Calling the storm "a bit windy" was an understatement.
+underwrite: The bank agreed to underwrite the loan.
+unflappable: The unflappable pilot landed safely.
+unfollow: She unfollowed him after the argument.
+uninstall: Uninstall the app if you no longer use it.
+universalism: The charter's universalism applies human rights to everyone.
+univocal: A legal term should be univocal, with one clear meaning.
+unscrupulous: Unscrupulous landlords overcharge their tenants.
+upbraid: The coach upbraided the team after the loss.
+uprising: The uprising was crushed by the army.
+uptime: The service promises 99.9% uptime.
+usability: Testing showed problems with the app's usability.
+username: Enter your username and password.
+usufruct: She had the usufruct of the farm for her lifetime.
+usurious = adjective | Charging unfairly high interest on loans.
+usurious: The lender charged usurious rates.
+usurp: The general usurped power in a coup.
+usurper: The usurper seized the throne.
+usury: Medieval law forbade usury.
+utopia: The novel imagines a utopia without money.
+uxorious: The uxorious husband did whatever his wife asked.
+vaccine: The flu vaccine is offered every autumn.
+vacillate = verb | To keep changing your mind.
+vacillate: She vacillated between the two job offers.
+vacuum: Sound cannot travel in a vacuum.
+vague: He gave a vague answer.
+vainglorious: The vainglorious king built statues of himself.
+valiant: The firefighters made a valiant effort.
+validate: The app validates your email address.
+validity = noun | The quality of being logically or legally sound.
+validity: Scientists questioned the validity of the results.
+valuation: The startup's valuation reached a billion dollars.
+vapid: The film's dialogue is vapid.
+vapor: Water vapor rose from the kettle.
+vassal: The vassal swore loyalty to his lord.
+vector = noun | A quantity that has both size and direction, such as velocity; or something that carries a disease.
+vector: Mosquitoes are a vector for malaria.
+vehement: She was vehement in her denial.
+velocity: The bullet left the gun at high velocity.
+venal = adjective | Willing to be bribed; corrupt.
+venal: The venal officials took money from both sides.
+vendor: Street vendors sold hot chestnuts.
+venerable: The venerable professor retired at ninety.
+venerate: The saint is venerated across the country.
+veneration: Their veneration of their ancestors is deep.
+venture = noun | A new business or project, especially a risky one.
+venture: Their new venture is a vegan bakery.
+verbose: The report is verbose and hard to read.
+verifiable = adjective | Able to be checked or proved to be true.
+verifiable: The article only uses verifiable facts.
+verify: Please verify your email address.
+verisimilitude: The novel's verisimilitude makes it feel like a true story.
+verismo: Puccini's operas belong to the verismo tradition.
+versatile: She is a versatile actress.
+verse = noun | Writing arranged in lines with a rhythm, or a group of lines in a poem or song.
+verse: The second verse of the song is my favourite.
+vertebrate: Fish, birds and mammals are vertebrates.
+vestigial: The human appendix is a vestigial organ.
+veteran: The war veteran laid a wreath.
+vex: The question vexed him for years.
+viability: The bank doubted the viability of the plan.
+viable = adjective | Capable of working successfully.
+viable: Solar power is now a viable alternative.
+vibrato: The singer's vibrato was beautiful.
+vicarious = adjective | Felt through the experiences of another person.
+vicarious: She got vicarious pleasure from her son's success.
+videogame: He spent the weekend playing a videogame.
+viewpoint: Try to see it from her viewpoint.
+vignette = noun | A short, vivid description or scene.
+vignette: The book is a series of vignettes from village life.
+vigor: She attacked the task with vigor.
+viking: The Vikings sailed to Iceland.
+villain: The villain kidnapped the princess.
+villanelle: "Do not go gentle into that good night" is a villanelle.
+vindictive: The vindictive boss punished anyone who disagreed.
+violin: She has played the violin since she was six.
+violinist: The violinist tuned her instrument.
+virtualize: The company virtualized its servers to save space.
+virtuoso = noun | A person highly skilled in music or another art.
+virtuoso: The pianist is a true virtuoso.
+virulent = adjective | Extremely harmful or bitterly hostile.
+virulent: A virulent strain of flu spread quickly.
+virus: The common cold is caused by a virus.
+viscoelastic: Memory foam is a viscoelastic material.
+viscosity: Honey has a high viscosity.
+vital = adjective | Absolutely necessary or essential.
+vital: Exercise is vital for good health.
+vitriolic = adjective | Filled with bitter criticism or hatred.
+vitriolic: The critic wrote a vitriolic review.
+vituperate: The columnist vituperated against the new law.
+vivacious: Their vivacious host made everyone laugh.
+vivid: She has vivid memories of her childhood.
+vizier: The grand vizier advised the sultan.
+vocabulary = noun | All the words a person knows or uses, or the words of a language.
+vocabulary: Reading widely will improve your vocabulary.
+vocalist: The band has a new vocalist.
+vociferous: The plan met with vociferous opposition.
+voicemail: She left a message on his voicemail.
+volcano: The volcano erupted last year.
+voluble: The voluble guide never stopped talking.
+vorticism: Vorticism celebrated machines and sharp angular forms.
+voyage: The voyage across the Atlantic took weeks.
+waltz: The orchestra played a Strauss waltz.
+wane: Interest in the show began to wane.
+wanton = adjective | Deliberate and without reason or care.
+wanton: The vandals caused wanton destruction.
+warfare = noun | The activity of fighting a war.
+warfare: The film shows the horror of trench warfare.
+warranty: The laptop has a two-year warranty.
+warrior: The warrior raised his shield.
+wartime: Food was rationed in wartime.
+waspish: She made a waspish remark about his cooking.
+watercolor: She painted the harbour in watercolor.
+wavelength: Red light has a longer wavelength than blue.
+wearable = noun | A small electronic device worn on the body, such as a smartwatch or fitness tracker.
+wearable: Her wearable tracks her heart rate.
+weather: The weather was perfect for a picnic.
+webcam: Turn on your webcam for the meeting.
+webcast: The concert was shown as a live webcast.
+webmaster: Contact the webmaster to report a broken link.
+webpage: Bookmark the webpage so you can find it later.
+website: The museum's website lists opening times.
+whimsical: The book has whimsical illustrations.
+wholesale: The shop buys its goods at wholesale prices.
+wholesome: The farm serves simple, wholesome food.
+wiki: The team keeps its notes in a wiki.
+winsome: She gave a winsome smile.
+wireframe = noun | A simple outline drawing of a web page or app screen, showing its layout.
+wireframe: The designer sketched a wireframe of the home page.
+witty = adjective | Clever and amusing.
+witty: Her speech was witty and warm.
+woe: He told us his tale of woe.
+woodcut: The book is illustrated with woodcuts.
+woodwind: The flute and clarinet belong to the woodwind section.
+wordplay: The poem is full of clever wordplay.
+wordsmith = noun | A skilled user of words.
+wordsmith: The speechwriter is a gifted wordsmith.
+workflow = noun | The sequence of steps through which a piece of work passes.
+workflow: The new software streamlines our workflow.
+workforce: The company's workforce has doubled.
+workstation: Each designer has a powerful workstation.
+wry = adjective | Using dry, mocking humour.
+wry: He gave a wry smile.
+xerophyte: The cactus is a xerophyte.
+yearning = noun | A strong feeling of wanting something.
+yearning: She felt a yearning for home.
+yield = verb | To produce or provide a result, crop or profit.
+yield: The investment yields five percent a year.
+zaftig = adjective | Pleasantly plump; having a full, rounded figure.
+zaftig: The painter preferred zaftig models.
+zealous: The zealous volunteers worked all night.
+zeitgeist: The song captured the zeitgeist of the sixties.
+zetetic: The philosopher took a zetetic approach, always asking questions.
+zeugma: "She lost her keys and her temper" is a zeugma.
+ziggurat: The ziggurat of Ur still stands in Iraq.
+zoology: She is studying zoology.
+zwitterion: Amino acids exist as zwitterions in water.
+zygote: The zygote divides to form an embryo.
+# had a dictionary example, but an off headline or poor example
+timbre = noun | The particular quality of a sound that makes one voice or instrument different from another.
+timbre: The cello has a warm timbre.
+transient: The pain was only transient.
+truculent = adjective | Eager to argue or fight; aggressively defiant.
+utmost: The matter is of the utmost importance.
+vindicate: The new evidence vindicated her.
+wrath: The boy feared his father's wrath.
+writer: She is a writer of crime novels.
+zest: The orange zest gives the cake a fresh flavour.
+# ─── leftovers ───
+lionize: The press lionized the young footballer.
+truculent: The truculent prisoner refused to cooperate.
+salubrious: The town is famous for its salubrious sea air.
+empirical: The theory has no empirical support.
+flexible: My working hours are flexible.
+explicitly: The sign explicitly forbids swimming.
+reliable: The old car is still reliable.
+magnitude: The earthquake had a magnitude of 7.2.
+magnetosphere: Earth's magnetosphere shields us from solar wind.
+company: She works for a software company.
+income: Her income has doubled since she changed jobs.
+remittance: He sends a monthly remittance to his family abroad.
+interlude: A short musical interlude separated the two acts.
+printer: The printer has run out of paper.

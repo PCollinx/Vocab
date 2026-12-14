@@ -28,7 +28,7 @@ Built with React Native, Expo, TypeScript, and Firebase.
 | Navigation | Expo Router (file-based) |
 | State | Zustand, persisted with AsyncStorage |
 | Backend | Firebase Auth (Google Sign-In + email), Cloud Firestore |
-| Data | [Free Dictionary API](https://dictionaryapi.dev/) behind a shared Firestore cache |
+| Data | Bundled word pack built from the [Free Dictionary API](https://dictionaryapi.dev/) (Wiktionary) |
 | UI | Reanimated (custom animated tab bar), Lottie, custom design system |
 | Native | `expo-notifications`, `expo-speech`, `expo-image-picker` |
 | Monitoring | Sentry |
@@ -38,20 +38,20 @@ Built with React Native, Expo, TypeScript, and Firebase.
 
 ## Architecture Highlights
 
-### Shared word cache — resilient to API outages
+### Bundled word pack — works offline
 
-The public dictionary API has real, observed outages. Word lookups go through three layers:
+Every word the app suggests (daily words, quizzes, categories, word of the day) ships inside the app with its full dictionary entry, so those screens work offline and never wait on the network. Word lookups go through:
 
 ```
 in-memory cache (this session)
-  → shared Firestore cache (every user, every device)
-    → live dictionary API ─ on success, written back to Firestore
+  → bundled word pack (~3,000 curated words)
+    → live dictionary API (searches for any other word)
       → bundled fallback definitions
 ```
 
-The first user to request a word pays for the live lookup; everyone after gets it instantly from Firestore. There's no server and no Cloud Functions — clients read and write the cache directly on Firebase's free tier, and [`firestore.rules`](firestore.rules) enforces who can write and what shape an entry must have, so the cache can't be overwritten with junk. See [`src/services/wordCache.ts`](src/services/wordCache.ts).
+The list lives in [`scripts/wordpack/words.txt`](scripts/wordpack/words.txt), grouped by category and difficulty. [`scripts/buildWordPack.cjs`](scripts/buildWordPack.cjs) fetches each word once from the dictionary API, leaves out words whose main definition is unusable (obsolete senses, "plural of …"), and writes `src/data/wordPack/`. [`scripts/wordpack/report.md`](scripts/wordpack/report.md) lists the counts and every word left out. To add words, edit the list, run `node scripts/buildWordPack.cjs`, and ship the result with an EAS Update.
 
-[`scripts/backfillWordCache.cjs`](scripts/backfillWordCache.cjs) seeds the cache from the curated word list so it has full coverage from day one. It skips words that are already cached, so it's safe to re-run.
+Definitions come from Wiktionary through [dictionaryapi.dev](https://dictionaryapi.dev) and are licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ### Reliable loading on flaky networks
 
@@ -70,11 +70,11 @@ src/
   components/            Shared UI (Text, Button, Card, AnimatedTabBar, ErrorBoundary…)
   constants/             Design tokens — colors, typography, spacing, theme
   context/               Theme provider (light/dark)
-  data/                  Curated word list, fallback words, bonus flashcards
-  services/              Dictionary API, Firestore word cache, Firebase, notifications, Sentry
+  data/                  Word pack, curated word list, fallback words, bonus flashcards
+  services/              Dictionary API, Firebase, notifications, Sentry
   store/                 Zustand app store
   utils/                 Quiz generator
-scripts/                 Firestore cache backfill scripts
+scripts/                 Word pack builder and its word list
 plugins/                 Expo config plugin for Google Services
 firestore.rules          Firestore security rules
 ```

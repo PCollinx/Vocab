@@ -1,7 +1,6 @@
 import { transformAPIResponse, searchWords } from '../services/dictionaryApi';
 import { DictionaryAPIResponse, Word } from '../types';
 
-jest.mock('../services/wordCache', () => ({ getCachedWord: jest.fn(), cacheWordRemotely: jest.fn() }));
 
 const api: DictionaryAPIResponse = {
   word: 'serene',

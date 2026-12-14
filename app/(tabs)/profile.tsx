@@ -1,11 +1,12 @@
 /**
  * Profile: who you are, badges, then settings cards (daily learning,
- * appearance, account). The pieces live in src/components/profile.
+ * appearance, account, about). The pieces live in src/components/profile.
  */
 import { View, StyleSheet, ScrollView, Switch, Pressable, ActivityIndicator, Alert, Linking } from "react-native";
 import { useState } from "react";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Constants from "expo-constants";
 import { useShallow } from "zustand/react/shallow";
 import { SectionLabel, Text } from "../../src/components";
 import { BadgeTile } from "../../src/components/profile/BadgeTile";
@@ -282,6 +283,28 @@ export default function ProfileScreen() {
             </View>
           </>
         )}
+
+        {/* About: credits the licence of the bundled definitions requires */}
+        <SectionLabel>About</SectionLabel>
+        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+          <SettingRow
+            first
+            icon="book"
+            iconBg={colors.background}
+            iconFg={colors.textBody}
+            label="Definitions from Wiktionary"
+            sub="Adapted under CC BY-SA 3.0"
+            onPress={() => Linking.openURL("https://creativecommons.org/licenses/by-sa/3.0/")}
+            accessibilityLabel="Definitions from Wiktionary, adapted under the Creative Commons BY-SA 3.0 licence. Opens the licence."
+          />
+          <SettingRow
+            icon="information-circle"
+            iconBg={colors.background}
+            iconFg={colors.textBody}
+            label="Version"
+            right={<Text variant="plain" style={{ color: colors.textBody }}>{Constants.expoConfig?.version ?? "–"}</Text>}
+          />
+        </View>
       </ScrollView>
 
       <EditProfileSheet

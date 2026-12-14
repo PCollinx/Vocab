@@ -46,15 +46,19 @@ function cleanMeaning(m: WordMeaning): WordMeaning {
  * the dictionary pools them across senses, which put "embankment" (a
  * railway cutting's opposite) next to the verb "cutting".
  * Words without a meanings list only get their definition cleaned.
+ *
+ * Pass `stored` for words from the bundled word pack: their headline sense
+ * was chosen when the pack was built (with the word's category in mind) and
+ * is already first, so it is kept rather than re-ranked.
  */
-export function withPrimarySense(word: Word): Word {
+export function withPrimarySense(word: Word, stored = false): Word {
   const raw = word.meanings;
   if (!raw || raw.length === 0) {
     const definition = cleanDefinition(word.definition);
     return definition === word.definition ? word : { ...word, definition };
   }
   const meanings = raw.map(cleanMeaning);
-  const index = primaryMeaningIndex(meanings);
+  const index = stored ? 0 : primaryMeaningIndex(meanings);
   const meaning = meanings[index];
   const first = meaning.definitions[0];
   if (!first) return word;

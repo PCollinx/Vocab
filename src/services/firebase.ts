@@ -26,7 +26,7 @@ export const auth = isNew
     })
   : getAuth(app);
 
-// ignoreUndefinedProperties: cached Word objects carry optional fields
+// ignoreUndefinedProperties: synced Word objects (bookmarks) carry optional fields
 // (audioUrl, example, etc.) that are often undefined — Firestore otherwise
 // rejects writes containing them outright. initializeFirestore throws if
 // called twice on the same app (e.g. Fast Refresh re-evaluating this

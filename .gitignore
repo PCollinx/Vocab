@@ -46,3 +46,12 @@ sentry.properties
 
 # impeccable design tooling (critique snapshots, mockups, local config)
 .impeccable/
+
+# service-account / store keys (keep these outside the repo; this is a safety net)
+*service-account*.json
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+play-store-key.json
+
+# word pack build: cached dictionary responses
+scripts/wordpack/.cache.json

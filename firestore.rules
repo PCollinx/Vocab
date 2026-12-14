@@ -3,40 +3,15 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Shared dictionary cache, keyed by lowercase word. Content is public
-    // (plain dictionary definitions), so reads are open to anyone.
+    // Old shared dictionary cache, keyed by lowercase word. Current builds
+    // read words from the bundled word pack (src/data/wordPack.ts) and never
+    // touch this; reads stay open only for builds released before the pack.
     //
-    // Writes are create-only: a signed-in client may add a word nobody has
-    // cached yet, but can never change or delete an existing entry, so one
-    // bad actor can't rewrite definitions every other user is served.
-    // Corrections go through the Firebase console / Admin SDK, which bypass
-    // these rules.
+    // No client can write it: every user was served these entries, so letting
+    // apps add them would let anyone who signs up plant a bad definition.
     match /words/{wordId} {
       allow read: if true;
-
-      allow create: if request.auth != null && isValidWord(wordId, request.resource.data);
-      allow update, delete: if false;
-    }
-
-    function isValidWord(wordId, w) {
-      return w.keys().hasOnly([
-          'id', 'word', 'partOfSpeech', 'pronunciation', 'audioUrl',
-          'definition', 'example', 'synonyms', 'antonyms', 'meanings',
-          'category', 'difficulty', 'dateAdded', 'isBookmarked', 'isLearned',
-          'cachedAt'
-        ])
-        && w.keys().hasAll(['word', 'definition', 'cachedAt'])
-        && w.word is string
-        && w.word.lower() == wordId
-        && w.word.size() <= 64
-        && w.definition is string
-        && w.definition.size() > 0
-        && w.definition.size() < 2000
-        && w.cachedAt == request.time
-        && (!('synonyms' in w) || (w.synonyms is list && w.synonyms.size() <= 20))
-        && (!('antonyms' in w) || (w.antonyms is list && w.antonyms.size() <= 20))
-        && (!('meanings' in w) || (w.meanings is list && w.meanings.size() <= 30))
-        && (!('audioUrl' in w) || (w.audioUrl is string && w.audioUrl.matches('https://.*')));
+      allow write: if false;
     }
 
     // Per-user progress (see src/services/userSync.ts). Only the owner can

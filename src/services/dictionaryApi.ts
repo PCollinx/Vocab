@@ -6,7 +6,7 @@
 
 import { Word, WordMeaning, DictionaryAPIResponse, WordCategory } from '../types';
 import { getFallbackWord } from '../data/fallbackWords';
-import { getCachedWord, cacheWordRemotely } from './wordCache';
+import { getPackedEntry } from '../data/wordPack';
 import { withPrimarySense } from '../utils/wordSense';
 import { withCleanRelated } from '../utils/wordFilter';
 
@@ -150,9 +150,9 @@ export function transformAPIResponse(
 
 /**
  * Fetch and return a fully enriched Word.
- * Checked in order: in-memory cache (this session) → shared Firestore cache
- * (every user who's ever requested this word) → the live dictionary API,
- * which — on success — gets written back to the shared cache for next time.
+ * Checked in order: in-memory cache (this session) → the bundled word pack
+ * (offline, covers every curated word) → the live dictionary API (searches
+ * for other words) → the bundled fallback words.
  */
 export async function getWord(
   word: string,
@@ -160,21 +160,21 @@ export async function getWord(
   difficulty?: 'easy' | 'medium' | 'hard'
 ): Promise<Word | null> {
   const cacheKey = word.toLowerCase();
-  // Sense is picked on read, so words already in the shared cache get it too.
+  const packed = getPackedEntry(cacheKey);
   const applyOverrides = (base: Word): Word => withCleanRelated(withPrimarySense({
     ...base,
     ...(category && { category }),
     ...(difficulty && { difficulty }),
-  }));
+  }, !!packed));
 
   if (wordCache.has(cacheKey)) {
     return applyOverrides(wordCache.get(cacheKey)!);
   }
 
-  const shared = await getCachedWord(cacheKey);
-  if (shared) {
-    wordCache.set(cacheKey, shared);
-    return applyOverrides(shared);
+  if (packed) {
+    const base = transformAPIResponse(packed.api, packed.entry.category, packed.entry.difficulty);
+    wordCache.set(cacheKey, base);
+    return applyOverrides(base);
   }
 
   const apiResponse = await fetchWordFromAPI(word);
@@ -184,7 +184,6 @@ export async function getWord(
 
   const result = withCleanRelated(withPrimarySense(transformAPIResponse(apiResponse[0], category, difficulty)));
   wordCache.set(cacheKey, result);
-  cacheWordRemotely(cacheKey, result);
   return result;
 }
 

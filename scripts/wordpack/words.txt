@@ -1,0 +1,455 @@
+# WordWise word list: the source for the bundled word pack.
+# Each '## <category> <difficulty>' line starts a group; words follow, separated
+# by spaces or new lines. A word listed twice keeps its first group.
+# Rebuild the pack after editing: node scripts/buildWordPack.cjs
+
+# ═══ Original curated list and fallback words ═══
+
+## everyday easy
+empathy perseverance candid diligent mundane nostalgic spontaneous versatile amiable integrity
+genuine compassionate
+
+## everyday medium
+sanguine sardonic loquacious taciturn languid gregarious reticent fastidious serendipity ephemeral
+meticulous pragmatic circumspect pensive prudent resolute steadfast tenacious vigilant melancholy
+candor affable incorrigible nonchalant omniscient pedantic plausible ponderous sanctimonious
+trepidation turbulent vehement vindictive belligerent contentious vapid banal clandestine nefarious
+malevolent adamant adulation amicable arduous avarice bolster brusque charlatan coerce cynical
+deference denigrate placate poignant resilient scrupulous prolific prophetic bombastic strident
+erratic fickle impulsive exuberance rapture ecstasy dread consternation repentance venerate
+lionize alleviate exacerbate prohibitive anguish euphoria reverie disquiet chagrin indignation
+revulsion disdain contempt reverence fervor ardor angst infuse eradicate obliterate annihilate
+enmity rapport plethora glut profusion abundance harbinger herald omen longing yearning turmoil
+tumult pandemonium chaos transient fleeting transitory perennial perpetual everlasting cutting
+piercing listless sluggish vivacious exuberant vague rigid inflexible eloquent benevolent
+
+## everyday hard
+perspicacious magnanimous perfidious truculent obsequious recalcitrant supercilious garrulous
+mercurial irascible pusillanimous lugubrious sycophant parsimonious laconic inimical propitious
+obdurate alacrity tenebrous sanguinary felicitous indefatigable insouciant inveterate ineffable
+invidious perfunctory precipitous puerile punctilious quiescent rapacious recondite sartorial
+avaricious profligate bellicose munificent voluble intransigent implacable inexorable imperious
+vitriolic acrimonious censorious assiduous clemency conciliatory cupidity mendacity skulduggery
+grandiloquent limpid salubrious deleterious pernicious lachrymose maudlin dolorous meretricious
+sagacity compunction assuage languor mortification umbrage abhorrence veneration extirpate surfeit
+trenchant effervescent
+
+## academic easy
+subjective coherent concise
+
+## academic medium
+convoluted culpable peripheral profound redress repudiate rigorous provincial rational paradoxical
+spurious mitigate synthetic prescriptive objective nebulous cognition conjecture anthropology
+assertion discourse doctrine fallacy linguistics premise propensity ambiguous ambiguity implicit
+explicit dogma canon maxim proverb deduction induction articulation contemplation perception
+conception apprehension interpretation analysis appraisal critique scrutiny synthesis inference
+abstract methodology
+
+## academic hard
+chicanery ameliorate axiomatic sophistry malfeasance specious palliate transitive intransitive
+epistemology hermeneutics apotheosis ubiquitous dichotomy esoteric semantics axiom etymology
+inductive lexicon equivocal paradigm
+
+## literature easy
+metaphor protagonist narrative
+
+## literature medium
+didactic allegory hyperbole symbolism eloquence verbose euphemism paradox archetype diction
+foil motif onomatopoeia oxymoron satire syntax alliteration irony epiphany prosaic foreshadowing
+rhetoric
+
+## literature hard
+verisimilitude chiasmus synecdoche circumlocution catharsis polemic prosody apostrophe litotes
+pastiche picaresque invective mellifluous juxtaposition anachronism soliloquy elegy pathos anaphora
+euphonious cacophonous apologia ambivalence
+
+## science medium
+amplitude phenomenon empirical anomaly chromosome fermentation trajectory wavelength combustion
+polymer precipitation photosynthesis hypothesis membrane nucleus antibody organism compound
+tissue gene momentum velocity nitrogen plasma acceleration catalyst equilibrium osmosis symbiosis
+mutation
+
+## science hard
+stochastic entropy isotope luminescence quantum antigen
+
+## history easy
+civilization revolution democracy
+
+## history medium
+secularism absolutism suffrage reparation aristocracy imperialism feudalism antiquity allegiance
+decree diplomacy epoch ideology propaganda reformation tyranny tribute abolition crusade aristocratic
+democratic authoritarian anarchic despotic imperial revolutionary socialist sovereignty
+
+## history hard
+hegemony abdication armistice schism sedition protectorate oligarchy theocracy plutocracy plebiscite
+egalitarian
+
+## business easy
+innovation negotiation productivity strategic
+
+## business medium
+exorbitant restitution collateral compliance liquidate liability entrepreneur expedient tangential
+syndicate revenue turnover overhead treasury leverage scalable stakeholder synergy acquisition
+portfolio benchmark dividend
+
+## business hard
+amortize derivative pecuniary indemnify impecunious usurious
+
+## arts easy
+composition texture contrast harmony rhythm
+
+## arts medium
+aesthetic renaissance caricature choreography fresco monochrome perspective ballad overture
+crescendo maestro palette improvisation
+
+## arts hard
+chiaroscuro leitmotif pizzicato libretto fugue concerto nocturne requiem
+
+## technology easy
+bandwidth interface debugging
+
+## technology medium
+redundancy algorithm asynchronous abstraction repository prototype matrix cipher parameter vector
+binary index cache encryption iteration protocol latency
+
+## technology hard
+middleware heuristic concurrent metadata schema kernel
+# ═══ Added December 2026 to balance categories and difficulty ═══
+
+## everyday easy
+abundant accurate adapt adequate admire adore advocate affection aggravate agile alert ally alter ample anticipate
+anxious apathy appetite applaud appreciate apprehensive aspire assemble assert assess assume astonish attentive authentic
+awkward banter bashful bewilder bias blatant bleak blend blissful blunt boast bold boisterous bountiful brisk
+brittle burden calm capable captivate cautious cherish chronic clarify clumsy coax coincide commend commitment
+compatible compel complacent comply composure comprehend concede conceal confide conform conscientious consensus content
+contradict conventional convey cordial courteous covet cozy credible crucial cultivate curious dazzle debris
+decent decisive dedicate defiant deliberate delicate demeanor dependable deprive desolate destiny deter devise
+devote devour dignity dilemma diminish discreet dismal dispel disperse distinct diverse docile dormant drastic
+dwindle eager earnest eccentric elated elusive embark embrace emerge eminent endeavor endure energetic enhance
+enigma enormous enthusiasm envious essential evade evident exaggerate exasperate excel exhilarating expand expectation
+expertise exquisite extravagant fascinate feasible feeble ferocious fiasco flaw flexible flourish fluent forfeit
+fortitude fragile frantic frivolous frugal furious futile gallant generous gesture glimpse gloomy gratitude
+grateful grievance grim grudge gullible haggard hamper haphazard hardship hasty haughty hazardous hesitant
+hilarious hinder hostile humble humid hypocrite idle ignite illuminate immaculate imminent impartial impatient
+impeccable impose impulse inclined indifferent indulge inevitable infamous inquisitive insight insolent inspire
+intact intimidate intrepid intricate intrigue intuition invaluable irate jovial jubilant keen lavish lenient
+lethargic linger lofty loyal lucid lucrative luminous lurk luxurious majestic meager mediocre mellow menace
+merit mimic miserly modest morale mourn mutual naive negligent nimble nourish novice nurture oblige oblivious
+obscure obsolete obstacle obstinate ominous opulent optimism ordeal outrageous overwhelm pacify parched peculiar
+persuade pessimist petty placid plight ponder potent precise predicament prestige prevail pristine procrastinate
+prominent prompt prosper provoke prudence punctual quaint quarrel ravenous realm rebuke reckless reconcile
+refine refuge reluctant remedy remorse replenish resent resourceful retain retaliate revive robust rowdy
+rustic savor scarce scold serene shrewd sincere skeptical sleek sluggard solemn solitary somber soothe
+sparse spiteful stagnant stamina stern stifle stubborn subtle sullen superb superficial surpass susceptible
+swift sympathy tactful tedious temperament tentative thrifty thrive timid tolerant tranquil trivial unanimous
+uncanny unique urgent utmost valiant valid vast venture verify vibrant vigor vital vivid vulnerable wary
+weary whimsical wholesome wistful witty woe wrath zeal zealous zest
+
+## everyday medium
+aberration abrasive abscond acquiesce acumen admonish adroit affluent aloof amenable animosity antagonize apprehend
+arbitrary audacious austere banish beguile berate besmirch blithe bravado buoyant cajole callous capricious
+caustic chastise churlish clamor coalesce cogent complicit condescending conducive connoisseur contrite copious
+coy credulous cursory curt debacle debilitate decorum defunct demure deride despondent destitute devious
+diffident disconcert disgruntled disparage disparity dispassionate disseminate divulge dogmatic dubious duplicity
+ebullient effrontery egregious elicit embellish emulate enervate engender enigmatic entice erudite exemplary
+exonerate expedite extol facetious fallible fervent fetter flagrant flippant forlorn fortuitous frenetic
+fulsome furtive gaffe gauche glib gratuitous grandiose guile hackneyed hapless heedless histrionic hubris
+idiosyncrasy ignominious impasse impervious impetuous impudent inane incessant incisive indolent indomitable
+ingenuous inscrutable insipid insolvent intrepidity jaded jocular judicious lackadaisical lament lethargy listless
+lucidity malaise malign malleable meander mettle mirth misanthrope morose myriad nadir nonplussed nostalgia
+novel obstreperous officious onerous opportune ostentatious paltry panacea pariah paucity penchant penitent
+petulant pithy placate plaintive plausibility precocious pretentious proclivity prodigal prodigious propriety
+quandary querulous quixotic rancor raucous recluse remiss replete resplendent restive ruminate sagacious
+scathing serenity slovenly solace sporadic squander staid stoic stupor sublime succinct superfluous
+surreptitious tacit tantamount tirade torpid tremulous unassuming unflappable unscrupulous upbraid vacillate
+venerable vex vicarious vindicate virulent wane wanton wily wreak wry
+
+## everyday hard
+abject abnegation abstemious accolade acerbic adumbrate alacritous anodyne antediluvian apoplectic approbation
+arrant asperity atrabilious avuncular badinage blandishment bloviate bonhomie brummagem cantankerous captious
+chimerical choleric coruscate crapulous curmudgeon dilatory dissemble ebullience effulgent egress embroil
+ennui equanimity excoriate execrable fatuous feckless fecund flummox fractious froward fustian
+gainsay gormless grandiosity hirsute hortatory impecuniosity importune imprecation inchoate indolence ineluctable
+inimitable insalubrious insuperable intractable jejune jeremiad juggernaut lassitude lubricious maladroit
+malinger mawkish mendacious meretriciousness misprision mordant mulct nugatory obloquy obtuse odious
+opprobrium otiose panegyric pecksniffian pellucid perambulate peremptory perspicuity petrichor phlegmatic
+pique platitudinous plenitude pococurante portentous probity prolixity pulchritude quiddity quotidian rambunctious
+rebarbative refulgent remonstrate risible rodomontade saturnine scurrilous sententious solipsism somnolent
+splenetic supine tendentious termagant torpor tractable truckle turpitude unctuous uxorious vainglorious
+venal vituperate vociferous waspish winsome xenial zaftig
+
+## academic easy
+abstract academic accumulate acknowledge adjacent advocate allocate analogy annotate appendix approach approximate
+argument assumption attribute bibliography brief category cite clarification classify coherence collaborate compile
+component comprehensive conclude concept consistent constitute context contradiction contribute criteria curriculum
+data debate define deduce demonstrate derive dissertation distinguish document draft emphasize enumerate
+equivalent essay estimate evaluate evidence examine exemplify explanation explicitly framework fundamental generalize
+glossary grammar graph hierarchy highlight identify illustrate implication imply indicate infer insight integrate
+interpret investigate journal justify lecture literacy logic maintain major method minor modify notion
+objective obtain outline paraphrase perspective plagiarism precise predict preface principle priority procedure
+proficient prove publication qualify quotation rationale reasoning reference refute relevant reliable research
+review revise scholar scholarship section seminar significant source specify statistic structure summarize
+summary survey symposium technique terminology textbook theorem theory thesis topic transcript tutor validate
+variable verify viewpoint vocabulary
+
+## academic medium
+abstraction accreditation adjudicate aggregate allude amalgamate analogous antithesis apposite arbitrate articulate
+ascertain assimilate attest canonical caveat circumscribe codify cogency collate commensurate compendium
+concomitant conflate connotation construe contend contingent conundrum corollary corroborate credence critique
+delineate denote deprecate desideratum digress discern discrepancy discrete disputation dissonance distill elucidate
+emanate empiricism encapsulate engender enumerate epitome equitable erroneous exegesis exhaustive expound
+extrapolate facilitate falsify formulate hypothetical immutable impartiality impetus incongruous inculcate
+indeterminate inherent innate integral interdisciplinary intrinsic invalidate juxtapose lucid marginalia mitigation
+modality nomenclature normative nuance objectivity ostensible paradigmatic paragon pedagogy permeate pertinent
+plagiarize postulate pragmatism precept predicate preponderance presuppose prevalent proponent provisional quantify
+reciprocal reconcile reductive reiterate relativism replicate rubric salient semester stipulate subsequent
+substantiate supposition syllabus synopsis systematic tautology tenet tenuous thematic treatise typology
+univocal validity verifiable viable
+
+## academic hard
+abductive aleatory analysand anamnesis antinomy aporia apodictic apriorism casuistry categorical
+chrestomathy contrapositive deontology desuetude dialectic dialectical dianoetic disquisition eidetic emendation
+encomium enthymeme epistemic eristic eschatology excursus exegetical florilegium gnoseology hermeneutic heterodox
+historiography homiletics hypostasis idiographic ipseity isagoge lacuna logomachy maieutic metonymy mimesis
+monograph nomothetic noumenon ontology orthodoxy palimpsest paralogism pedagogue periphrasis phenomenology
+philology positivism praxis prolegomenon propaedeutic prosopography psychometrics quodlibet recension reification
+scholasticism semiotics solecism stemmatics structuralism syllogism synchronic diachronic taxonomy teleology
+telos tropology universalism verificationism zetetic
+
+## literature easy
+action adventure anecdote antagonist author autobiography biography chapter character characterization climax comedy
+conflict couplet dialogue drama epic epilogue fable fairytale fantasy fiction folklore genre glossary heroine
+hero imagery legend limerick literal memoir mood myth mystery narrator nonfiction novel novella novelist ode
+paragraph parody personification playwright plot poem poet poetry prologue prose protagonist pun quatrain
+resolution rhyme romance saga scene script sequel setting simile sonnet stanza storyteller suspense symbol
+tale theme thriller tragedy verse villain writer manuscript paperback hardcover bestseller
+mythology nursery chronicle diary journal tragic heroic lyric lyrical poetic narrate recite recital
+anthology edition editor footnote headline index preface publisher reader readership storyline subplot
+tone viewpoint wordplay
+
+## literature medium
+allusion ambiguity anagram antihero aphorism apostrophe archaism assonance ballade bard bildungsroman cadence
+caesura canto colloquialism conceit connotation consonance denouement dirge dystopia elision enjambment
+epigram epigraph epistolary epithet euphony exposition farce fiction foreshadow gothic hagiography
+hubris idyll imagism invocation lampoon malapropism melodrama metaphysical meter metonym modernism monologue
+naturalism neologism nemesis omniscience pantoum paradox parable paraphrase pastoral pentameter persona
+peripeteia picaresque polemic postmodernism realism refrain romanticism sarcasm satirical sestet sonneteer
+spoonerism subtext surrealism syllable symbolist synopsis tercet tetrameter threnody tragicomedy
+trope understatement utopia vernacular vignette villanelle zeugma octave elegiac fable fabulist raconteur
+ironic hyperbolic allegorical apocryphal archetypal bathos burlesque calligram chronotope dactyl iamb
+trochee spondee anapest ekphrasis panegyric
+
+## literature hard
+acrostic amphibrach anacoluthon anadiplosis anagnorisis analepsis antanaclasis antimetabole apocope aposiopesis
+asyndeton bowdlerize catachresis cento chiasmic clerihew dithyramb ecphrasis encomiastic epanalepsis epanorthosis
+epistrophe epizeuxis euphuism exemplum ghazal hamartia hendiadys heteroglossia hypallage hypotaxis
+intertextuality isocolon kenning litany logorrhea meiosis metalepsis metafiction paralipsis parataxis
+paronomasia periphrastic polyptoton polysyndeton prolepsis prosopopoeia scansion sesquipedalian
+skaldic stichomythia synaesthesia synesthesia tmesis zoomorphism belletrist bibliophile bowdlerism doggerel
+epyllion euphuistic exegete fabliau georgic grotesquerie hagiographer homeric hudibrastic jongleur juvenilia
+lacrimose marginalia miscellany octavo pasquinade philippic picaro roundel sapphic scop sestina
+skald tetralogy troubadour versification
+
+## science easy
+absorb acid algae amphibian anatomy aquatic atmosphere atom bacteria biology botany carbon cell chemical chemistry
+climate comet compass condense conductor constellation crater crystal density diet digestion dinosaur dissolve
+ecology ecosystem electricity electron element embryo energy enzyme erosion evaporate evolution experiment extinct
+fossil friction galaxy gas genetics geology germ glacier gravity habitat hibernate hormone hurricane hydrogen
+insect invertebrate laboratory larva lava liquid magnet magnetic mammal mass matter metabolism meteor microscope
+mineral mixture molecule moisture nutrient nutrition observation orbit organ oxygen parasite particle pendulum
+planet pollen pollution predator prey protein radiation reptile research respiration satellite sediment skeleton
+solar solid solution species spectrum telescope temperature theory tornado toxic universe vaccine vertebrate
+virus volcano volume weather astronaut asteroid biome canopy carnivore herbivore omnivore climate fungus
+mollusk nectar organic oxygenate photon pollinate sapling seedling sprout tadpole tide tsunami vapor
+
+## science medium
+adaptation aerobic allele alloy anaerobic antibiotic aquifer asymmetry atrophy biodiversity biosphere buoyancy
+calibrate capillary catalysis centrifuge chlorophyll circadian coagulate cohesion conduction convection corrosion
+cytoplasm decomposition diffusion dilute dominant ecological electrolyte endemic endocrine epidemic equation
+exothermic endothermic fission fusion genome germinate gestation heredity homeostasis hybrid hydraulic
+hypothermia immunity incubate inertia infrared insulator ion isobar kinetic latitude longitude magnitude
+meiosis metamorphosis microbe microorganism mitosis molecular mutate neuron neutron nocturnal oscillate oxidation
+pathogen periodic permeable pigment placebo plankton potential proton recessive refraction reflection
+replicate resonance saturation sedimentary seismic semiconductor solstice equinox spore stimulus stratosphere
+sublimation substrate symmetry synapse tectonic terrestrial thermal topography toxin transpiration ultraviolet
+vacuum variable viscosity wavelength zygote paleontology meteorology astronomy oceanography botanist zoology
+
+## science hard
+adiabatic albedo allosteric anisotropy apoptosis autotroph bioluminescence brachiation chemotaxis chirality
+cladistics commensalism cytokine diamagnetic dimorphism eukaryote prokaryote eutrophication exoplanet ferromagnetic
+gluon hadron haploid diploid heterozygous homozygous hydrophobic hydrophilic isomer isotropic lepton lipid
+magnetosphere mesosphere mitochondria morphogenesis neurotransmitter nucleotide oncogene orogeny ontogeny
+paramagnetic parthenogenesis peristalsis phenotype genotype phylogeny piezoelectric polymerase positron quark
+redshift ribosome speciation spectroscopy stoichiometry superconductor taxonomy thermodynamics thixotropic
+transduction troposphere viscoelastic xerophyte zwitterion anthropocene apogee perigee aphelion perihelion
+biogenesis chemosynthesis cryogenics endosymbiosis entomology epigenetics hemoglobin hydrolysis karyotype
+lysosome nebula neutrino pheromone photosphere plasmid pulsar quasar supernova telomere teratogen thermocline
+tropism vestigial
+
+## history easy
+ancestor ancient archive armada army artifact battle border capital castle census century chronicle citizen
+colony conquer conquest constitution crown culture dynasty emperor empire era exile explorer famine fort
+frontier generation heritage invasion invent invention king kingdom knight legacy liberty medieval migration
+monarch monarchy monument navy nation patriot peasant pharaoh pilgrim pioneer queen rebel rebellion
+reform refugee reign republic revolt royal ruin ruler senate settlement settler siege slavery soldier
+throne timeline trade treaty tribe truce victory voyage warrior castle dungeon fortress emperor viking
+gladiator samurai crusader explorer conquistador discovery independence nationalism parliament president
+veteran wartime warfare tradition tribal rebellion archaeology archaeologist excavate expedition
+
+## history medium
+absolutist abolitionist allied annexation antebellum appeasement aristocrat autocracy autonomy barbarian bastion
+blockade bourgeoisie bureaucracy caliphate cartography chivalry colonialism colonize confederacy confederation
+conscription coup courtier czar dictator dictatorship diaspora dissident edict embargo emancipation emissary
+enlightenment envoy expansionism fascism federalism fiefdom guerrilla guild hierarchy iconoclast incursion
+industrialization insurgency insurrection junta legion mandate mercantilism mercenary militia monarchist
+mutiny nomad nomadic partition patrician plebeian pogrom precedent proletariat ratify regime regent reparations
+repression restoration sanction secession serf serfdom sovereign suzerain tariff tribunal tributary truce
+tsar usurp usurper vassal viceroy uprising martial chancellor consul ambassador regency regicide crusade
+pilgrimage renaissance reformation inquisition armistice
+
+## history hard
+anabasis antecedent apartheid autarky bailiwick boyar burgher caudillo condottiere corvee demagogue diarchy
+duumvirate ecumenical enfeoffment ethnarch exarch gerontocracy hegemon helot heptarchy hetman historicism
+irredentism janissary kleptocracy latifundia levee liege manorial margrave matriarchy meritocracy
+mesolithic neolithic paleolithic ochlocracy palatine patriarchy patrimony pentarchy praetorian primogeniture
+proconsul prorogue putsch quisling realpolitik reconquista revanchism satrap satrapy seigneur seneschal
+shogunate stadtholder suzerainty tetrarchy thane theocrat triumvirate tyrannicide vizier zeitgeist
+interregnum hagiocracy annals chronicler numismatics palaeography epigraphy sigillography antiquarian
+cenotaph sarcophagus barrow cairn dolmen menhir megalith petroglyph
+
+## business easy
+account accountant advertise agenda agent agreement asset audit balance bank bankrupt bargain benefit
+bid bonus brand budget business buyer capital career cashier client commerce commission company compete
+competitor consumer contract corporate corporation cost credit currency customer deadline debt deficit
+delegate demand deposit discount dividend economy employ employee employer enterprise estimate expense export
+finance financial franchise fund goal growth import income industry inflation insurance interest invest
+investment investor invoice labor launch lease loan logo manager manufacture market marketing merchant
+merger negotiate network offer office partner partnership payment payroll pension pitch profit promote
+promotion purchase quota receipt recession recruit refund resign retail retailer revenue salary sales
+savings schedule shareholder shipment shortage slogan startup stock strategy supplier supply target tax
+tenant trademark transaction unemployment vendor venture wage wholesale workforce
+
+## business medium
+accrue acquisitive actuary amortization arbitrage austerity backlog benchmarking boycott brokerage capitalism
+capitalize cartel collateralize commodity conglomerate consolidate consortium contingency debenture default
+deflation delegation depreciation deregulation diversify downsize efficacy embezzle embezzlement equity
+escrow expenditure fiduciary fiscal forecast freelance gross hedge incentive incorporate incumbent indemnity
+insolvency intermediary inventory leverage levy liquidity litigation logistics lucrativeness macroeconomics
+microeconomics mediate mediation monetary monopoly mortgage oligopoly outsource overhead patent premium
+procurement proprietor prospectus quarterly rebate reconcile reimburse remittance remuneration restructure
+royalty solvency speculate speculation stagflation subsidiary subsidy surplus synergistic tenure turnover
+underwrite valuation viability volatility warranty yield
+
+## business hard
+acquiree amortizable annuity arbitrageur bourse capitation chrematistics compradore consignee consignor
+debtor defalcation demurrage disintermediation dumping emolument encumbrance factoring fungible garnishee
+hypothecate indenture lien malversation mercantile monetize monopsony negotiable novation oligopsony
+peculation perquisite plutocrat promissory rentier securitize seigniorage sinecure subrogation
+tontine usufruct usury venality bailout bellwether blacklist bootstrap boondoggle carpetbagger chattel
+conglomerate covenant duopoly entrepreneurial escheat fiat franchisee franchisor gazump headhunter
+insider kickback moratorium nepotism oligarch payola protectionism receivership sequestration tycoon
+magnate mogul
+
+## arts easy
+abstract acrylic actor actress applause art artist artistic artwork audience ballet band canvas carve ceramic
+choir chorus cinema clay collage color comedy compose composer concert costume craft dance dancer design
+designer director documentary draw drawing easel exhibit exhibition film gallery guitar harp illustration
+illustrator instrument jazz landscape lyrics masterpiece melody mosaic mural museum music musician opera
+orchestra paint painter painting pastel performance perform photograph photography piano poster pottery
+puppet rehearsal rhythm sculpt sculptor sculpture sketch stage studio symphony tempo theater tune violin
+watercolor portrait gallery cartoon animation animator festival encore soloist duet trio quartet
+
+## arts medium
+acoustic adagio allegro anthem aria atelier baroque cadenza calligraphy cameo cantata classicism
+collage connoisseur cubism curator diorama dissonance embellishment encore engraving ensemble etching facade
+filigree finale fresco frieze gothic gouache impasto impressionism inlay installation interlude intermission
+lithograph lithography marionette medley minimalism montage motif muralist neoclassical nuance oeuvre
+ornate pantomime perspective pigment proscenium recital relief repertoire repertory rococo romanticism
+scenography serenade silhouette sonata soprano staccato stucco surrealist symmetry tableau tapestry tenor
+timbre tone triptych virtuoso vignette woodcut xylophone baritone contralto falsetto harmonica cellist
+
+## arts hard
+anamorphosis arabesque bricolage cantilena camerata cartouche chinoiserie chiaroscurist contrapposto crosshatch
+decoupage diptych divertimento ekphrastic entablature entrechat fauvism foreshortening fugato glissando grisaille
+intaglio japonisme leitmotiv madrigal maquette marquetry melisma mezzotint mannerism obbligato ostinato
+passacaglia pentimento pointillism polyphony putto quattrocento rubato scherzo scumble sfumato sinfonia
+sprezzatura tenebrism tessitura toccata tondo vibrato verismo vorticism appoggiatura cartoonist
+chiaroscuro coloratura counterpoint dodecaphonic heterophony homophony melisma recitative sgraffito
+soubrette spiccato tremolo
+
+## technology easy
+app automate automation backup battery blog bookmark broadband browser byte charger chatbot circuit computer
+console cursor cybersecurity database decrypt desktop digital download drone email emoji encrypt firewall
+firmware gadget gigabyte hacker hardware hashtag headphones homepage hyperlink icon install internet joystick
+keyboard kilobyte laptop login malware megabyte microchip microphone modem multimedia network offline online
+password phishing pixel podcast printer processor program programmer ransomware reboot robot robotics router
+satellite scanner screenshot selfie sensor server smartphone smartwatch software spam spreadsheet spyware
+streaming tablet terabyte toolbar touchscreen transistor troubleshoot uninstall update upgrade upload username
+virtual webcam webpage website wireless wiki
+
+## technology medium
+abstraction aggregator analog antivirus archive authentication automaton blockchain bootloader
+botnet buffer bytecode checksum ciphertext codec compiler compression cryptography
+cryptocurrency decompile emulator emulate encode ethernet executable
+fiber framework gigahertz hexadecimal hologram hyperlink infrastructure interactive
+interoperable keystroke legacy logarithm macro mainframe metaverse microprocessor modular nanotechnology
+obsolescence optimize overclock patch peripheral plaintext portable pixelate proxy query
+redundant refactor rendering repository resolution runtime sandbox semiconductor simulation
+simulator subroutine telemetry terminal thumbnail toggle topology username virtualization
+wearable
+
+## technology hard
+asymptotic bijection boolean cache coherence cryptanalysis cybernetics daemon deadlock deterministic
+endianness ergonomics idempotent immutable inheritance
+instantiate interpolate isomorphic kerning lexer memoization middleware monolithic multiplexer mutex nondeterministic
+obfuscate obfuscation orthogonal parallelism parser polymorphism polymorphic recursive
+serialization serialize telemetric teleoperation tokenize transcompile transpile tuple ubiquity
+virtualize amortized latency throughput idempotence encapsulation microservice serverless
+
+# ═══ Top-up for the thinner categories ═══
+
+## technology easy
+ebook emoticon ringtone voicemail printout filename passcode touchpad trackpad screensaver webinar livestream
+hotspot spellchecker texting unfollow unsubscribe videogame chatroom cyberspace ecommerce smartcard motherboard
+megapixel supercomputer workstation freeware shareware adware plugin debugger multitask netbook cyborg
+nanobot teleconference telecommute videoconference webmaster programmable gamer keypad keyword cyberattack
+cyberbully dashboard downtime uptime screencast webcast infographic paywall
+
+## technology medium
+autocomplete autocorrect geolocation geotag analytics wireframe workflow usability telemedicine gamification
+microcontroller multithreading rasterize defragment emulation decryption subnet timestamp keylogger crowdsource
+captcha deepfake dongle chipset gigabit petabyte nanosecond millisecond overclocking crowdfunding hackathon
+netiquette robocall telehealth algorithmic bitrate datastore failover geofence hypertext pagination
+
+## technology hard
+transhumanism microtransaction cryptojacking clickbait doomscrolling enshittification firmware hyperscale
+interoperability metaprogramming microkernel nanometer photolithography qubit superposition teraflop
+transcoding
+
+## arts easy
+banjo cello flute trumpet trombone saxophone clarinet oboe drummer harpist pianist violinist choreographer
+ballerina sitcom screenplay screenwriter cinematography cinematographer stagecraft backstage soundtrack ukulele
+accordion tambourine percussion woodwind crayon stencil origami calligrapher potter embroidery quilt sketchbook
+songwriter vocalist bassist guitarist playwriting filmmaker
+
+## arts medium
+arpeggio diminuendo fortissimo pianissimo andante largo legato prelude etude rhapsody operetta oratorio sonatina
+motet chorale minuet waltz tango flamenco foxtrot pirouette choreograph dramaturgy auteur cinematic monochromatic
+chromatic impressionist expressionism modernist gilding lacquer patina kiln terracotta porcelain earthenware
+stoneware faience
+
+## arts hard
+anacrusis hemiola melismatic sostenuto portamento rallentando accelerando fermata coda ritornello sinfonietta
+partita chaconne bagatelle cloisonne scrimshaw encaustic tempera secco assemblage frottage grattage decalcomania
+
+## literature easy
+storybook novelette wordsmith biographer essayist columnist satirist lyricist memoirist dramatist librarian
+cliffhanger flashback ghostwriter pseudonym quill scribe
+
+## literature medium
+scrivener versifier rhymester poetaster anthologist allusive bibliophilic lexicography lexicographer
+
+## history easy
+chariot catapult longbow moat drawbridge rampart battlement parapet turret citadel garrison cavalry infantry
+legionary centurion crossbow musket galleon trireme caravel longship papyrus hieroglyph cuneiform mummify sphinx
+obelisk ziggurat amphitheater aqueduct
