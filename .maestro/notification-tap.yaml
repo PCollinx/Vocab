@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 name: Tapping a word reminder opens Home on that word (Android)
 tags: [android]
 # Android only: Maestro can't tap notifications on the iOS simulator's

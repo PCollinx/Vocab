@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 # On "Create your account": sign up with ${output.email} / secret123.
 ---
 - extendedWaitUntil:

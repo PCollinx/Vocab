@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 # From Welcome: open log in and submit ${output.email} / ${PASSWORD}.
 ---
 - tapOn:

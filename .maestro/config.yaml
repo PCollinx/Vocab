@@ -1,8 +1,13 @@
 # End-to-end flows. Run against a dev build with Metro running.
 #
-#   iOS simulator:     maestro --device <UDID> test --exclude-tags android .maestro
+#   iOS simulator:     maestro --device <UDID> test -e APP_ID=com.collinspaul.wordwise \
+#                        --exclude-tags android .maestro
 #   Android emulator:  adb reverse tcp:8081 tcp:8081 (plus 9099 and 8080 for the
 #                      Firebase emulators), then maestro --device <id> test .maestro
+#
+# Each flow's appId is ${APP_ID}, defaulting to the Android package
+# com.wordwise.app. iOS uses com.collinspaul.wordwise (Apple had the other ID
+# taken), so iOS runs pass it with -e APP_ID=... as above.
 #
 # Tags:
 #   smoke     needs only Metro

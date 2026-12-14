@@ -121,7 +121,9 @@ npx firebase emulators:start --project demo-wordwise --only auth,firestore
 # Terminal 2: Metro pointed at the emulators
 EXPO_PUBLIC_FIREBASE_EMULATOR=1 npx expo start --dev-client
 # Terminal 3
-npm run test:e2e       # or: maestro --device <simulator UDID> test .maestro
+npm run test:e2e       # Android, or: maestro --device <emulator id> test .maestro
+# iOS simulator: the app ID differs on iOS, so pass it in
+maestro --device <simulator UDID> test -e APP_ID=com.collinspaul.wordwise --exclude-tags android .maestro
 ```
 
 ---

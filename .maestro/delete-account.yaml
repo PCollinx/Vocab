@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 name: Deleting an account removes it for good (needs Firebase emulators)
 tags: [emulator]
 # Start the emulators (npx firebase emulators:start --project demo-wordwise --only auth,firestore)

@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 name: Hitting the daily goal celebrates and leads into a review quiz
 tags: [smoke]
 ---

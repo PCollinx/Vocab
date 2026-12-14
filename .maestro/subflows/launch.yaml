@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 ---
 # Fresh install state, then open the dev build against the local Metro server.
 # (In a release/preview build the deep link is ignored and the app just opens.)

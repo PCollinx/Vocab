@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 name: A quiz runs from Home through to results and back
 tags: [smoke]
 ---

@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 ---
 # Daily words come from the dictionary API, so allow time on a cold start.
 - extendedWaitUntil:

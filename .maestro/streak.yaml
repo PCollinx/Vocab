@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 name: Streaks grow day to day and reset after a missed day
 tags: [smoke]
 # Uses the dev-only link wordwise:///dev/time-travel?days=N, which moves the

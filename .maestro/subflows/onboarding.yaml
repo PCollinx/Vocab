@@ -1,4 +1,4 @@
-appId: com.wordwise.app
+appId: ${APP_ID || "com.wordwise.app"}
 # Optional env from the caller (a file-level env here would override it):
 #   REMINDER_ID: onboarding-skip-reminders (default) or onboarding-continue
 #   SAVE_ID: onboarding-later (default, stays a guest) or onboarding-email
