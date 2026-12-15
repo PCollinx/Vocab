@@ -7,13 +7,13 @@ import { Word } from '../types';
  * Matched against each word of a phrase, so "orgasmic joy" is caught too.
  */
 const BLOCKED = new Set([
-  'arse', 'arsehole', 'ass', 'asshole', 'bastard', 'bitch', 'bitchy', 'bollocks',
+  'arse', 'arsehole', 'ass', 'asshole', 'asskisser', 'asskissing', 'bastard', 'bitch', 'bitchy', 'bollocks',
   'boner', 'boob', 'boobs', 'bugger', 'bullshit', 'clit', 'cock',
   'crap', 'cum', 'cunt', 'damn', 'dick', 'dildo', 'erotic', 'fag',
-  'faggot', 'fap', 'fellatio', 'fuck', 'fucked', 'fucking', 'goddamn', 'horny',
-  'jizz', 'kinky', 'masturbate', 'masturbation', 'milf', 'nigga', 'nigger',
+  'faggot', 'fap', 'fart', 'fellatio', 'fuck', 'fucked', 'fucking', 'goddamn', 'horny',
+  'jizz', 'kinky', 'kisser', 'masturbate', 'masturbation', 'milf', 'nigga', 'niggardly', 'nigger', 'niggly',
   'nympho', 'orgasm', 'orgasmic', 'orgy', 'penis', 'piss', 'pissed', 'porn',
-  'porno', 'pornographic', 'prick', 'pussy', 'randy', 'retard',
+  'porno', 'pornographic', 'presstitution', 'prick', 'pussy', 'randy', 'retard',
   'retarded', 'semen', 'sex', 'sexual', 'sexy', 'shag', 'shit',
   'shitty', 'slut', 'slutty', 'spastic', 'spunk', 'tit', 'tits', 'titty',
   'tranny', 'twat', 'vagina', 'wank', 'wanker', 'whore',

@@ -4,6 +4,7 @@ import { Word } from '../types';
 describe('wordFilter', () => {
   it('blocks adult terms, including inside phrases', () => {
     expect(isFamilyFriendly('orgasmic')).toBe(false);
+    expect(isFamilyFriendly('asskissing')).toBe(false);
     expect(isFamilyFriendly('Sexy beast')).toBe(false);
     expect(isFamilyFriendly('cheerful')).toBe(true);
   });
