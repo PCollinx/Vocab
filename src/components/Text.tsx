@@ -64,6 +64,7 @@ export const Text: React.FC<TextProps> = ({
 
   return (
     <RNText
+      maxFontSizeMultiplier={maxFontSizeMultiplier(flat.fontSize)}
       style={[
         variantStyle,
         { color: textColor },
@@ -77,6 +78,18 @@ export const Text: React.FC<TextProps> = ({
     </RNText>
   );
 };
+
+/**
+ * How far text may grow with the phone's text size: body text up to 1.35x,
+ * big display text (headwords, screen titles) less, so layouts reflow rather
+ * than break. A caller can still pass its own maxFontSizeMultiplier.
+ */
+export function maxFontSizeMultiplier(fontSize?: number): number {
+  const size = fontSize ?? 17;
+  if (size >= 28) return 1.15;
+  if (size >= 22) return 1.25;
+  return 1.35;
+}
 
 const styles = StyleSheet.create({
   center: {

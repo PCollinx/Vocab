@@ -21,6 +21,8 @@ const TAB_CONFIG: { name: string; label: string; icon: TabIconName }[] = [
 
 const PILL_HEIGHT = 48;
 const ICON_SIZE = 26;
+// The pill has a fixed height and sits in a row of four: labels grow a little.
+const TAB_LABEL_MAX_SCALE = 1.2;
 
 function TabPill({ label, focused, icon, barColor }: { label: string; focused: boolean; icon: TabIconName; barColor: string }) {
   const { colors } = useTheme();
@@ -60,11 +62,12 @@ function TabPill({ label, focused, icon, barColor }: { label: string; focused: b
           detail={action.face}
         />
         <Animated.View style={{ width: labelWidth, opacity: grow, overflow: "hidden" }}>
-          <Animated.Text numberOfLines={1} style={labelStyle}>
+          <Animated.Text numberOfLines={1} maxFontSizeMultiplier={TAB_LABEL_MAX_SCALE} style={labelStyle}>
             {label}
           </Animated.Text>
         </Animated.View>
         <Animated.Text
+          maxFontSizeMultiplier={TAB_LABEL_MAX_SCALE}
           style={[labelStyle, styles.measure]}
           onLayout={(e) => setLabelW(Math.ceil(e.nativeEvent.layout.width) + 7)}
           accessibilityElementsHidden

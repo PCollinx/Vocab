@@ -36,9 +36,12 @@ export function WordStage({
   const scrollRef = useRef<ScrollView>(null);
   const synonyms = cleanRelated(word.synonyms).slice(0, 4);
 
-  // A new word starts at the top of its card.
+  // A new word starts at the top of its card, and the scroll bar flashes so
+  // a meaning that runs past the card (large text) shows there's more.
   useEffect(() => {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
+    const t = setTimeout(() => scrollRef.current?.flashScrollIndicators(), 300);
+    return () => clearTimeout(t);
   }, [word.word]);
 
   return (
@@ -48,7 +51,7 @@ export function WordStage({
           <View style={styles.heroWord}>
             <Text
               variant="plain"
-              style={[type.headword, styles.white, headwordSize(word.word)]}
+              style={[type.headword, styles.white, headwordSize(word.word)]} maxFontSizeMultiplier={1}
               numberOfLines={1}
               accessibilityRole="header"
             >
@@ -73,7 +76,6 @@ export function WordStage({
           ref={scrollRef}
           style={styles.flex}
           contentContainerStyle={styles.meaningContent}
-          showsVerticalScrollIndicator={false}
         >
           <SectionLabel>Meaning</SectionLabel>
           <Text variant="plain" style={[type.definition, { color: colors.textHeading }]}>

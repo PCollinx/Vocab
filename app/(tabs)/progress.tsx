@@ -166,7 +166,8 @@ export default function ProgressScreen() {
           </View>
           <View style={styles.calendar}>
             {WEEK_LETTERS.map((letter, i) => (
-              <View key={`h${i}`} style={styles.calendarSlot}>
+              // Each day says its full date, so the letters are only for sight.
+              <View key={`h${i}`} style={styles.calendarSlot} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 <Text variant="plain" style={[styles.calendarHead, { color: colors.textMuted }]}>{letter}</Text>
               </View>
             ))}
@@ -175,7 +176,10 @@ export default function ProgressScreen() {
               const count = countOn(cell.key);
               const status = dayStatus(cell.key, todayKey, count, goal);
               const isToday = cell.key === todayKey;
-              const label = `${monthName} ${cell.day}${isToday ? ", today" : ""}: ${count} ${count === 1 ? "word" : "words"}${status === "goal" ? ", goal met" : ""}`;
+              const label =
+                status === "future"
+                  ? `${monthName} ${cell.day}: to come`
+                  : `${monthName} ${cell.day}${isToday ? ", today" : ""}: ${count} ${count === 1 ? "word" : "words"}${status === "goal" ? ", goal met" : ""}`;
 
               let day;
               if (status === "goal") {

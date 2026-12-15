@@ -69,7 +69,7 @@ function CrashScreen({ message, label, onPress }: { message: string; label: stri
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <Ionicons name="bandage-outline" size={56} color={colors.primary} />
-      <Text variant="plain" style={[styles.title, { color: colors.textHeading }]}>
+      <Text variant="plain" style={[styles.title, { color: colors.textHeading }]} accessibilityRole="header">
         Something went wrong
       </Text>
       <Text variant="plain" style={[styles.body, { color: colors.textBody }]}>

@@ -33,7 +33,7 @@ export function BadgeTile({ badge }: { badge: Badge }) {
   return (
     <View style={styles.badge} accessible accessibilityLabel={`${badge.label}: ${meta}`}>
       <View style={styles.badgeSlot}>{face}</View>
-      <Text variant="plain" style={[styles.badgeLabel, { color: colors.textHeading }]} numberOfLines={1}>{badge.label}</Text>
+      <Text variant="plain" style={[styles.badgeLabel, { color: colors.textHeading }]} numberOfLines={2}>{badge.label}</Text>
       <Text variant="plain" style={[styles.badgeMeta, { color: colors.textBody }]}>{meta}</Text>
     </View>
   );
@@ -45,6 +45,6 @@ const styles = StyleSheet.create({
   badgeFace: { width: 54, height: 54, borderRadius: 27, alignItems: "center", justifyContent: "center" },
   badgeDashed: { borderWidth: 2, borderStyle: "dashed" },
   badgeMark: { fontSize: 18, fontWeight: "900" },
-  badgeLabel: { fontSize: 12, fontWeight: "800" },
+  badgeLabel: { fontSize: 12, fontWeight: "800", textAlign: "center" },
   badgeMeta: { fontSize: 11, fontWeight: "700" },
 });

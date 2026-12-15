@@ -192,6 +192,7 @@ export default function SavedScreen() {
         <TextInput
           style={[styles.searchInput, { color: colors.textHeading, fontFamily: fontFor("600") }]}
           placeholder="Search saved words"
+          maxFontSizeMultiplier={1.35}
           placeholderTextColor={colors.textMuted}
           value={query}
           onChangeText={setQuery}

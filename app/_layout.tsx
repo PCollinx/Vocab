@@ -5,6 +5,7 @@
 
 import { useEffect, useRef } from 'react';
 import { Stack, useRouter, useRootNavigationState } from 'expo-router';
+import '../src/components/iconDefaults';
 import { initSentry } from '../src/services/sentry';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';

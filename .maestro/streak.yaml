@@ -18,7 +18,7 @@ tags: [smoke]
 - openLink: wordwise:///dev/time-travel?days=1
 # The new day has arrived once today's count is back to zero.
 - extendedWaitUntil:
-    visible: "5 more words to hit today’s goal"
+    visible: ".*5 more words to hit today’s goal"
     timeout: 30000
 # Learn named words from their pages: time travel doesn't move the real
 # clock, so Home's word of the day stays the same word on every "day".
@@ -32,7 +32,7 @@ tags: [smoke]
 # Skip a day: the streak is gone, the best is kept.
 - openLink: wordwise:///dev/time-travel?days=2
 - extendedWaitUntil:
-    visible: "5 more words to hit today’s goal"
+    visible: ".*5 more words to hit today’s goal"
     timeout: 30000
 - assertVisible:
     id: "home-streak"

@@ -142,7 +142,7 @@ export default function WordScreen() {
         <HeroCard style={styles.hero}>
           <View style={styles.heroTop}>
             <View style={styles.heroWord}>
-              <Text style={[type.headword, styles.headword, headwordSize(word.word)]} accessibilityRole="header" numberOfLines={1}>
+              <Text style={[type.headword, styles.headword, headwordSize(word.word)]} maxFontSizeMultiplier={1} accessibilityRole="header" numberOfLines={1}>
                 {word.word}
               </Text>
               {!!word.pronunciation && <Text style={styles.phonetic}>{word.pronunciation}</Text>}

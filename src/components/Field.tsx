@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Text } from "./Text";
 import { useTheme } from "../context/ThemeContext";
 import { radius, type } from "../constants/design";
+import { announce } from "../utils/announce";
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -25,6 +26,7 @@ export function Field({
       <Ionicons name={icon} size={19} color={focused ? colors.primary : colors.textMuted} />
       <TextInput
         accessibilityLabel={input.placeholder}
+        maxFontSizeMultiplier={1.35}
         {...input}
         placeholderTextColor={colors.textMuted}
         style={[styles.input, { color: colors.textHeading }, input.style]}
@@ -70,6 +72,7 @@ export function Notice({ message, tone = "wrong" }: { message: string; tone?: "w
     warning: { bg: colors.wrongLight, fg: colors.wrongLightText, icon: "warning" as const },
     correct: { bg: colors.correctLight, fg: colors.correctLightText, icon: "checkmark-circle" as const },
   }[tone];
+  useEffect(() => announce(message), [message]);
   return (
     <View style={[styles.notice, { backgroundColor: look.bg }]} accessibilityLiveRegion="polite">
       <Ionicons name={look.icon} size={18} color={look.fg} />
@@ -100,7 +103,7 @@ export function FormSheet({
           keyboard's height instead (a KeyboardAvoidingView there re-measures
           on every keystroke and makes the sheet flicker). */}
       <KeyboardAvoidingView style={styles.overlay} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" />
+        <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close" accessibilityRole="button" />
         <View
           style={[
             styles.sheet,

@@ -100,7 +100,7 @@ export function LedgeButton({
           tone={tone}
           depth={depth}
           pressed={pressed && !disabled}
-          faceStyle={[styles.buttonFace, { height: height - depth }]}
+          faceStyle={[styles.buttonFace, { minHeight: height - depth }]}
         >
           {icon && <Ionicons name={icon} size={title ? 20 : 22} color={ink} />}
           {!!title && (
@@ -246,6 +246,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     paddingHorizontal: 16,
+    paddingVertical: 8, // large text grows the button instead of clipping
   },
   buttonText: { fontSize: 17, fontWeight: "800" },
   heroFace: { padding: 20 },

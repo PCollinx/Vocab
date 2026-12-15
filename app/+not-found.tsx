@@ -15,7 +15,7 @@ export default function NotFoundScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <Ionicons name="compass-outline" size={56} color={colors.primary} />
-      <Text style={[styles.title, { color: colors.textHeading }]}>This page wandered off</Text>
+      <Text style={[styles.title, { color: colors.textHeading }]} accessibilityRole="header">This page wandered off</Text>
       <Text style={[styles.body, { color: colors.textBody }]}>
         The link you followed doesn’t lead anywhere in WordWise. Your words and progress are safe.
       </Text>

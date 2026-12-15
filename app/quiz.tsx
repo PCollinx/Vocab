@@ -14,6 +14,7 @@ import { amber } from '../src/constants';
 import { headwordSize, heroText, ledge, radius, tones, type } from '../src/constants/design';
 import { useTheme } from '../src/context/ThemeContext';
 import { useAppStore } from '../src/store/appStore';
+import { announce } from '../src/utils/announce';
 import { localDateKey } from '../src/utils/date';
 import { QuizQuestion, QuizScope } from '../src/types';
 
@@ -61,6 +62,15 @@ export default function QuizScreen() {
       useNativeDriver: true,
     }).start();
   }, [answered, sheet]);
+
+  // The result sheet slides in away from the screen reader's focus: read it out.
+  useEffect(() => {
+    if (!answered || !question || !currentQuiz) return;
+    const line = feedbackLine(question, currentQuiz.fromLearned ? learnedOn(learnedWords, question) : null);
+    announce(`${question.isCorrect ? 'Nailed it!' : 'Not quite.'} ${line}`);
+    // Only when an answer lands, not when the stored words change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answered, question?.word.id]);
 
   const handleFinish = () => {
     router.back();
@@ -170,7 +180,7 @@ export default function QuizScreen() {
             <View style={styles.heroTop}>
               <Text
                 variant="plain"
-                style={[type.headword, styles.white, styles.flex, headwordSize(question.word.word)]}
+                style={[type.headword, styles.white, styles.flex, headwordSize(question.word.word)]} maxFontSizeMultiplier={1}
                 numberOfLines={1}
                 accessibilityRole="header"
               >

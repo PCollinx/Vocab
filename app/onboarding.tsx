@@ -132,7 +132,7 @@ export default function OnboardingScreen() {
               <HeroCard style={styles.heroFace}>
                 <View style={styles.heroTop}>
                   <View style={styles.flex}>
-                    <Text variant="plain" style={[type.headword, styles.white, headwordSize(word.word)]} numberOfLines={1} accessibilityRole="header">
+                    <Text variant="plain" style={[type.headword, styles.white, headwordSize(word.word)]} maxFontSizeMultiplier={1} numberOfLines={1} accessibilityRole="header">
                       {word.word}
                     </Text>
                     <Text variant="plain" style={[styles.ipa, styles.white]}>{word.pronunciation}</Text>

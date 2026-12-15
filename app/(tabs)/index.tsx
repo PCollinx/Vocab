@@ -20,6 +20,7 @@ import { useTheme } from "../../src/context/ThemeContext";
 import { localDateKey } from "../../src/utils/date";
 import { goalHeadline } from "../../src/utils/progressStats";
 import { useAppStore } from "../../src/store/appStore";
+import { announce } from "../../src/utils/announce";
 import { Word } from "../../src/types";
 
 // ─── Home Screen ──────────────────────────────────────────────────────────────
@@ -136,7 +137,11 @@ export default function HomeScreen() {
   }, [pendingNotification, isLoadingDailyWords, N, dailyWords, dailyWordsDate, setCurrentWordIndex, router]);
 
   const goTo = (i: number) => setCurrentWordIndex(Math.min(Math.max(i, 0), N - 1));
-  const nextWord = () => goTo((index + 1) % N);
+  const nextWord = () => {
+    const next = (index + 1) % N;
+    goTo(next);
+    announce(`Word ${next + 1} of ${N}: ${dailyWords[next].word}`, true);
+  };
 
   const learnCurrent = () => {
     if (!current) return;
@@ -146,6 +151,13 @@ export default function HomeScreen() {
       (k) => !isLearned(dailyWords[k]),
     );
     if (next != null) goTo(next);
+    // The stage changes under the screen reader's focus: say what happened.
+    announce(
+      next != null
+        ? `${current.word} learned. Next word: ${dailyWords[next].word}`
+        : `${current.word} learned. That’s all of today’s words.`,
+      true,
+    );
   };
 
   const openWord = (w: string) => router.push(`/word/${encodeURIComponent(w.toLowerCase())}`);
@@ -226,7 +238,11 @@ export default function HomeScreen() {
                 />
               ))}
             </ScrollView>
-            <View style={styles.goalRow}>
+            <View
+              style={styles.goalRow}
+              accessible
+              accessibilityLabel={`${todayLearnedCount} of ${goal} learned today. ${goalHeadline(todayLearnedCount, goal)}`}
+            >
               <View style={[styles.goalCount, { backgroundColor: colors.correctLight }]}>
                 <Text variant="plain" style={[styles.goalCountText, { color: colors.correctLightText }]}>
                   {todayLearnedCount}/{goal}
