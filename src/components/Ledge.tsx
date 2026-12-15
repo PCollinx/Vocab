@@ -186,11 +186,14 @@ export function RoundButton({
   label,
   onPress,
   badge,
+  face,
 }: {
   icon: IconName;
   label: string;
   onPress: () => void;
   badge?: boolean;
+  /** Face colour when it sits on a card rather than the page. */
+  face?: string;
 }) {
   const { colors } = useTheme();
   return (
@@ -199,10 +202,10 @@ export function RoundButton({
       accessibilityRole="button"
       accessibilityLabel={label}
       hitSlop={6}
-      style={({ pressed }) => [styles.round, { backgroundColor: colors.surface }, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.round, { backgroundColor: face ?? colors.surface }, pressed && styles.pressed]}
     >
       <Ionicons name={icon} size={21} color={colors.textHeading} />
-      {badge && <View style={[styles.badge, { backgroundColor: colors.accent, borderColor: colors.surface }]} />}
+      {badge && <View style={[styles.badge, { backgroundColor: colors.accent, borderColor: face ?? colors.surface }]} />}
     </Pressable>
   );
 }

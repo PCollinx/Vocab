@@ -72,6 +72,7 @@ export default function ProfileScreen() {
   const [showReminderTimeModal, setShowReminderTimeModal] = useState(false);
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const providerId = auth.currentUser?.providerData[0]?.providerId;
   const isPasswordUser = providerId !== "google.com" && providerId !== "apple.com";
 
@@ -115,6 +116,8 @@ export default function ProfileScreen() {
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[styles.content, { paddingTop: insets.top + 8 }]}
+        onScroll={(e) => setScrolled(e.nativeEvent.contentOffset.y > 8)}
+        scrollEventThrottle={32}
       >
         <ProfileIdentity onChangePhoto={chooseAvatar} />
         <ProfileHero />
@@ -162,7 +165,7 @@ export default function ProfileScreen() {
               <Switch
                 value={reminderEnabled}
                 onValueChange={toggleReminders}
-                trackColor={{ false: colors.border, true: blue[400] }}
+                trackColor={{ false: colors.border, true: blue[500] }}
                 thumbColor="#FFFFFF"
                 ios_backgroundColor={colors.border}
                 accessibilityLabel="Daily reminders"
@@ -292,6 +295,15 @@ export default function ProfileScreen() {
           />
         </View>
       </ScrollView>
+      {/* Content scrolls under a strip in the page colour, so it never runs
+          into the clock; a hairline shows once something is underneath. */}
+      <View
+        pointerEvents="none"
+        style={[
+          styles.statusStrip,
+          { height: insets.top, backgroundColor: colors.background, borderBottomColor: scrolled ? colors.border : "transparent" },
+        ]}
+      />
 
       <EditProfileSheet
         visible={showEditProfile}
@@ -320,6 +332,7 @@ export default function ProfileScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  statusStrip: { position: "absolute", top: 0, left: 0, right: 0, borderBottomWidth: StyleSheet.hairlineWidth },
   content: { paddingHorizontal: 16, paddingBottom: 28, gap: 14 },
   pressed: { opacity: 0.75 },
 

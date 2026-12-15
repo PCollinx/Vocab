@@ -54,7 +54,12 @@ export function NotificationHistorySheet({
   onPractise: () => void;
   onOpenSettings: () => void;
 }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
+  // Dark mode raises the sheet a step above the page, and its rows a step
+  // above the sheet, so it doesn't melt into the dimmed screen behind.
+  const sheetBg = isDark ? colors.surface : colors.background;
+  const rowBg = isDark ? colors.surfaceElevated : colors.surface;
+  const edge = isDark ? colors.borderStrong : colors.border;
   const {
     history,
     scheduled,
@@ -100,12 +105,12 @@ export function NotificationHistorySheet({
 
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, isDark && styles.overlayDark]}>
         {/* The dimmed area above the sheet closes it; a layer of its own so
             the sheet's contents stay separate for screen readers. */}
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close reminders" accessibilityRole="button" />
-        <View style={[styles.sheet, { backgroundColor: colors.background }]}>
-          <View style={[styles.handle, { backgroundColor: colors.border }]} />
+        <View style={[styles.sheet, { backgroundColor: sheetBg }]}>
+          <View style={[styles.handle, { backgroundColor: edge }]} />
 
           <View style={styles.header}>
             <View style={styles.flex}>
@@ -126,7 +131,7 @@ export function NotificationHistorySheet({
                 </Text>
               </Text>
             </View>
-            <RoundButton icon="close" label="Close" onPress={onClose} />
+            <RoundButton icon="close" label="Close" onPress={onClose} face={rowBg} />
           </View>
 
           {history.length === 0 ? (
@@ -161,7 +166,7 @@ export function NotificationHistorySheet({
                     />
                   )}
                   {next && (
-                    <View style={[styles.next, { borderColor: colors.border }]}>
+                    <View style={[styles.next, { borderColor: edge }]}>
                       <Text variant="plain" style={[styles.time, { color: colors.textBody }]}>
                         {nextLabel(next, now)}
                       </Text>
@@ -196,7 +201,7 @@ export function NotificationHistorySheet({
                     }}
                     accessibilityRole="button"
                     accessibilityLabel={`${clock(new Date(item.at))}, ${item.word}${item.partOfSpeech ? `, ${item.partOfSpeech}` : ""}. ${done ? "Learned" : "To learn"}. Open word`}
-                    style={({ pressed }) => [styles.row, { backgroundColor: colors.surface }, pressed && styles.pressed]}
+                    style={({ pressed }) => [styles.row, { backgroundColor: rowBg }, pressed && styles.pressed]}
                   >
                     <Text variant="plain" style={[styles.time, { color: colors.textBody }]}>
                       {clock(new Date(item.at))}
@@ -243,6 +248,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   pressed: { opacity: 0.75 },
   overlay: { flex: 1, backgroundColor: "rgba(20,20,19,0.45)", justifyContent: "flex-end" },
+  overlayDark: { backgroundColor: "rgba(0,0,0,0.6)" },
   sheet: { height: "82%", borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingTop: 10 },
   handle: { width: 40, height: 5, borderRadius: 3, alignSelf: "center", marginBottom: 8 },
   header: { flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16, paddingBottom: 8 },
