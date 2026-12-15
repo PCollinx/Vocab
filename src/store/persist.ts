@@ -29,7 +29,7 @@ export function migratePersistedState(persisted: any, version: number) {
   return persisted;
 }
 
-/** What survives a restart. Loading flags, search and the quiz stay in memory. */
+/** What survives a restart. Loading flags and the quiz stay in memory. */
 export function partializeState(state: AppState) {
   return {
     userName: state.userName,
@@ -38,9 +38,6 @@ export function partializeState(state: AppState) {
     longestStreak: state.longestStreak,
     totalWordsLearned: state.totalWordsLearned,
     lastActiveDate: state.lastActiveDate,
-    todayWord: state.todayWord,
-    todayWordDate: state.todayWordDate,
-    todayWordCompleted: state.todayWordCompleted,
     dailyWords: state.dailyWords,
     dailyWordsDate: state.dailyWordsDate,
     currentWordIndex: state.currentWordIndex,

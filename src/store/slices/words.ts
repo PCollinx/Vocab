@@ -1,7 +1,7 @@
 import type { StoreSlice, WordActions } from "../types";
 import { Word, WordProgress } from "../../types";
-import { getWord, getWords, searchWords } from "../../services/dictionaryApi";
-import { CURATED_WORDS, getWordForDate, getRandomWords } from "../../data/wordList";
+import { getWords } from "../../services/dictionaryApi";
+import { getRandomWords } from "../../data/wordList";
 import { localDateKey } from "../../utils/date";
 import { planDailyEntries } from "../../utils/wordPlan";
 
@@ -12,69 +12,8 @@ import { planDailyEntries } from "../../utils/wordPlan";
 // cancel in-flight fetch requests.
 let isAppendingDailyWords = false;
 
-/** Word of the day, the daily set, learning, saving and search. */
+/** The daily set, learning and saving. */
 export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
-    // ========== Word of the Day ==========
-    fetchTodayWord: async () => {
-      const today = localDateKey();
-      const { todayWordDate, todayWord } = get();
-
-      // Already have today's word
-      if (todayWordDate === today && todayWord) {
-        return;
-      }
-
-      set({ isLoadingTodayWord: true });
-
-      try {
-        // Get the word for today from our curated list
-        const wordEntry = getWordForDate(new Date());
-        const fetchedWord = await getWord(
-          wordEntry.word,
-          wordEntry.category,
-          wordEntry.difficulty,
-        );
-
-        if (fetchedWord) {
-          set({
-            todayWord: fetchedWord,
-            todayWordDate: today,
-            todayWordCompleted: false,
-            isLoadingTodayWord: false,
-          });
-        } else {
-          // Fallback to a default word if API fails
-          set({
-            todayWord: {
-              id: `fallback-${today}`,
-              word: wordEntry.word,
-              partOfSpeech: "noun",
-              pronunciation: "",
-              definition: "Definition is loading...",
-              synonyms: [],
-              antonyms: [],
-              category: wordEntry.category,
-              difficulty: wordEntry.difficulty,
-            },
-            todayWordDate: today,
-            todayWordCompleted: false,
-            isLoadingTodayWord: false,
-          });
-        }
-      } catch (error) {
-        if (__DEV__) console.error("Error fetching today word:", error);
-        set({ isLoadingTodayWord: false });
-      }
-    },
-
-    markTodayWordComplete: () => {
-      const { todayWord } = get();
-      set({ todayWordCompleted: true });
-      if (todayWord) {
-        get().markWordLearned(todayWord.word);
-      }
-    },
-
     // ========== Daily Carousel ==========
     fetchDailyWords: async () => {
       const today = localDateKey();
@@ -94,30 +33,6 @@ export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
         set({ dailyWords: words, dailyWordsDate: today, currentWordIndex: 0, isLoadingDailyWords: false, dailyWordsError: false });
       } catch (error) {
         if (__DEV__) console.error('Error fetching daily words:', error);
-        set({ isLoadingDailyWords: false, dailyWordsError: true });
-      }
-    },
-
-    refreshDailyWords: async () => {
-      set({ isLoadingDailyWords: true, dailyWordsError: false });
-      try {
-        const { dailyGoal, learnedWords, dailyWords } = get();
-        const goal = Math.max(1, dailyGoal);
-        // Exclude words already seen today (in carousel) and all ever-learned words
-        const exclude = [
-          ...dailyWords.map(w => w.word),
-          ...learnedWords.map(w => w.wordId),
-        ];
-        const candidates = getRandomWords(goal + 5, exclude).slice(0, goal + 4);
-        const fetched = await getWords(
-          candidates.map(e => ({ word: e.word, category: e.category, difficulty: e.difficulty }))
-        );
-        const words = fetched.slice(0, goal);
-        if (words.length === 0) throw new Error('No words returned');
-        const today = localDateKey();
-        set({ dailyWords: words, dailyWordsDate: today, currentWordIndex: 0, isLoadingDailyWords: false, dailyWordsError: false });
-      } catch (error) {
-        if (__DEV__) console.error('Error refreshing daily words:', error);
         set({ isLoadingDailyWords: false, dailyWordsError: true });
       }
     },
@@ -151,45 +66,6 @@ export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
     },
 
     // ========== Word Actions ==========
-    fetchWordDetails: async (word: string) => {
-      try {
-        const fetchedWord = await getWord(word);
-        if (fetchedWord) {
-          const { fetchedWords } = get();
-          // Add to cache if not already there
-          if (!fetchedWords.find((w) => w.word === fetchedWord.word)) {
-            set({ fetchedWords: [...fetchedWords, fetchedWord] });
-          }
-        }
-        return fetchedWord;
-      } catch (error) {
-        if (__DEV__) console.error("Error fetching word:", error);
-        return null;
-      }
-    },
-
-    fetchCategoryWords: async (category: string, count = 10) => {
-      const categoryWords = CURATED_WORDS.filter(
-        (w) => w.category === category,
-      );
-      const selected = categoryWords
-        .sort(() => Math.random() - 0.5)
-        .slice(0, count);
-
-      const words = await getWords(selected);
-
-      // Update cache
-      const { fetchedWords } = get();
-      const newWords = words.filter(
-        (w) => !fetchedWords.find((fw) => fw.word === w.word),
-      );
-      if (newWords.length > 0) {
-        set({ fetchedWords: [...fetchedWords, ...newWords] });
-      }
-
-      return words;
-    },
-
     markWordLearned: (rawWordId: string) => {
       const wordId = rawWordId.toLowerCase();
       const { learnedWords, totalWordsLearned } = get();
@@ -247,34 +123,4 @@ export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
       return get().bookmarkedWords.some((w) => w.id === wordId);
     },
 
-    // ========== Search ==========
-    searchForWords: async (query: string) => {
-      set({ searchQuery: query, isSearching: true });
-
-      if (!query.trim()) {
-        set({ searchResults: [], isSearching: false });
-        return;
-      }
-
-      // Search local cache first
-      const { fetchedWords, bookmarkedWords } = get();
-      const localResults = searchWords(query, [
-        ...fetchedWords,
-        ...bookmarkedWords,
-      ]);
-
-      // Also try to fetch from API
-      const apiWord = await getWord(query);
-
-      let results = [...localResults];
-      if (apiWord && !results.find((w) => w.word === apiWord.word)) {
-        results = [apiWord, ...results];
-      }
-
-      set({ searchResults: results, isSearching: false });
-    },
-
-    clearSearch: () => {
-      set({ searchQuery: "", searchResults: [], isSearching: false });
-    },
 });

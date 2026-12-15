@@ -212,27 +212,6 @@ export async function getWords(
 }
 
 /**
- * Client-side search across a word list (searches word, definition, synonyms)
- */
-export function searchWords(query: string, wordList: Word[], limit = 20): Word[] {
-  const q = query.toLowerCase().trim();
-  if (!q) return [];
-
-  const results: Word[] = [];
-  for (const w of wordList) {
-    if (
-      w.word.toLowerCase().includes(q) ||
-      w.definition.toLowerCase().includes(q) ||
-      w.synonyms.some(s => s.toLowerCase().includes(q))
-    ) {
-      results.push(w);
-      if (results.length === limit) break;
-    }
-  }
-  return results;
-}
-
-/**
  * Clear the in-memory word cache (useful for testing / memory pressure)
  */
 export function clearWordCache(): void {

@@ -15,12 +15,6 @@ export interface AppData {
   totalWordsLearned: number;
   lastActiveDate: string | null;
 
-  // Word of the Day
-  todayWord: Word | null;
-  todayWordDate: string | null;
-  todayWordCompleted: boolean;
-  isLoadingTodayWord: boolean;
-
   // Daily Carousel
   dailyWords: Word[];
   dailyWordsDate: string | null;
@@ -30,18 +24,12 @@ export interface AppData {
   pendingNotification: { word: string; slotIndex: number | null; dateKey: string | null } | null;
 
   // Word Library
-  fetchedWords: Word[];
   bookmarkedWords: Word[];
   learnedWords: WordProgress[];
 
   // Quiz
   currentQuiz: QuizSession | null;
   quizHistory: { date: string; score: number; total: number }[];
-
-  // Search
-  searchQuery: string;
-  searchResults: Word[];
-  isSearching: boolean;
 
   // User Settings
   userAvatar: string | null;
@@ -95,26 +83,16 @@ export interface ProgressActions {
 }
 
 export interface WordActions {
-  // Word of the Day
-  fetchTodayWord: () => Promise<void>;
-  markTodayWordComplete: () => void;
-
   // Daily Carousel
   fetchDailyWords: () => Promise<void>;
-  refreshDailyWords: () => Promise<void>;
   appendDailyWords: () => Promise<void>;
   setCurrentWordIndex: (index: number) => void;
 
   // Words
-  fetchWordDetails: (word: string) => Promise<Word | null>;
-  fetchCategoryWords: (category: string, count?: number) => Promise<Word[]>;
   markWordLearned: (wordId: string) => void;
   toggleBookmark: (word: Word) => void;
   isWordBookmarked: (wordId: string) => boolean;
 
-  // Search
-  searchForWords: (query: string) => Promise<void>;
-  clearSearch: () => void;
 }
 
 export interface QuizActions {

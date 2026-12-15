@@ -12,7 +12,6 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useShallow } from "zustand/react/shallow";
 import { Container, Ledge, LedgeButton, RoundButton, Text } from "../../src/components";
-import { BonusFlashcard } from "../../src/components/home/BonusFlashcard";
 import { NotificationHistorySheet } from "../../src/components/home/NotificationHistorySheet";
 import { WordStage } from "../../src/components/home/WordStage";
 import { WordTab } from "../../src/components/home/WordTab";
@@ -243,9 +242,12 @@ export default function HomeScreen() {
         {/* Stage: fixed size, whatever the word */}
         <View style={styles.stageWrap}>
           {showLoading ? (
-            <View style={[styles.stateCard, { backgroundColor: colors.surface }]}>
-              <BonusFlashcard />
-            </View>
+            // Words come from the bundled pack, so this lasts a frame at most:
+            // an empty card holds the stage's place without a spinner flash.
+            <View
+              style={[styles.stateCard, { backgroundColor: colors.surface }]}
+              accessibilityLabel="Loading today’s words"
+            />
           ) : dailyWordsError && !current ? (
             <View style={[styles.stateCard, styles.centerFill, { backgroundColor: colors.surface }]}>
               <Ionicons name="cloud-offline-outline" size={44} color={colors.textMuted} />

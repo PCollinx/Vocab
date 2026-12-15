@@ -1,5 +1,5 @@
-import { transformAPIResponse, searchWords } from '../services/dictionaryApi';
-import { DictionaryAPIResponse, Word } from '../types';
+import { transformAPIResponse } from '../services/dictionaryApi';
+import { DictionaryAPIResponse } from '../types';
 
 
 const api: DictionaryAPIResponse = {
@@ -44,23 +44,5 @@ describe('transformAPIResponse', () => {
   it('de-duplicates synonyms and antonyms across meanings and definitions', () => {
     expect(w.synonyms).toEqual(['calm', 'peaceful', 'tranquil']);
     expect(w.antonyms).toEqual(['agitated', 'stormy']);
-  });
-});
-
-describe('searchWords', () => {
-  const list = [
-    { word: 'Serene', definition: 'calm', synonyms: [] },
-    { word: 'storm', definition: 'violent weather', synonyms: ['tempest'] },
-  ] as unknown as Word[];
-
-  it('matches word, definition and synonyms case-insensitively', () => {
-    expect(searchWords('SER', list).map(w => w.word)).toEqual(['Serene']);
-    expect(searchWords('weather', list).map(w => w.word)).toEqual(['storm']);
-    expect(searchWords('tempest', list).map(w => w.word)).toEqual(['storm']);
-  });
-
-  it('returns nothing for an empty query and respects the limit', () => {
-    expect(searchWords('   ', list)).toEqual([]);
-    expect(searchWords('e', list, 1)).toHaveLength(1);
   });
 });

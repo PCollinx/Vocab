@@ -15,7 +15,6 @@ type Dated = Pick<
   AppData,
   | "lastActiveDate"
   | "dailyWordsDate"
-  | "todayWordDate"
   | "goalCelebratedDate"
   | "learnedWords"
   | "quizHistory"
@@ -41,7 +40,6 @@ export function shiftStoredDates(state: Dated, days: number): Dated {
   return {
     lastActiveDate: shiftKey(state.lastActiveDate, days),
     dailyWordsDate: shiftKey(state.dailyWordsDate, days),
-    todayWordDate: shiftKey(state.todayWordDate, days),
     goalCelebratedDate: shiftKey(state.goalCelebratedDate, days),
     learnedWords: state.learnedWords.map((w) => ({ ...w, lastReviewed: shiftIso(w.lastReviewed, days) })),
     quizHistory: state.quizHistory.map((q) => ({ ...q, date: shiftIso(q.date, days) })),

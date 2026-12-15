@@ -5,7 +5,6 @@ import { localDateKey, shiftDateKey } from "../../utils/date";
 export const createProgressSlice: StoreSlice<ProgressActions> = (set, get) => ({
     loadUserData: async () => {
       get().checkAndUpdateStreak();
-      get().fetchTodayWord();
     },
 
     setUserName: (name: string) => {

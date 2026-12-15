@@ -6,7 +6,7 @@ jest.mock('../services/firebase', () => ({ auth: { currentUser: null }, db: {} }
 jest.mock('firebase/auth', () => ({}));
 jest.mock('@react-native-google-signin/google-signin', () => ({ GoogleSignin: {} }));
 jest.mock('../services/appleAuth', () => ({}));
-jest.mock('../services/dictionaryApi', () => ({ getWord: jest.fn(), getWords: jest.fn(), searchWords: jest.fn() }));
+jest.mock('../services/dictionaryApi', () => ({ getWord: jest.fn(), getWords: jest.fn() }));
 jest.mock('../services/notificationService', () => ({
   scheduleWordReminders: jest.fn(() => Promise.resolve(true)),
   cancelAllNotifications: jest.fn(() => Promise.resolve()),
@@ -16,7 +16,6 @@ jest.mock('expo-file-system/legacy', () => ({ deleteAsync: jest.fn(() => Promise
 const base = {
   lastActiveDate: '2026-03-01',
   dailyWordsDate: '2026-03-01',
-  todayWordDate: null,
   goalCelebratedDate: '2026-03-01',
   learnedWords: [{ wordId: 'calm', learned: true, masteryLevel: 1, lastReviewed: '2026-03-01T10:00:00.000Z', timesReviewed: 1, timesCorrect: 1 }],
   quizHistory: [{ date: '2026-03-01T11:00:00.000Z', score: 4, total: 5 }],
@@ -30,7 +29,6 @@ describe('shiftStoredDates', () => {
     expect(out.lastActiveDate).toBe('2026-02-28');
     expect(out.dailyWordsDate).toBe('2026-02-28');
     expect(out.goalCelebratedDate).toBe('2026-02-28');
-    expect(out.todayWordDate).toBeNull();
     expect(out.learnedWords[0].lastReviewed).toBe('2026-02-28T10:00:00.000Z');
     expect(out.quizHistory[0].date).toBe('2026-02-28T11:00:00.000Z');
     expect(out.notificationHistory[0].at).toBe('2026-02-28T09:00:00.000Z');
