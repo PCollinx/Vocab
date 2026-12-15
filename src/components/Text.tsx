@@ -14,7 +14,6 @@ type TextColor =
   | "heading"
   | "body"
   | "muted"
-  | "hint"
   | "primary"
   | "accent"
   | "correct"
@@ -42,7 +41,6 @@ export const Text: React.FC<TextProps> = ({
     heading: colors.textHeading,
     body: colors.textBody,
     muted: colors.textMuted,
-    hint: colors.textHint,
     primary: colors.primary,
     accent: colors.accent,
     correct: colors.correct,

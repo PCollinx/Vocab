@@ -9,6 +9,7 @@ export const blue = {
   100: "#B5D4F4",
   200: "#85B7EB",
   400: "#378ADD",
+  500: "#2874C0", // action buttons: white text 4.8:1
   600: "#185FA5",
   800: "#0C447C",
   900: "#042C53",
@@ -88,7 +89,6 @@ export interface Colors {
   textHeading: string;
   textBody: string;
   textMuted: string;
-  textHint: string;
   border: string;
   borderStrong: string;
   white: string;
@@ -131,8 +131,7 @@ export const colors: Colors = {
 
   textHeading: gray[900],
   textBody: gray[600],
-  textMuted: gray[400],
-  textHint: gray[200],
+  textMuted: "#6E6D67", // 5.2:1 on white
 
   border: gray[100],
   borderStrong: gray[400],
@@ -177,8 +176,7 @@ export const darkColors: Colors = {
 
   textHeading: "#EDEEF5",
   textBody: "#9192A3",
-  textMuted: "#7C7E96",
-  textHint: "#52546A",
+  textMuted: "#8A8CA5", // 4.6:1 on surfaceElevated
 
   border: "#252632",
   borderStrong: "#3E3F54",

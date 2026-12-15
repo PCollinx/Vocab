@@ -29,7 +29,7 @@ export const ledge = {
 
 /** Face and ledge colours for each pressable tone. Same in light and dark. */
 export const tones = {
-  action: { face: blue[400], ledge: blue[600], text: "#FFFFFF" },
+  action: { face: blue[500], ledge: blue[800], text: "#FFFFFF" },
   hero: { face: blue[600], ledge: blue[800], text: "#FFFFFF" },
   success: { face: green[600], ledge: green[800], text: "#FFFFFF" },
   reward: { face: amber[200], ledge: amber[400], text: amber[900] },

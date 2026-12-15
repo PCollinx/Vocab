@@ -86,7 +86,7 @@ export function EditProfileSheet({
               {userAvatar ? (
                 <Image source={{ uri: userAvatar }} style={[styles.avatar, { borderColor: colors.surface }]} />
               ) : (
-                <View style={[styles.avatar, { backgroundColor: blue[400], borderColor: colors.surface }]}>
+                <View style={[styles.avatar, { backgroundColor: blue[500], borderColor: colors.surface }]}>
                   <Text variant="plain" style={styles.initial}>{(name || userName || "L").charAt(0).toUpperCase()}</Text>
                 </View>
               )}
