@@ -150,6 +150,10 @@ export default function HomeScreen() {
   };
 
   const openWord = (w: string) => router.push(`/word/${encodeURIComponent(w.toLowerCase())}`);
+  // The bell's dot: a word reminded today that isn't learned yet.
+  const remindedToLearnToday = notificationHistory.some(
+    (n) => localDateKey(new Date(n.at)) === todayKey && !learnedSet.has(n.word.toLowerCase()),
+  );
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -191,7 +195,7 @@ export default function HomeScreen() {
             icon="notifications-outline"
             label="Notification history"
             onPress={() => setShowNotificationHistory(true)}
-            badge={notificationHistory.length > 0}
+            badge={remindedToLearnToday}
           />
         </View>
 
@@ -292,6 +296,14 @@ export default function HomeScreen() {
         visible={showNotificationHistory}
         onClose={() => setShowNotificationHistory(false)}
         onOpenWord={openWord}
+        onPractise={() => {
+          setShowNotificationHistory(false);
+          router.push({ pathname: "/quiz", params: { scope: "reminders" } });
+        }}
+        onOpenSettings={() => {
+          setShowNotificationHistory(false);
+          router.navigate("/(tabs)/profile");
+        }}
       />
     </Container>
   );

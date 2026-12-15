@@ -5,6 +5,7 @@ import { getRandomWords } from "../../data/wordList";
 import { generateQuizQuestions } from "../../utils/quizGenerator";
 import { pickReviewWords, pickSavedWords } from "../../utils/reviewPicker";
 import { localDateKey } from "../../utils/date";
+import { wordsToLearn } from "../../utils/reminderHistory";
 
 export const createQuizSlice: StoreSlice<QuizActions> = (set, get) => ({
     // ========== Quiz ==========
@@ -22,6 +23,13 @@ export const createQuizSlice: StoreSlice<QuizActions> = (set, get) => ({
       if (only && only.length > 0) {
         quizWords = await topUp(only.slice(0, 5));
         fromLearned = scope !== "saved" && quizWords.length > 0;
+      } else if (scope === "reminders") {
+        // Words from reminders that haven't been learned yet, newest first.
+        const learned = new Set(get().learnedWords.map(w => w.wordId.toLowerCase()));
+        const names = wordsToLearn(get().notificationHistory, learned).slice(0, 5);
+        quizWords = await getWords(names.map(word => ({ word })));
+        fromLearned = quizWords.length >= 4;
+        quizWords = await topUp(quizWords);
       } else if (scope === "saved") {
         // Saved words are stored whole: the ones still to learn first, then
         // the rest; top up with new words if too few are saved to quiz on.

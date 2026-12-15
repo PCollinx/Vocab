@@ -15,6 +15,8 @@ import { auth } from '../src/services/firebase';
 import { startSync, stopSync } from '../src/services/userSync';
 import { startReminderSync } from '../src/store/reminderSync';
 import { registerBackgroundRefresh } from '../src/services/backgroundRefresh';
+import { reminderId } from '../src/utils/reminderHistory';
+import type { Notification } from 'expo-notifications';
 import { useAppStore } from '../src/store/appStore';
 import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
 import { ErrorBoundary, GoalCelebration, ScreenErrorBoundary } from '../src/components';
@@ -32,7 +34,7 @@ function AppStatusBar() {
 
 export default function RootLayout() {
   const router = useRouter();
-  const { loadUserData, addNotificationToHistory } = useAppStore();
+  const { loadUserData } = useAppStore();
   const cleanupNotifications = useRef<(() => void) | null>(null);
   // Nunito is the app's only typeface; hold the first frame until it loads
   // (on error, carry on with the system font rather than a blank screen).
@@ -58,6 +60,43 @@ export default function RootLayout() {
         router.replace(path as any);
       }
     }, 50);
+  };
+
+  // A reminder that went off, for the bell's history. Its id is the day and
+  // time it went off, the same id the schedule-based log gives it.
+  const logReminder = (notification: Notification) => {
+    const data = notification.request.content.data as Record<string, string> | undefined;
+    if (!data?.word) return;
+    const at = new Date(notification.date);
+    useAppStore.getState().addNotificationToHistory({
+      id: reminderId(at),
+      word: data.word,
+      definition: data.definition ?? '',
+      partOfSpeech: data.partOfSpeech || undefined,
+      at: at.toISOString(),
+    });
+  };
+
+  // A tapped reminder: log it and open Home on its word, once per tap.
+  const handleReminderTap = (notification: Notification) => {
+    const run = () => {
+      const data = notification.request.content.data as Record<string, string> | undefined;
+      if (!data?.word) return;
+      const tap = `${notification.request.identifier}@${notification.date}`;
+      if (useAppStore.getState().lastHandledReminderTap === tap) return;
+      logReminder(notification);
+      useAppStore.setState({
+        lastHandledReminderTap: tap,
+        pendingNotification: {
+          word: data.word,
+          slotIndex: data.slotIndex != null ? Number(data.slotIndex) : null,
+          dateKey: data.dateKey ?? null,
+        },
+      });
+      replaceWhenReady('/(tabs)/');
+    };
+    if (useAppStore.persist.hasHydrated()) run();
+    else useAppStore.persist.onFinishHydration(run);
   };
 
   useEffect(() => {
@@ -103,69 +142,28 @@ export default function RootLayout() {
       cleanupNotifications.current = setupNotificationHandlers(
         (response) => {
           try {
-            const data = response.notification.request.content.data as Record<string, string>;
-            if (data?.word) {
-              addNotificationToHistory({
-                id: response.notification.request.identifier,
-                word: data.word,
-                definition: data.definition ?? '',
-              });
-              useAppStore.setState({
-                pendingNotification: {
-                  word: data.word,
-                  slotIndex: data.slotIndex != null ? Number(data.slotIndex) : null,
-                  dateKey: data.dateKey ?? null,
-                },
-              });
-              replaceWhenReady('/(tabs)/');
-            }
+            handleReminderTap(response.notification);
           } catch (error) {
             if (__DEV__) console.error('Error handling notification response:', error);
           }
         },
         (notification) => {
           try {
-            const data = notification.request.content.data as Record<string, string>;
-            if (data?.word) {
-              addNotificationToHistory({
-                id: notification.request.identifier,
-                word: data.word,
-                definition: data.definition ?? '',
-              });
-            }
+            logReminder(notification);
           } catch (error) {
             if (__DEV__) console.error('Error handling received notification:', error);
           }
         }
       );
 
-      // Handle cold-start: app was killed and user tapped a notification to open it.
-      // addNotificationResponseReceivedListener misses this case because the tap
-      // happened before the listener was registered. getLastNotificationResponseAsync
-      // retrieves it. We check notificationHistory to avoid re-navigating on normal
-      // app opens where the old response is still cached by expo-notifications.
+      // Cold start: the app was closed and a reminder tap opened it. The tap
+      // happened before the listener above existed, so ask for it; skip it if
+      // it was already acted on (the last response stays around).
       (async () => {
         try {
           const Notifications = require('expo-notifications');
           const lastResponse = await Notifications.getLastNotificationResponseAsync();
-          if (lastResponse) {
-            const data = lastResponse.notification.request.content.data as Record<string, string>;
-            const id = lastResponse.notification.request.identifier;
-            if (data?.word) {
-              const alreadyHandled = useAppStore.getState().notificationHistory.some(h => h.id === id);
-              if (!alreadyHandled) {
-                addNotificationToHistory({ id, word: data.word, definition: data.definition ?? '' });
-                useAppStore.setState({
-                  pendingNotification: {
-                    word: data.word,
-                    slotIndex: data.slotIndex != null ? Number(data.slotIndex) : null,
-                    dateKey: data.dateKey ?? null,
-                  },
-                });
-                replaceWhenReady('/(tabs)/');
-              }
-            }
-          }
+          if (lastResponse) handleReminderTap(lastResponse.notification);
         } catch (error) {
           if (__DEV__) console.error('Error handling cold-start notification:', error);
         }

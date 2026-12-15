@@ -1,5 +1,6 @@
 import type { StateCreator } from "zustand";
 import type { Word, WordProgress, QuizSession, QuizScope } from "../types";
+import type { ReminderLogItem, ScheduledReminder } from "../utils/reminderHistory";
 
 /** Everything the store holds. Action signatures live in the slice interfaces below. */
 export interface AppData {
@@ -54,13 +55,12 @@ export interface AppData {
   /** True while reminders are being rewritten (not saved). */
   isSchedulingReminders: boolean;
 
-  // Notification History
-  notificationHistory: {
-    id: string;
-    word: string;
-    definition: string;
-    receivedAt: string;
-  }[];
+  // Reminder history: every reminder that went off, newest first.
+  notificationHistory: ReminderLogItem[];
+  /** The reminders written at the last sync, to log them once they go off. */
+  scheduledReminders: ScheduledReminder[];
+  /** The last reminder tap acted on, so a cold start doesn't act on it twice. */
+  lastHandledReminderTap: string | null;
 
   // Theme
   isDarkMode: boolean | null; // null = follow the system setting
@@ -132,7 +132,9 @@ export interface SettingsActions {
   setReminderEnabled: (enabled: boolean) => void;
   setReminderTime: (time: string) => void;
   setNotificationInterval: (hours: number) => void;
-  addNotificationToHistory: (item: { id: string; word: string; definition: string }) => void;
+  addNotificationToHistory: (item: ReminderLogItem) => void;
+  /** Logs the scheduled reminders that have gone off since the last look. */
+  collectReminderHistory: () => void;
   setDarkMode: (dark: boolean | null) => void; // null = follow the system
 }
 

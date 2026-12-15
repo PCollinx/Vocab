@@ -20,7 +20,8 @@ const base = {
   goalCelebratedDate: '2026-03-01',
   learnedWords: [{ wordId: 'calm', learned: true, masteryLevel: 1, lastReviewed: '2026-03-01T10:00:00.000Z', timesReviewed: 1, timesCorrect: 1 }],
   quizHistory: [{ date: '2026-03-01T11:00:00.000Z', score: 4, total: 5 }],
-  notificationHistory: [{ id: 'n1', word: 'calm', definition: '', receivedAt: '2026-03-01T09:00:00.000Z' }],
+  notificationHistory: [{ id: 'n1', word: 'calm', definition: '', at: '2026-03-01T09:00:00.000Z' }],
+  scheduledReminders: [{ at: '2026-03-02T09:00:00.000Z', word: 'calm', definition: '' }],
 };
 
 describe('shiftStoredDates', () => {
@@ -32,7 +33,8 @@ describe('shiftStoredDates', () => {
     expect(out.todayWordDate).toBeNull();
     expect(out.learnedWords[0].lastReviewed).toBe('2026-02-28T10:00:00.000Z');
     expect(out.quizHistory[0].date).toBe('2026-02-28T11:00:00.000Z');
-    expect(out.notificationHistory[0].receivedAt).toBe('2026-02-28T09:00:00.000Z');
+    expect(out.notificationHistory[0].at).toBe('2026-02-28T09:00:00.000Z');
+    expect(out.scheduledReminders[0].at).toBe('2026-03-01T09:00:00.000Z');
   });
 
   it('does not change the input', () => {

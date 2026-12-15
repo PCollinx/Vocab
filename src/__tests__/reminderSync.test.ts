@@ -61,3 +61,38 @@ describe('syncReminders', () => {
     expect(scheduled()).toEqual([]);
   });
 });
+
+describe('startQuiz("reminders")', () => {
+  it('quizzes on reminded words not yet learned', async () => {
+    const at = (h: number) => new Date(2026, 11, 15, h).toISOString();
+    const words = ['obsequious', 'recitative', 'organ', 'viceroy', 'timbre'];
+    useAppStore.setState({
+      notificationHistory: words.map((word, i) => ({ id: `r${i}`, word, definition: '', at: at(9 + i) })),
+      learnedWords: [
+        { wordId: 'organ', learned: true, masteryLevel: 1, lastReviewed: at(8), timesReviewed: 1, timesCorrect: 1 },
+      ],
+    });
+    const quiz = await useAppStore.getState().startQuiz('reminders');
+    const quizzed = quiz!.questions.map((q) => q.word.word).sort();
+    expect(quizzed).toEqual(['obsequious', 'recitative', 'timbre', 'viceroy']);
+    expect(quiz!.fromLearned).toBe(true);
+  });
+});
+
+describe('syncReminders and the history', () => {
+  it('logs reminders from the old schedule before writing a new one', async () => {
+    useAppStore.setState({
+      reminderEnabled: true,
+      reminderTime: '09:00',
+      notificationInterval: 2,
+      dailyGoal: 5,
+      learnedWords: [],
+      notificationHistory: [],
+      scheduledReminders: [{ at: new Date(2026, 11, 15, 9).toISOString(), word: 'alpha', definition: 'first' }],
+    });
+    await syncReminders(new Date(2026, 11, 15, 12));
+    expect(useAppStore.getState().notificationHistory.map((n) => n.word)).toContain('alpha');
+    // The new schedule is kept for next time.
+    expect(useAppStore.getState().scheduledReminders).toHaveLength(35);
+  });
+});

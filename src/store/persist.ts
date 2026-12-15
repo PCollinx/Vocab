@@ -1,7 +1,7 @@
 import type { AppState } from "./types";
 import type { WordProgress } from "../types";
 
-export const PERSIST_VERSION = 2;
+export const PERSIST_VERSION = 3;
 
 /** Upgrades data saved by older app versions. Bump PERSIST_VERSION with each schema change. */
 export function migratePersistedState(persisted: any, version: number) {
@@ -19,6 +19,12 @@ export function migratePersistedState(persisted: any, version: number) {
         wordId: w.wordId.toLowerCase(),
       }));
     }
+  }
+  if (version < 3 && Array.isArray(persisted.notificationHistory)) {
+    // History items were { id, word, definition, receivedAt }.
+    persisted.notificationHistory = persisted.notificationHistory.map(
+      ({ receivedAt, ...item }: { receivedAt?: string; at?: string }) => ({ ...item, at: item.at ?? receivedAt }),
+    );
   }
   return persisted;
 }
@@ -49,6 +55,8 @@ export function partializeState(state: AppState) {
     reminderTime: state.reminderTime,
     notificationInterval: state.notificationInterval,
     notificationHistory: state.notificationHistory,
+    scheduledReminders: state.scheduledReminders,
+    lastHandledReminderTap: state.lastHandledReminderTap,
     isDarkMode: state.isDarkMode,
     isLoggedIn: state.isLoggedIn,
     isGuest: state.isGuest,

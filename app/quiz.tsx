@@ -118,7 +118,10 @@ export default function QuizScreen() {
   const index = currentQuiz.currentIndex;
   const isLast = index + 1 === currentQuiz.totalQuestions;
   const run = correctInARow(currentQuiz.questions);
-  const source = scope === 'saved' ? 'Saved words' : currentQuiz.fromLearned ? 'From your words' : 'Quick quiz';
+  const source =
+    scope === 'saved' ? 'Saved words'
+    : scope === 'reminders' ? 'Words from reminders'
+    : currentQuiz.fromLearned ? 'From your words' : 'Quick quiz';
   const prompt = question.type === 'match-synonym' ? 'Which word means the same?' : 'What does it mean?';
   const right = question.isCorrect === true;
 

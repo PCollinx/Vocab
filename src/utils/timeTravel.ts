@@ -9,6 +9,7 @@
  */
 import type { AppData } from "../store/types";
 import { shiftDateKey } from "./date";
+import { reminderId } from "./reminderHistory";
 
 type Dated = Pick<
   AppData,
@@ -19,6 +20,7 @@ type Dated = Pick<
   | "learnedWords"
   | "quizHistory"
   | "notificationHistory"
+  | "scheduledReminders"
 >;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -43,6 +45,11 @@ export function shiftStoredDates(state: Dated, days: number): Dated {
     goalCelebratedDate: shiftKey(state.goalCelebratedDate, days),
     learnedWords: state.learnedWords.map((w) => ({ ...w, lastReviewed: shiftIso(w.lastReviewed, days) })),
     quizHistory: state.quizHistory.map((q) => ({ ...q, date: shiftIso(q.date, days) })),
-    notificationHistory: state.notificationHistory.map((n) => ({ ...n, receivedAt: shiftIso(n.receivedAt, days) })),
+    notificationHistory: state.notificationHistory.map((n) => {
+      const at = shiftIso(n.at, days);
+      return { ...n, at, id: reminderId(new Date(at)) };
+    }),
+    // Moved back too, so reminders "go off" during the skipped days.
+    scheduledReminders: state.scheduledReminders.map((r) => ({ ...r, at: shiftIso(r.at, days) })),
   };
 }

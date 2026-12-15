@@ -25,11 +25,14 @@ const DEBOUNCE_MS = 800;
 
 /** Rewrites every reminder from the current state. */
 export async function syncReminders(now: Date = new Date()): Promise<void> {
+  // Log what the old schedule sent before it's replaced.
+  useAppStore.getState().collectReminderHistory();
   const s = useAppStore.getState();
   useAppStore.setState({ isSchedulingReminders: true });
   try {
     if (!s.reminderEnabled) {
       await scheduleWordReminders([]);
+      useAppStore.setState({ scheduledReminders: [] });
       return;
     }
     const goal = Math.max(1, s.dailyGoal);
@@ -52,7 +55,16 @@ export async function syncReminders(now: Date = new Date()): Promise<void> {
     const slots = buildReminderSlots(days, learnedIds, s.reminderTime, s.notificationInterval, now).filter(
       (slot) => slot.at <= weekEnd,
     );
-    await scheduleWordReminders(slots);
+    const scheduled = await scheduleWordReminders(slots);
+    // Kept to log each reminder once it goes off; nothing if none could be set.
+    useAppStore.setState({
+      scheduledReminders: !scheduled ? [] : slots.map(({ at, word }) => ({
+        at: at.toISOString(),
+        word: word.word,
+        definition: word.definition,
+        partOfSpeech: word.partOfSpeech,
+      })),
+    });
   } catch (error) {
     if (__DEV__) console.error('Error syncing reminders:', error);
   } finally {

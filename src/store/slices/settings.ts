@@ -1,5 +1,6 @@
 import type { StoreSlice, SettingsActions } from "../types";
 import { localDateKey } from "../../utils/date";
+import { mergeHistory, passedReminders } from "../../utils/reminderHistory";
 
 /** Goal, reminders, avatar, theme and the notification log. */
 export const createSettingsSlice: StoreSlice<SettingsActions> = (set, get) => ({
@@ -32,13 +33,14 @@ export const createSettingsSlice: StoreSlice<SettingsActions> = (set, get) => ({
 
     addNotificationToHistory: (item) => {
       const { notificationHistory } = get();
-      if (notificationHistory.some((n) => n.id === item.id)) return;
-      set({
-        notificationHistory: [
-          { ...item, receivedAt: new Date().toISOString() },
-          ...notificationHistory,
-        ].slice(0, 50),
-      });
+      const merged = mergeHistory(notificationHistory, [item]);
+      if (merged !== notificationHistory) set({ notificationHistory: merged });
+    },
+
+    collectReminderHistory: () => {
+      const { notificationHistory, scheduledReminders } = get();
+      const merged = mergeHistory(notificationHistory, passedReminders(scheduledReminders, new Date()));
+      if (merged !== notificationHistory) set({ notificationHistory: merged });
     },
 
     setDarkMode: (dark: boolean | null) => {

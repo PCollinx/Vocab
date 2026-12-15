@@ -88,7 +88,7 @@ function reminderContent(slot: Pick<ReminderSlot, 'word' | 'slotIndex' | 'dateKe
   const { word, slotIndex, dateKey } = slot;
   return {
     ...reminderText(word),
-    data: { word: word.word, definition: word.definition, slotIndex, dateKey },
+    data: { word: word.word, definition: word.definition, partOfSpeech: word.partOfSpeech, slotIndex, dateKey },
   };
 }
 

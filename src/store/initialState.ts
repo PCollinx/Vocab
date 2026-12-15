@@ -35,6 +35,8 @@ export const initialState: AppData = {
   reminderTime: '09:00',
   notificationInterval: 2,
   notificationHistory: [],
+  scheduledReminders: [],
+  lastHandledReminderTap: null,
   isDarkMode: null,
   isLoggedIn: false,
   isGuest: false,
