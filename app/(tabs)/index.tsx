@@ -140,7 +140,7 @@ export default function HomeScreen() {
   const nextWord = () => {
     const next = (index + 1) % N;
     goTo(next);
-    announce(`Word ${next + 1} of ${N}: ${dailyWords[next].word}`, true);
+    announce(`Word ${next + 1} of ${N}: ${dailyWords[next].word}`);
   };
 
   const learnCurrent = () => {
@@ -156,7 +156,6 @@ export default function HomeScreen() {
       next != null
         ? `${current.word} learned. Next word: ${dailyWords[next].word}`
         : `${current.word} learned. That’s all of today’s words.`,
-      true,
     );
   };
 

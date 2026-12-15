@@ -6,7 +6,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Easing, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Chip, Container, HeroCard, LedgeButton, RoundButton, SectionLabel, SpeakerButton, Text } from '../src/components';
@@ -63,9 +63,11 @@ export default function QuizScreen() {
     }).start();
   }, [answered, sheet]);
 
-  // The result sheet slides in away from the screen reader's focus: read it out.
+  // The result sheet slides in away from the screen reader's focus: read it
+  // out (from the screen on top only; a link can stack a second quiz).
+  const isFocused = useIsFocused();
   useEffect(() => {
-    if (!answered || !question || !currentQuiz) return;
+    if (!answered || !question || !currentQuiz || !isFocused) return;
     const line = feedbackLine(question, currentQuiz.fromLearned ? learnedOn(learnedWords, question) : null);
     announce(`${question.isCorrect ? 'Nailed it!' : 'Not quite.'} ${line}`);
     // Only when an answer lands, not when the stored words change.
@@ -222,7 +224,6 @@ export default function QuizScreen() {
         {/* Result sheet: slides over the footer, nothing above moves */}
         <Animated.View
           pointerEvents={answered ? 'auto' : 'none'}
-          accessibilityLiveRegion="polite"
           style={[
             styles.sheet,
             {

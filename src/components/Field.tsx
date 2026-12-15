@@ -74,7 +74,7 @@ export function Notice({ message, tone = "wrong" }: { message: string; tone?: "w
   }[tone];
   useEffect(() => announce(message), [message]);
   return (
-    <View style={[styles.notice, { backgroundColor: look.bg }]} accessibilityLiveRegion="polite">
+    <View style={[styles.notice, { backgroundColor: look.bg }]}>
       <Ionicons name={look.icon} size={18} color={look.fg} />
       <Text variant="plain" style={[styles.noticeText, { color: look.fg }]}>{message}</Text>
     </View>

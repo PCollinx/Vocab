@@ -1,10 +1,6 @@
-import { AccessibilityInfo, Platform } from "react-native";
+import { AccessibilityInfo } from "react-native";
 
-/**
- * Speak a message to VoiceOver. Android's TalkBack hears the same changes
- * through accessibilityLiveRegion, so announcing there too would repeat it.
- * `always`: also announce on Android, for changes no live region covers.
- */
-export function announce(message: string, always = false) {
-  if (Platform.OS === "ios" || always) AccessibilityInfo.announceForAccessibility(message);
+/** Speak a message to VoiceOver and TalkBack: for changes that happen away from the reader's focus. */
+export function announce(message: string) {
+  AccessibilityInfo.announceForAccessibility(message);
 }
