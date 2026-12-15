@@ -17,7 +17,7 @@ import { startReminderSync } from '../src/store/reminderSync';
 import { registerBackgroundRefresh } from '../src/services/backgroundRefresh';
 import { useAppStore } from '../src/store/appStore';
 import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
-import { ErrorBoundary, GoalCelebration } from '../src/components';
+import { ErrorBoundary, GoalCelebration, ScreenErrorBoundary } from '../src/components';
 import {
   getNotificationPermissionStatus,
   setupNotificationHandlers,
@@ -197,6 +197,9 @@ export default function RootLayout() {
               headerShown: false,
               animation: 'slide_from_right',
             }}
+            // A screen that crashes shows the crash screen in its place, and
+            // the rest of the app keeps working.
+            screenLayout={({ children }) => <ScreenErrorBoundary>{children}</ScreenErrorBoundary>}
           >
             <Stack.Screen name="welcome" options={{ gestureEnabled: false }} />
             <Stack.Screen name="auth" />
