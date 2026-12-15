@@ -1,3 +1,8 @@
+import { useAppStore } from '../store/appStore';
+import { syncReminders } from '../store/reminderSync';
+import { scheduleWordReminders } from '../services/notificationService';
+import type { ReminderSlot } from '../utils/wordPlan';
+
 jest.mock('../services/firebase', () => ({ auth: { currentUser: null }, db: {} }));
 jest.mock('firebase/auth', () => ({}));
 jest.mock('@react-native-google-signin/google-signin', () => ({ GoogleSignin: {} }));
@@ -7,11 +12,6 @@ jest.mock('../services/notificationService', () => ({
   scheduleWordReminders: jest.fn(() => Promise.resolve(true)),
   cancelAllNotifications: jest.fn(() => Promise.resolve()),
 }));
-
-import { useAppStore } from '../store/appStore';
-import { syncReminders } from '../store/reminderSync';
-import { scheduleWordReminders } from '../services/notificationService';
-import type { ReminderSlot } from '../utils/wordPlan';
 
 const scheduled = () => (scheduleWordReminders as jest.Mock).mock.calls.at(-1)[0] as ReminderSlot[];
 

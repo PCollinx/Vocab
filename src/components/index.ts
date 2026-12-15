@@ -1,12 +1,7 @@
 export { Text } from "./Text";
-export { ErrorBoundary } from "./ErrorBoundary";
-export { Button } from "./Button";
+export { ErrorBoundary, ScreenErrorBoundary } from "./ErrorBoundary";
 export { Card } from "./Card";
 export { Container } from "./Container";
-export { IconButton } from "./IconButton";
-export { Badge } from "./Badge";
-export { ProgressBar } from "./ProgressBar";
-export { ScreenHeader } from "./ScreenHeader";
 export { AnimatedTabBar } from "./AnimatedTabBar";
 export { GoalRing } from "./GoalRing";
 export { WeekDots } from "./WeekDots";
