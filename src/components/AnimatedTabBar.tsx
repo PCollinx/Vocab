@@ -22,7 +22,7 @@ const TAB_CONFIG: { name: string; label: string; icon: TabIconName }[] = [
 const PILL_HEIGHT = 48;
 const ICON_SIZE = 26;
 
-function TabPill({ label, focused, icon }: { label: string; focused: boolean; icon: TabIconName }) {
+function TabPill({ label, focused, icon, barColor }: { label: string; focused: boolean; icon: TabIconName; barColor: string }) {
   const { colors } = useTheme();
   const grow = useRef(new Animated.Value(focused ? 1 : 0)).current;
   // The label's natural width, measured once from an invisible copy.
@@ -45,10 +45,13 @@ function TabPill({ label, focused, icon }: { label: string; focused: boolean; ic
     <View
       style={[
         styles.pillLedge,
-        { backgroundColor: focused ? action.ledge : "transparent", paddingBottom: focused ? ledge.small : 0 },
+        // Resting tabs are painted the bar's colour, never "transparent":
+        // Android drops the corner radius when a view that started with no
+        // background gets one later, which left the active pill square.
+        { backgroundColor: focused ? action.ledge : barColor, paddingBottom: focused ? ledge.small : 0 },
       ]}
     >
-      <View style={[styles.pillFace, { backgroundColor: focused ? action.face : "transparent" }]}>
+      <View style={[styles.pillFace, { backgroundColor: focused ? action.face : barColor }]}>
         <TabIcon
           name={icon}
           filled={focused}
@@ -78,13 +81,14 @@ export function AnimatedTabBar({ state, navigation }: any) {
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useTheme();
   const bottomPadding = Math.max(insets.bottom, Platform.OS === "android" ? 10 : 0);
+  const barColor = isDark ? colors.surfaceElevated : colors.surface;
 
   return (
     <View
       style={[
         styles.bar,
         {
-          backgroundColor: isDark ? colors.surfaceElevated : colors.surface,
+          backgroundColor: barColor,
           borderTopColor: colors.border,
           paddingBottom: bottomPadding,
         },
@@ -110,7 +114,7 @@ export function AnimatedTabBar({ state, navigation }: any) {
             accessibilityState={{ selected: isFocused }}
             style={({ pressed }) => [styles.tab, pressed && !isFocused && styles.pressed]}
           >
-            <TabPill label={tab.label} focused={isFocused} icon={tab.icon} />
+            <TabPill label={tab.label} focused={isFocused} icon={tab.icon} barColor={barColor} />
           </Pressable>
         );
       })}
