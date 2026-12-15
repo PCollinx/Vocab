@@ -1,6 +1,5 @@
 export { Text } from "./Text";
 export { ErrorBoundary, ScreenErrorBoundary } from "./ErrorBoundary";
-export { Card } from "./Card";
 export { Container } from "./Container";
 export { AnimatedTabBar } from "./AnimatedTabBar";
 export { GoalRing } from "./GoalRing";
