@@ -51,6 +51,8 @@ export interface AppData {
   reminderEnabled: boolean;
   reminderTime: string;
   notificationInterval: number; // hours between each notification (1, 2, 3, or 4)
+  /** True while reminders are being rewritten (not saved). */
+  isSchedulingReminders: boolean;
 
   // Notification History
   notificationHistory: {

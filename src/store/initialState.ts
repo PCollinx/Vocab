@@ -18,6 +18,7 @@ export const initialState: AppData = {
   isLoadingDailyWords: false,
   dailyWordsError: false,
   pendingNotification: null,
+  isSchedulingReminders: false,
   fetchedWords: [],
   bookmarkedWords: [],
   learnedWords: [],

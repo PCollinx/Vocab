@@ -1,6 +1,6 @@
 /**
  * Notification Service
- * Handles scheduling word reminders throughout the day.
+ * Schedules the word reminders and routes taps on them.
  *
  * expo-notifications throws during module initialization on Android Expo Go (SDK 53+).
  * To prevent this from crashing the whole app, we load the module at runtime via
@@ -12,6 +12,7 @@ import { Platform } from 'react-native';
 import type * as NotificationsType from 'expo-notifications';
 import { Word } from '../types';
 import { localDateKey } from '../utils/date';
+import { reminderText, type ReminderSlot } from '../utils/wordPlan';
 
 // Runtime reference — null when not available (Expo Go on Android)
 let Notifications: typeof NotificationsType | null = null;
@@ -80,82 +81,60 @@ export async function cancelAllNotifications(): Promise<void> {
 }
 
 /**
- * What a word reminder says and carries. The tap handler in app/_layout.tsx
- * reads `data` to open Home on the right word.
+ * What a word reminder says and carries: the word and its meaning. The tap
+ * handler in app/_layout.tsx reads `data` to open Home on the right word.
  */
-function reminderContent(word: Word | null, slotIndex: number, dateKey: string) {
+function reminderContent(slot: Pick<ReminderSlot, 'word' | 'slotIndex' | 'dateKey'>) {
+  const { word, slotIndex, dateKey } = slot;
   return {
-    title: '📚 WordWise — Word of the Hour',
-    body: word
-      ? `Today's word: "${word.word}" — do you know what it means? Tap to find out!`
-      : "Your daily words are waiting. Open WordWise and keep your streak alive! 🔥",
-    data: word ? { word: word.word, definition: word.definition, slotIndex, dateKey } : {},
+    ...reminderText(word),
+    data: { word: word.word, definition: word.definition, slotIndex, dateKey },
   };
 }
 
+// Each run cancels everything and writes the new set; two overlapping runs
+// would interleave and leave duplicates, so runs wait for the one before.
+let queue: Promise<unknown> = Promise.resolve();
+
 /**
- * Schedules up to 5 daily repeating reminders starting from reminderTime,
- * each spaced intervalHours apart. Each slot is tied to a specific daily word.
+ * Replaces every scheduled reminder with one per slot, repeating weekly on
+ * the slot's weekday and time. Each names the word Home shows on the slot's
+ * next date (see utils/wordPlan.ts); if the app isn't opened or refreshed
+ * for over a week, last week's words come round again rather than stopping.
+ * An empty list just cancels them all.
  */
-export async function scheduleWordReminders(
-  words: Word[],
-  reminderTime: string,
-  intervalHours: number = 2
-): Promise<boolean> {
-  if (!notificationsAvailable || !Notifications || !SchedulableTriggerInputTypes) return false;
-  if (words.length === 0) return false; // Don't cancel existing notifications if we have nothing to replace them with
-  try {
+export function scheduleWordReminders(slots: ReminderSlot[]): Promise<boolean> {
+  const run = queue.then(async () => {
+    if (!notificationsAvailable || !Notifications || !SchedulableTriggerInputTypes) return false;
     await cancelAllNotifications();
-
-    const [startHour, startMinute] = reminderTime.split(':').map(Number);
-    const SLOTS = Math.min(words.length, 5);
-    const spacingMinutes = intervalHours * 60;
-    const notificationIds: string[] = [];
-    // These are DAILY-repeating triggers — their content is fixed at schedule
-    // time and won't update on its own as the app's daily word set changes.
-    // Tagging each slot with the date it was scheduled for and its position
-    // lets the tap handler tell a same-day slot (safe to jump to by index)
-    // from a stale one left over from a day the app wasn't reopened.
-    const dateKey = localDateKey();
-
-    for (let i = 0; i < SLOTS; i++) {
-      const totalMinutes = startHour * 60 + startMinute + i * spacingMinutes;
-      const hour = Math.floor(totalMinutes / 60) % 24;
-      const minute = totalMinutes % 60;
-
+    let scheduled = 0;
+    for (const slot of slots) {
       try {
-        const id = await Notifications.scheduleNotificationAsync({
-          content: reminderContent(words[i] ?? null, i, dateKey),
-          trigger: Platform.OS === 'android'
-            ? {
-                type: SchedulableTriggerInputTypes.DAILY,
-                hour,
-                minute,
-                channelId: 'default',
-              }
-            : {
-                type: SchedulableTriggerInputTypes.CALENDAR,
-                hour,
-                minute,
-                repeats: true,
-              },
+        await Notifications.scheduleNotificationAsync({
+          content: reminderContent(slot),
+          trigger: {
+            type: SchedulableTriggerInputTypes.WEEKLY,
+            weekday: slot.at.getDay() + 1, // 1 is Sunday
+            hour: slot.at.getHours(),
+            minute: slot.at.getMinutes(),
+            ...(Platform.OS === 'android' && { channelId: 'default' }),
+          },
         });
-        notificationIds.push(id);
+        scheduled++;
       } catch (error) {
-        if (__DEV__) console.error(`Error scheduling reminder slot ${i}:`, error);
+        if (__DEV__) console.error(`Error scheduling reminder for ${slot.word.word}:`, error);
       }
     }
-
-    return notificationIds.length > 0;
-  } catch (error) {
-    if (__DEV__) console.error('Error scheduling word reminders:', error);
-    return false;
-  }
+    if (__DEV__) console.log(`[reminders] scheduled ${scheduled} of ${slots.length} weekly reminders`);
+    return scheduled > 0;
+  });
+  queue = run.catch(() => {});
+  return run;
 }
 
 /**
  * Test aid: one reminder for today's word at `slotIndex`, exactly like the
- * daily ones, `delaySeconds` from now. Used by the dev-only remind-soon link.
+ * real ones, `delaySeconds` from now. Used by the dev-only remind-soon link.
  */
 export async function scheduleReminderSoon(
   word: Word,
@@ -165,7 +144,7 @@ export async function scheduleReminderSoon(
   if (!notificationsAvailable || !Notifications || !SchedulableTriggerInputTypes) return null;
   try {
     return await Notifications.scheduleNotificationAsync({
-      content: reminderContent(word, slotIndex, localDateKey()),
+      content: reminderContent({ word, slotIndex, dateKey: localDateKey() }),
       trigger: {
         type: SchedulableTriggerInputTypes.TIME_INTERVAL,
         seconds: delaySeconds,

@@ -1,9 +1,9 @@
-import type { StoreSlice, WordActions, AppState } from "../types";
+import type { StoreSlice, WordActions } from "../types";
 import { Word, WordProgress } from "../../types";
 import { getWord, getWords, searchWords } from "../../services/dictionaryApi";
 import { CURATED_WORDS, getWordForDate, getRandomWords } from "../../data/wordList";
 import { localDateKey } from "../../utils/date";
-import { scheduleWordReminders } from "../../services/notificationService";
+import { planDailyEntries } from "../../utils/wordPlan";
 
 // Guards appendDailyWords against overlapping calls — it's triggered from two
 // separate effects (all-learned, near-end-of-carousel) that can fire close
@@ -11,18 +11,6 @@ import { scheduleWordReminders } from "../../services/notificationService";
 // dictionary API's host at once, which is exactly what causes Android/iOS to
 // cancel in-flight fetch requests.
 let isAppendingDailyWords = false;
-
-// Notification reminders bake specific words into DAILY-repeating triggers,
-// so they go stale the moment the daily word set changes unless rescheduled
-// with fresh content. Calling this right after a successful fetch/refresh —
-// which happens on every app open — keeps reminders in sync with what's
-// actually in the carousel without depending on the user visiting Settings.
-function resyncNotificationsIfEnabled(get: () => AppState, words: Word[]) {
-  const { reminderEnabled, reminderTime, notificationInterval } = get();
-  if (reminderEnabled) {
-    scheduleWordReminders(words, reminderTime, notificationInterval).catch(() => {});
-  }
-}
 
 /** Word of the day, the daily set, learning, saving and search. */
 export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
@@ -97,19 +85,13 @@ export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
 
       set({ isLoadingDailyWords: true, dailyWordsError: false });
       try {
+        // Same pick the reminders were written with (utils/wordPlan.ts), so
+        // today's reminders name the words shown here.
         const goal = Math.max(1, dailyGoal);
-        const todayEntry = getWordForDate(new Date());
-        const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-        const recentlyLearned = learnedWords
-          .filter(w => w.lastReviewed >= thirtyDaysAgo)
-          .map(w => w.wordId);
-        const exclude = [todayEntry.word, ...recentlyLearned];
-        const extras = getRandomWords(goal + 5, exclude).slice(0, goal + 4);
-        const fetched = await getWords([todayEntry, ...extras]);
+        const fetched = await getWords(planDailyEntries(new Date(), goal, learnedWords));
         const words = fetched.slice(0, goal);
         if (words.length === 0) throw new Error('No words returned');
         set({ dailyWords: words, dailyWordsDate: today, currentWordIndex: 0, isLoadingDailyWords: false, dailyWordsError: false });
-        resyncNotificationsIfEnabled(get, words);
       } catch (error) {
         if (__DEV__) console.error('Error fetching daily words:', error);
         set({ isLoadingDailyWords: false, dailyWordsError: true });
@@ -134,7 +116,6 @@ export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
         if (words.length === 0) throw new Error('No words returned');
         const today = localDateKey();
         set({ dailyWords: words, dailyWordsDate: today, currentWordIndex: 0, isLoadingDailyWords: false, dailyWordsError: false });
-        resyncNotificationsIfEnabled(get, words);
       } catch (error) {
         if (__DEV__) console.error('Error refreshing daily words:', error);
         set({ isLoadingDailyWords: false, dailyWordsError: true });

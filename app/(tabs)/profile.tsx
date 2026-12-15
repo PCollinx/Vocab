@@ -24,17 +24,7 @@ import { auth } from "../../src/services/firebase";
 import { requestNotificationPermission } from "../../src/services/notificationService";
 import { useAppStore } from "../../src/store/appStore";
 import { badges as badgeList } from "../../src/utils/badges";
-
-/** "09:00, 11:00, …": when the day's reminders go off. */
-function reminderTimes(start: string, intervalHours: number, count: number) {
-  const [sh, sm] = start.split(":").map(Number);
-  return Array.from({ length: count }, (_, i) => {
-    const total = sh * 60 + sm + i * intervalHours * 60;
-    const hh = Math.floor(total / 60) % 24;
-    const mm = total % 60;
-    return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
-  });
-}
+import { reminderTimes, REMINDERS_PER_DAY } from "../../src/utils/wordPlan";
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -56,7 +46,6 @@ export default function ProfileScreen() {
     isGuest,
     setDarkMode,
     isDarkMode,
-    dailyWordCount,
   } = useAppStore(
     useShallow((s) => ({
       totalWordsLearned: s.totalWordsLearned,
@@ -74,7 +63,6 @@ export default function ProfileScreen() {
       isGuest: s.isGuest,
       setDarkMode: s.setDarkMode,
       isDarkMode: s.isDarkMode,
-      dailyWordCount: s.dailyWords.length,
     })),
   );
 
@@ -117,7 +105,7 @@ export default function ProfileScreen() {
     );
   };
 
-  const notificationPreview = reminderTimes(reminderTime, notificationInterval, Math.min(dailyWordCount || 5, 5));
+  const notificationPreview = reminderTimes(reminderTime, notificationInterval, Math.min(dailyGoal, REMINDERS_PER_DAY));
   const badgeItems = badgeList(totalWordsLearned, longestStreak);
   const theme: "system" | "light" | "dark" = isDarkMode == null ? "system" : isDarkMode ? "dark" : "light";
   const wordsLine = `${totalWordsLearned} ${totalWordsLearned === 1 ? "word" : "words"} learned`;

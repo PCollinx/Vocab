@@ -13,6 +13,8 @@ import { fontFiles } from '../src/constants/fonts';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../src/services/firebase';
 import { startSync, stopSync } from '../src/services/userSync';
+import { startReminderSync } from '../src/store/reminderSync';
+import { registerBackgroundRefresh } from '../src/services/backgroundRefresh';
 import { useAppStore } from '../src/store/appStore';
 import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
 import { ErrorBoundary, GoalCelebration } from '../src/components';
@@ -88,8 +90,15 @@ export default function RootLayout() {
       }).catch(error => {
         if (__DEV__) console.error('Error checking notification permission status:', error);
       });
-      if (useAppStore.persist.hasHydrated()) syncReminderSetting();
-      else useAppStore.persist.onFinishHydration(syncReminderSetting);
+      // Then keep the week of reminders matched to the day's words.
+      const onHydrated = () => {
+        syncReminderSetting().finally(() => {
+          startReminderSync();
+          registerBackgroundRefresh();
+        });
+      };
+      if (useAppStore.persist.hasHydrated()) onHydrated();
+      else useAppStore.persist.onFinishHydration(onHydrated);
 
       cleanupNotifications.current = setupNotificationHandlers(
         (response) => {

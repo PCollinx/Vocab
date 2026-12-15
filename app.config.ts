@@ -93,6 +93,7 @@ const config: ExpoConfig = {
       },
     ],
     "expo-web-browser",
+    "expo-background-task",
   ],
   extra: {
     privacyPolicyUrl: "https://pcollinx.github.io/wordwise-privacy/",

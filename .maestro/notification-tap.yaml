@@ -25,10 +25,11 @@ tags: [android]
 - swipe:
     start: 50%, 1%
     end: 50%, 70%
+# A reminder's title is the word and its part of speech, e.g. "Recitative · noun".
 - extendedWaitUntil:
-    visible: ".*Word of the Hour.*"
+    visible: ".* · (noun|verb|adjective|adverb).*"
     timeout: 20000
-- tapOn: ".*Word of the Hour.*"
+- tapOn: ".* · (noun|verb|adjective|adverb).*"
 - extendedWaitUntil:
     visible:
       id: "word-tab-3"

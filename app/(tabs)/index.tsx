@@ -7,7 +7,7 @@
  * the white card instead. The pieces live in src/components/home.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useShallow } from "zustand/react/shallow";
@@ -114,9 +114,9 @@ export default function HomeScreen() {
   }, [index, N, scrollToTab]);
 
   // When the app opens from a notification tap, show that word once daily
-  // words are loaded. Notifications are daily-repeating, so their word can be
-  // stale: prefer the slot index (exact, if it's for today's set), fall back to
-  // a text match, and otherwise say so before showing today's set.
+  // words are loaded: by slot index when the reminder is for today's set, else
+  // by name. Reminders repeat weekly, so one can name a word from another
+  // day; open that word's own page then.
   useEffect(() => {
     if (!pendingNotification || isLoadingDailyWords || N === 0) return;
     const { word, slotIndex, dateKey } = pendingNotification;
@@ -131,13 +131,10 @@ export default function HomeScreen() {
     if (idx !== -1) {
       setCurrentWordIndex(idx);
     } else {
-      Alert.alert(
-        "That word has moved on",
-        `"${word}" isn't in today's set anymore, so here's what's current instead.`,
-      );
+      router.push(`/word/${encodeURIComponent(word.toLowerCase())}`);
     }
     useAppStore.setState({ pendingNotification: null });
-  }, [pendingNotification, isLoadingDailyWords, N, dailyWords, dailyWordsDate, setCurrentWordIndex]);
+  }, [pendingNotification, isLoadingDailyWords, N, dailyWords, dailyWordsDate, setCurrentWordIndex, router]);
 
   const goTo = (i: number) => setCurrentWordIndex(Math.min(Math.max(i, 0), N - 1));
   const nextWord = () => goTo((index + 1) % N);
