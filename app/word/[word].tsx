@@ -12,8 +12,9 @@ import { getWord, lastLookupWasOffline } from "../../src/services/dictionaryApi"
 import { amber } from "../../src/constants";
 import { Word, WordMeaning } from "../../src/types";
 import { cleanRelated } from "../../src/utils/wordFilter";
-import { haptics } from "../../src/utils/haptics";
+import { feedback } from "../../src/utils/feedback";
 import { StrengthBars, strengthLine } from "../../src/components/Memory";
+import { FloatUp, PopIn } from "../../src/components/Motion";
 
 const MAX_DEFINITIONS = 3;
 const MAX_RELATED = 8;
@@ -66,6 +67,7 @@ export default function WordScreen() {
   const [word, setWord] = useState<Word | null>(known);
   const [status, setStatus] = useState<"loading" | "ready" | "missing" | "offline">(known ? "ready" : "loading");
   const [attempt, setAttempt] = useState(0);
+  const [justLearned, setJustLearned] = useState(0);
 
   useEffect(() => {
     if (known) return;
@@ -97,7 +99,7 @@ export default function WordScreen() {
   };
 
   const toggleSaved = () => {
-    haptics.tap();
+    feedback.save(!saved);
     // Remove the stored copy so its id matches; save the loaded word otherwise.
     if (saved) toggleBookmark(saved);
     else if (word) toggleBookmark(word);
@@ -238,8 +240,13 @@ export default function WordScreen() {
             accessible
             accessibilityLabel="Learned"
           >
-            <Ionicons name="checkmark" size={22} color={colors.correctLightText} />
+            {justLearned > 0 ? (
+              <PopIn><Ionicons name="checkmark" size={22} color={colors.correctLightText} /></PopIn>
+            ) : (
+              <Ionicons name="checkmark" size={22} color={colors.correctLightText} />
+            )}
             <Text style={[styles.learnedText, { color: colors.correctLightText }]}>Learned</Text>
+            <FloatUp trigger={justLearned} />
           </View>
         ) : (
           <LedgeButton
@@ -247,7 +254,8 @@ export default function WordScreen() {
             icon="checkmark"
             tone="success"
             onPress={() => {
-              haptics.success();
+              feedback.learn();
+              setJustLearned((n) => n + 1);
               markWordLearned(word.word);
             }}
             style={styles.learnButton}

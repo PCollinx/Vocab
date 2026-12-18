@@ -20,7 +20,7 @@ import { useAppStore } from "../src/store/appStore";
 import { getFallbackWord } from "../src/data/fallbackWords";
 import { requestNotificationPermission } from "../src/services/notificationService";
 import { useSocialSignIn } from "../src/services/socialAuth";
-import { haptics } from "../src/utils/haptics";
+import { feedback } from "../src/utils/feedback";
 
 const FIRST_WORD = "resilient"; // bundled, so step one works offline
 
@@ -86,7 +86,7 @@ export default function OnboardingScreen() {
   };
 
   const learnFirstWord = () => {
-    haptics.success();
+    feedback.learn();
     markWordLearned(word.word);
     go(1);
   };

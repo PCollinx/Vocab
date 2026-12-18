@@ -30,6 +30,7 @@ export const initialState: AppData = {
   scheduledReminders: [],
   lastHandledReminderTap: null,
   isDarkMode: null,
+  soundEnabled: true,
   isLoggedIn: false,
   isGuest: false,
   syncedUid: null,

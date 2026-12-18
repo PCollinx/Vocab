@@ -15,7 +15,8 @@ import { headwordSize, heroText, ledge, radius, tones, type } from '../src/const
 import { useTheme } from '../src/context/ThemeContext';
 import { useAppStore } from '../src/store/appStore';
 import { announce } from '../src/utils/announce';
-import { haptics } from '../src/utils/haptics';
+import { feedback } from '../src/utils/feedback';
+import { Burst, prefersReducedMotion, usePop, useShake } from '../src/components/Motion';
 import { localDateKey } from '../src/utils/date';
 import { QuizQuestion, QuizScope, WordProgress } from '../src/types';
 import { daysUntilReview, nextReviewDay, reviewLabel } from '../src/utils/spacedRepetition';
@@ -55,6 +56,16 @@ export default function QuizScreen() {
 
   const question = currentQuiz && !currentQuiz.isComplete ? currentQuiz.questions[currentQuiz.currentIndex] : null;
   const answered = question?.userAnswer !== undefined;
+
+  // The run of right answers bumps as it grows.
+  const runNow = currentQuiz ? correctInARow(currentQuiz.questions) : 0;
+  const runPop = usePop(1.3);
+  const lastRun = useRef(runNow);
+  useEffect(() => {
+    if (runNow >= 2 && runNow > lastRun.current) runPop.pop();
+    lastRun.current = runNow;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [runNow]);
 
   useEffect(() => {
     Animated.timing(sheet, {
@@ -160,7 +171,7 @@ export default function QuizScreen() {
               );
             })}
           </View>
-          <View style={styles.run}>
+          <Animated.View style={[styles.run, runPop.style]}>
             {run >= 2 && (
               <Chip
                 tone="reward"
@@ -169,7 +180,7 @@ export default function QuizScreen() {
                 icon={<Ionicons name="flame" size={14} color={amber[200]} />}
               />
             )}
-          </View>
+          </Animated.View>
         </View>
 
         <ScrollView
@@ -206,6 +217,7 @@ export default function QuizScreen() {
                 key={option}
                 testID={`quiz-option-${i}`}
                 text={option}
+                chosen={option === question.userAnswer}
                 state={
                   !answered ? 'idle'
                   : option === question.correctAnswer ? 'right'
@@ -213,8 +225,8 @@ export default function QuizScreen() {
                   : 'dim'
                 }
                 onPress={() => {
-                  if (option === question.correctAnswer) haptics.success();
-                  else haptics.error();
+                  if (option === question.correctAnswer) feedback.correct();
+                  else feedback.wrong();
                   answerQuestion(option);
                 }}
               />
@@ -272,8 +284,20 @@ export default function QuizScreen() {
 
 type OptionState = 'idle' | 'right' | 'wrong' | 'dim';
 
-function Option({ text, state, onPress, testID }: { text: string; state: OptionState; onPress: () => void; testID?: string }) {
+function Option({ text, state, chosen, onPress, testID }: { text: string; state: OptionState; chosen: boolean; onPress: () => void; testID?: string }) {
   const { colors } = useTheme();
+  // Your answer reacts: a pop and sparkles when right, a shake when wrong.
+  const { style: popStyle, pop } = usePop(1.05);
+  const { style: shakeStyle, shake } = useShake(7);
+  const [sparkle, setSparkle] = useState(0);
+  useEffect(() => {
+    if (!chosen) return;
+    if (state === 'right') {
+      pop();
+      setSparkle((n) => n + 1);
+    } else if (state === 'wrong') shake();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, chosen]);
   const look = {
     idle: { face: colors.surface, ledge: colors.border, ink: colors.textHeading, border: 'transparent' },
     dim: { face: colors.surface, ledge: colors.border, ink: colors.textMuted, border: 'transparent' },
@@ -292,6 +316,7 @@ function Option({ text, state, onPress, testID }: { text: string; state: OptionS
       testID={testID}
     >
       {({ pressed }) => (
+        <Animated.View style={chosen && state === 'wrong' ? shakeStyle : popStyle}>
         <View style={[styles.optionLedge, { backgroundColor: look.ledge, paddingBottom: pressed ? 1 : ledge.button, marginTop: pressed ? ledge.button - 1 : 0 }]}>
           <View style={[styles.optionFace, { backgroundColor: look.face, borderColor: look.border }]}>
             <Text variant="plain" style={[styles.optionText, { color: look.ink }]}>{text}</Text>
@@ -302,6 +327,8 @@ function Option({ text, state, onPress, testID }: { text: string; state: OptionS
             )}
           </View>
         </View>
+          <Burst trigger={sparkle} count={12} distance={90} />
+        </Animated.View>
       )}
     </Pressable>
   );
@@ -329,6 +356,30 @@ function Results({
   const progressOf = (q: QuizQuestion) => reviews?.find((w) => w.wordId === q.word.word.toLowerCase());
   const next = reviews ? nextReviewDay(reviews, today) : null;
 
+  // The score counts up to the result, then pops with sparkles.
+  const [shown, setShown] = useState(prefersReducedMotion() ? score : 0);
+  const [sparkle, setSparkle] = useState(0);
+  const scorePop = usePop(1.2);
+  useEffect(() => {
+    feedback.results();
+    if (prefersReducedMotion()) return;
+    let n = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      setShown(n);
+      if (n < score) {
+        n += 1;
+        timer = setTimeout(tick, 140);
+      } else {
+        scorePop.pop();
+        if (score > 0) setSparkle(1);
+      }
+    };
+    timer = setTimeout(tick, 150);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <Container padded={false}>
       <View style={styles.screen}>
@@ -337,9 +388,12 @@ function Results({
         </View>
         <ScrollView style={styles.flex} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
           <HeroCard style={styles.resultHero}>
-            <Text variant="plain" style={[styles.score, styles.white]} accessibilityLabel={`You scored ${score} out of ${total}`} testID="quiz-score">
-              {score}/{total}
-            </Text>
+            <Animated.View style={scorePop.style}>
+              <Text variant="plain" style={[styles.score, styles.white]} accessibilityLabel={`You scored ${score} out of ${total}`} testID="quiz-score">
+                {shown}/{total}
+              </Text>
+              <Burst trigger={sparkle} count={14} distance={110} />
+            </Animated.View>
             <Text variant="plain" style={[type.cardTitle, styles.white]} accessibilityRole="header">{title}</Text>
             {next && (
               <Text variant="plain" style={styles.nextReview}>

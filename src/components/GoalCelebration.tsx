@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { haptics } from "../utils/haptics";
+import { feedback } from "../utils/feedback";
+import { Burst } from "./Motion";
 import { AccessibilityInfo, Animated, Dimensions, Modal, Pressable, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
@@ -39,11 +40,15 @@ export function GoalCelebration() {
   const fall = useRef(new Animated.Value(0)).current;
   const pop = useRef(new Animated.Value(0)).current;
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [sparkle, setSparkle] = useState(0);
 
   useEffect(() => {
     if (!visible) return;
-    // A second buzz after the learn-word one, as the trophy lands.
-    const buzz = setTimeout(haptics.success, 350);
+    // After the learn-word sound, as the trophy lands.
+    const buzz = setTimeout(() => {
+      feedback.goal();
+      setSparkle((n) => n + 1);
+    }, 350);
     AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion);
     fall.setValue(0);
     pop.setValue(0);
@@ -96,6 +101,7 @@ export function GoalCelebration() {
                 <Ionicons name="checkmark" size={52} color="#FFFFFF" />
                 <Text style={styles.ringValue}>{todayCount}/{goal}</Text>
               </GoalRing>
+              <Burst trigger={sparkle} count={18} distance={150} />
             </Animated.View>
 
             <Text style={styles.title} accessibilityRole="header">Goal smashed!</Text>

@@ -94,6 +94,15 @@ const config: ExpoConfig = {
     ],
     "expo-web-browser",
     "expo-background-task",
+    [
+      // Short sound effects only: no recording, no background playback.
+      "expo-audio",
+      {
+        microphonePermission: false,
+        recordAudioAndroid: false,
+        enableBackgroundPlayback: false,
+      },
+    ],
   ],
   extra: {
     privacyPolicyUrl: "https://pcollinx.github.io/wordwise-privacy/",

@@ -55,6 +55,7 @@ export function partializeState(state: AppState) {
     scheduledReminders: state.scheduledReminders,
     lastHandledReminderTap: state.lastHandledReminderTap,
     isDarkMode: state.isDarkMode,
+    soundEnabled: state.soundEnabled,
     isLoggedIn: state.isLoggedIn,
     isGuest: state.isGuest,
     syncedUid: state.syncedUid,

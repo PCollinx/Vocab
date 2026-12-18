@@ -25,7 +25,7 @@ import { requestNotificationPermission } from "../../src/services/notificationSe
 import { useAppStore } from "../../src/store/appStore";
 import { badges as badgeList } from "../../src/utils/badges";
 import { reminderTimes, REMINDERS_PER_DAY } from "../../src/utils/wordPlan";
-import { haptics } from "../../src/utils/haptics";
+import { feedback } from "../../src/utils/feedback";
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -38,6 +38,8 @@ export default function ProfileScreen() {
     dailyGoal,
     setDailyGoal,
     reminderEnabled,
+    soundEnabled,
+    setSoundEnabled,
     setReminderEnabled,
     reminderTime,
     setReminderTime,
@@ -55,6 +57,8 @@ export default function ProfileScreen() {
       dailyGoal: s.dailyGoal,
       setDailyGoal: s.setDailyGoal,
       reminderEnabled: s.reminderEnabled,
+      soundEnabled: s.soundEnabled,
+      setSoundEnabled: s.setSoundEnabled,
       setReminderEnabled: s.setReminderEnabled,
       reminderTime: s.reminderTime,
       setReminderTime: s.setReminderTime,
@@ -148,11 +152,11 @@ export default function ProfileScreen() {
             sub={`${dailyGoal} ${dailyGoal === 1 ? "word" : "words"} a day`}
             right={
               <View style={styles.stepper}>
-                <StepButton icon="remove" label="Fewer words a day" disabled={dailyGoal <= 1} onPress={() => { haptics.select(); setDailyGoal(dailyGoal - 1); }} />
+                <StepButton icon="remove" label="Fewer words a day" disabled={dailyGoal <= 1} onPress={() => { feedback.select(); setDailyGoal(dailyGoal - 1); }} />
                 <Text variant="plain" style={[styles.stepValue, { color: colors.textHeading }]} accessibilityLabel={`Daily goal ${dailyGoal} words`}>
                   {dailyGoal}
                 </Text>
-                <StepButton icon="add" label="More words a day" disabled={dailyGoal >= 10} onPress={() => { haptics.select(); setDailyGoal(dailyGoal + 1); }} />
+                <StepButton icon="add" label="More words a day" disabled={dailyGoal >= 10} onPress={() => { feedback.select(); setDailyGoal(dailyGoal + 1); }} />
               </View>
             }
           />
@@ -211,13 +215,13 @@ export default function ProfileScreen() {
         </View>
 
         {/* Appearance */}
-        <SectionLabel>Appearance</SectionLabel>
+        <SectionLabel>Look and sound</SectionLabel>
         <View style={[styles.card, styles.appearance, { backgroundColor: colors.surface }]}>
           <Segmented
             label="Appearance"
             value={theme}
             onChange={(v) => {
-              haptics.select();
+              feedback.select();
               setDarkMode(v === "system" ? null : v === "dark");
             }}
             options={[
@@ -225,6 +229,27 @@ export default function ProfileScreen() {
               { value: "light", label: "Light" },
               { value: "dark", label: "Dark" },
             ]}
+          />
+          <SettingRow
+            icon="volume-high"
+            iconBg={colors.primaryLight}
+            iconFg={blue[600]}
+            label="Sound effects"
+            sub={soundEnabled ? "Quiet when your phone is on silent" : "Off"}
+            right={
+              <Switch
+                value={soundEnabled}
+                onValueChange={(on) => {
+                  setSoundEnabled(on);
+                  if (on) feedback.select();
+                }}
+                trackColor={{ false: colors.border, true: blue[500] }}
+                thumbColor="#FFFFFF"
+                ios_backgroundColor={colors.border}
+                accessibilityLabel="Sound effects"
+                testID="sound-switch"
+              />
+            }
           />
         </View>
 

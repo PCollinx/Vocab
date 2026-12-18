@@ -11,7 +11,7 @@ import { useTheme } from "../context/ThemeContext";
 import { ledge, radius, tones } from "../constants/design";
 import { fontFor } from "../constants/fonts";
 import { TabIcon, TabIconName } from "./TabIcons";
-import { haptics } from "../utils/haptics";
+import { feedback } from "../utils/feedback";
 
 const TAB_CONFIG: { name: string; label: string; icon: TabIconName }[] = [
   { name: "index", label: "Home", icon: "today" },
@@ -106,7 +106,7 @@ export function AnimatedTabBar({ state, navigation }: any) {
         const onPress = () => {
           const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
           if (!isFocused && !event.defaultPrevented) {
-            haptics.select();
+            feedback.select();
             navigation.navigate(route.name);
           }
         };

@@ -52,6 +52,7 @@ export interface AppData {
 
   // Theme
   isDarkMode: boolean | null; // null = follow the system setting
+  soundEnabled: boolean; // sound effects (haptics follow the phone's own setting)
 
   // Auth
   isLoggedIn: boolean;
@@ -114,6 +115,7 @@ export interface SettingsActions {
   /** Logs the scheduled reminders that have gone off since the last look. */
   collectReminderHistory: () => void;
   setDarkMode: (dark: boolean | null) => void; // null = follow the system
+  setSoundEnabled: (on: boolean) => void;
 }
 
 export interface AccountActions {

@@ -43,6 +43,10 @@ export const createSettingsSlice: StoreSlice<SettingsActions> = (set, get) => ({
       if (merged !== notificationHistory) set({ notificationHistory: merged });
     },
 
+    setSoundEnabled: (on: boolean) => {
+      set({ soundEnabled: on });
+    },
+
     setDarkMode: (dark: boolean | null) => {
       set({ isDarkMode: dark });
     },

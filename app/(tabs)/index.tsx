@@ -7,7 +7,8 @@
  * the white card instead. The pieces live in src/components/home.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Animated, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { usePop } from "../../src/components/Motion";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useShallow } from "zustand/react/shallow";
@@ -22,7 +23,7 @@ import { localDateKey } from "../../src/utils/date";
 import { goalHeadline } from "../../src/utils/progressStats";
 import { useAppStore } from "../../src/store/appStore";
 import { announce } from "../../src/utils/announce";
-import { haptics } from "../../src/utils/haptics";
+import { feedback } from "../../src/utils/feedback";
 import { Word } from "../../src/types";
 
 // ─── Home Screen ──────────────────────────────────────────────────────────────
@@ -78,6 +79,15 @@ export default function HomeScreen() {
     (w) => w.lastReviewed && localDateKey(new Date(w.lastReviewed)) === todayKey,
   ).length;
   const goal = Math.max(1, dailyGoal);
+
+  // The goal count bumps each time a word is learned today.
+  const goalPop = usePop(1.25);
+  const lastCount = useRef(todayLearnedCount);
+  useEffect(() => {
+    if (todayLearnedCount > lastCount.current) goalPop.pop();
+    lastCount.current = todayLearnedCount;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [todayLearnedCount]);
 
   const learnedSet = useMemo(
     () => new Set(learnedWords.map((l) => l.wordId.toLowerCase())),
@@ -146,7 +156,7 @@ export default function HomeScreen() {
 
   const learnCurrent = () => {
     if (!current) return;
-    haptics.success();
+    feedback.learn();
     markWordLearned(current.word);
     // Move on to the next word still to learn, looking after this one first.
     const next = Array.from({ length: N - 1 }, (_, k) => (index + 1 + k) % N).find(
@@ -231,7 +241,7 @@ export default function HomeScreen() {
                   active={i === index}
                   learned={isLearned(w)}
                   onPress={() => {
-                    if (i !== index) haptics.select();
+                    if (i !== index) feedback.select();
                     goTo(i);
                   }}
                   onLayout={(e) => {
@@ -247,11 +257,11 @@ export default function HomeScreen() {
               accessible
               accessibilityLabel={`${todayLearnedCount} of ${goal} learned today. ${goalHeadline(todayLearnedCount, goal)}`}
             >
-              <View style={[styles.goalCount, { backgroundColor: colors.correctLight }]}>
+              <Animated.View style={[styles.goalCount, { backgroundColor: colors.correctLight }, goalPop.style]}>
                 <Text variant="plain" style={[styles.goalCountText, { color: colors.correctLightText }]}>
                   {todayLearnedCount}/{goal}
                 </Text>
-              </View>
+              </Animated.View>
               <Text variant="plain" style={[styles.goalText, { color: colors.textHeading }]}>
                 {goalHeadline(todayLearnedCount, goal)}
               </Text>
@@ -287,7 +297,7 @@ export default function HomeScreen() {
               onLearn={learnCurrent}
               onNext={nextWord}
               onSave={() => {
-                haptics.tap();
+                feedback.save(!isWordBookmarked(current.id));
                 toggleBookmark(current);
               }}
               onOpen={openWord}

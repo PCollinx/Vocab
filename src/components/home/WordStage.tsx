@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { Animated, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Burst, FloatUp, usePop } from "../Motion";
 import { Ionicons } from "@expo/vector-icons";
 import { Chip, HeroCard, LedgeButton, SectionLabel, SpeakerButton } from "../Ledge";
 import { Text } from "../Text";
@@ -35,6 +36,22 @@ export function WordStage({
   const { colors } = useTheme();
   const scrollRef = useRef<ScrollView>(null);
   const synonyms = cleanRelated(word.synonyms).slice(0, 4);
+  const [learnTick, setLearnTick] = useState(0);
+  const [saveTick, setSaveTick] = useState(0);
+  const savePop = usePop(1.2);
+  const wasSaved = useRef(saved);
+  const wordRef = useRef(word.word);
+
+  // Saving (not unsaving, not moving to a saved word) pops the bookmark.
+  useEffect(() => {
+    if (saved && !wasSaved.current && wordRef.current === word.word) {
+      savePop.pop();
+      setSaveTick((n) => n + 1);
+    }
+    wasSaved.current = saved;
+    wordRef.current = word.word;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [saved, word.word]);
 
   // A new word starts at the top of its card, and the scroll bar flashes so
   // a meaning that runs past the card (large text) shows there's more.
@@ -110,6 +127,7 @@ export function WordStage({
         </ScrollView>
 
         <View style={styles.actions}>
+          <View style={styles.flex}>
           {learned ? (
             <Pressable
               onPress={onNext}
@@ -131,20 +149,26 @@ export function WordStage({
             <LedgeButton
               title="I know this word"
               tone="success"
-              onPress={onLearn}
+              onPress={() => {
+                setLearnTick((n) => n + 1);
+                onLearn();
+              }}
               testID="learn-button"
               accessibilityLabel={`I know this word: ${word.word}`}
-              style={styles.flex}
             />
           )}
-          <LedgeButton
-            icon={saved ? "bookmark" : "bookmark-outline"}
-            tone="action"
-            onPress={onSave}
-            testID="save-button"
-            accessibilityLabel={saved ? `Remove ${word.word} from saved` : `Save ${word.word}`}
-            style={styles.saveButton}
-          />
+          <FloatUp trigger={learnTick} />
+          </View>
+          <Animated.View style={[styles.saveButton, savePop.style]}>
+            <LedgeButton
+              icon={saved ? "bookmark" : "bookmark-outline"}
+              tone="action"
+              onPress={onSave}
+              testID="save-button"
+              accessibilityLabel={saved ? `Remove ${word.word} from saved` : `Save ${word.word}`}
+            />
+            <Burst trigger={saveTick} count={8} distance={40} />
+          </Animated.View>
         </View>
       </View>
     </View>

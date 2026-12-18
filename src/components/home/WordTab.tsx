@@ -1,4 +1,6 @@
-import { LayoutChangeEvent, Pressable, StyleSheet } from "react-native";
+import { useEffect, useRef } from "react";
+import { Animated, LayoutChangeEvent, Pressable, StyleSheet } from "react-native";
+import { PopIn, usePop } from "../Motion";
 import { Ionicons } from "@expo/vector-icons";
 import { Ledge } from "../Ledge";
 import { Text } from "../Text";
@@ -22,6 +24,13 @@ export function WordTab({
   onLayout: (e: LayoutChangeEvent) => void;
 }) {
   const { colors } = useTheme();
+  const { style: popStyle, pop } = usePop(1.18);
+  const wasLearned = useRef(learned);
+  useEffect(() => {
+    if (learned && !wasLearned.current) pop();
+    wasLearned.current = learned;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [learned]);
   const tone = learned ? "success" : active ? "action" : "neutral";
   const ink = learned || active ? "#FFFFFF" : colors.textHeading;
   return (
@@ -34,12 +43,14 @@ export function WordTab({
       testID={`word-tab-${index}`}
     >
       {({ pressed }) => (
+        <Animated.View style={popStyle}>
         <Ledge tone={tone} depth={ledge.small} borderRadius={14} pressed={pressed} faceStyle={styles.tabFace}>
-          {learned && <Ionicons name="checkmark" size={16} color={ink} />}
+          {learned && <PopIn><Ionicons name="checkmark" size={16} color={ink} /></PopIn>}
           <Text variant="plain" style={[styles.tabText, { color: ink }]}>
             {word}
           </Text>
         </Ledge>
+        </Animated.View>
       )}
     </Pressable>
   );
