@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useAppStore } from "../../src/store/appStore";
-import { getWord } from "../../src/services/dictionaryApi";
+import { getWord, lastLookupWasOffline } from "../../src/services/dictionaryApi";
 import { amber } from "../../src/constants";
 import { Word, WordMeaning } from "../../src/types";
 import { cleanRelated } from "../../src/utils/wordFilter";
@@ -64,7 +64,7 @@ export default function WordScreen() {
     [key],
   );
   const [word, setWord] = useState<Word | null>(known);
-  const [status, setStatus] = useState<"loading" | "ready" | "missing">(known ? "ready" : "loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "missing" | "offline">(known ? "ready" : "loading");
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -75,9 +75,9 @@ export default function WordScreen() {
       .then((result) => {
         if (cancelled) return;
         setWord(result);
-        setStatus(result ? "ready" : "missing");
+        setStatus(result ? "ready" : lastLookupWasOffline() ? "offline" : "missing");
       })
-      .catch(() => !cancelled && setStatus("missing"));
+      .catch(() => !cancelled && setStatus(lastLookupWasOffline() ? "offline" : "missing"));
     return () => {
       cancelled = true;
     };
@@ -119,12 +119,14 @@ export default function WordScreen() {
             <ActivityIndicator size="large" color={colors.primary} />
           ) : (
             <>
-              <Ionicons name="book-outline" size={44} color={colors.textMuted} />
+              <Ionicons name={status === "offline" ? "cloud-offline-outline" : "book-outline"} size={44} color={colors.textMuted} />
               <Text style={[styles.missingTitle, { color: colors.textHeading }]}>
-                No entry for “{key}” yet
+                {status === "offline" ? `“${key}” needs a connection` : `No entry for “${key}” yet`}
               </Text>
               <Text style={[styles.missingBody, { color: colors.textBody }]}>
-                It isn’t in our dictionary, or the connection dropped. Try again, or head back to your words.
+                {status === "offline"
+                  ? "Your daily words work offline, but this one isn’t stored on your phone. Connect to the internet and try again."
+                  : "It isn’t in our dictionary yet. Head back to your words, or try again later."}
               </Text>
               <LedgeButton title="Try again" onPress={() => setAttempt((n) => n + 1)} style={styles.retry} />
             </>

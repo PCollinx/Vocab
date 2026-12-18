@@ -25,6 +25,14 @@ const CIRCUIT_TRIP_THRESHOLD = 2;
 const CIRCUIT_COOLDOWN_MS = 30000;
 let consecutiveNetworkFailures = 0;
 let circuitOpenUntil = 0;
+// Whether the last lookup failed because the network couldn't be reached
+// (as opposed to the dictionary not having the word).
+let lastLookupOffline = false;
+
+/** True when the most recent dictionary lookup couldn't reach the network. */
+export function lastLookupWasOffline() {
+  return lastLookupOffline;
+}
 
 /**
  * Fetch raw API response for a word
@@ -33,7 +41,10 @@ async function fetchWordFromAPI(
   word: string,
   attempt = 0,
 ): Promise<DictionaryAPIResponse[] | null> {
-  if (Date.now() < circuitOpenUntil) return null;
+  if (Date.now() < circuitOpenUntil) {
+    lastLookupOffline = true;
+    return null;
+  }
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 5000);
@@ -44,6 +55,7 @@ async function fetchWordFromAPI(
       { headers: { Accept: 'application/json' }, signal: controller.signal }
     );
     clearTimeout(timeoutId);
+    lastLookupOffline = false;
 
     if (!response.ok) {
       consecutiveNetworkFailures = 0; // server responded — it's reachable
@@ -66,6 +78,7 @@ async function fetchWordFromAPI(
       await new Promise(r => setTimeout(r, 600));
       return fetchWordFromAPI(word, attempt + 1);
     }
+    lastLookupOffline = true;
     consecutiveNetworkFailures += 1;
     if (consecutiveNetworkFailures >= CIRCUIT_TRIP_THRESHOLD) {
       circuitOpenUntil = Date.now() + CIRCUIT_COOLDOWN_MS;
