@@ -106,7 +106,7 @@ export function AnimatedTabBar({ state, navigation }: any) {
         const onPress = () => {
           const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
           if (!isFocused && !event.defaultPrevented) {
-            feedback.select();
+            feedback.page();
             navigation.navigate(route.name);
           }
         };

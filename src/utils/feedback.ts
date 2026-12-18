@@ -5,7 +5,8 @@
  * - learn:   a word learned (Home, word page, onboarding)
  * - correct / wrong: a quiz answer
  * - save:    saving a word (unsaving only taps)
- * - select:  switching tabs, word tabs and settings choices
+ * - select:  word tabs and settings choices
+ * - page:    switching bottom tabs (a tap only, no sound)
  * - results: a quiz round finished
  * - goal:    the daily goal celebration
  *
@@ -96,6 +97,7 @@ export const feedback = {
     if (saving) play('save');
   },
   select: () => { buzz((h) => h.selectionAsync()); play('select'); },
+  page: () => buzz((h) => h.selectionAsync()),
   results: () => { success(); play('results'); },
   goal: () => { success(); play('goal'); },
 };
