@@ -9,7 +9,11 @@ tags: [smoke]
       id: "learn-button"
     timeout: 30000
 # Fewer than four words learned: Home offers a quiz on new words.
-- tapOn: "Try a quick quiz"
+- assertVisible:
+    id: "review-button"
+    text: "Try a quick quiz.*"
+- tapOn:
+    id: "review-button"
 - extendedWaitUntil:
     visible:
       id: "quiz-option-0"

@@ -74,8 +74,9 @@ export type WordCategory =
 export interface WordProgress {
   wordId: string;
   learned: boolean;
-  masteryLevel: number; // 0-5, where 5 is fully mastered
-  lastReviewed: string; // ISO date
+  masteryLevel: number; // spaced-repetition step, 0-5 (see utils/spacedRepetition)
+  lastReviewed: string; // ISO time the word was learned
+  nextReview?: string; // local YYYY-MM-DD the word comes back for review
   timesReviewed: number;
   timesCorrect: number;
 }

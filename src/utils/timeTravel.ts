@@ -41,7 +41,11 @@ export function shiftStoredDates(state: Dated, days: number): Dated {
     lastActiveDate: shiftKey(state.lastActiveDate, days),
     dailyWordsDate: shiftKey(state.dailyWordsDate, days),
     goalCelebratedDate: shiftKey(state.goalCelebratedDate, days),
-    learnedWords: state.learnedWords.map((w) => ({ ...w, lastReviewed: shiftIso(w.lastReviewed, days) })),
+    learnedWords: state.learnedWords.map((w) => ({
+      ...w,
+      lastReviewed: shiftIso(w.lastReviewed, days),
+      ...(w.nextReview && { nextReview: shiftKey(w.nextReview, days)! }),
+    })),
     quizHistory: state.quizHistory.map((q) => ({ ...q, date: shiftIso(q.date, days) })),
     notificationHistory: state.notificationHistory.map((n) => {
       const at = shiftIso(n.at, days);

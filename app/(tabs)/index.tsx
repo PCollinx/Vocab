@@ -11,11 +11,12 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useShallow } from "zustand/react/shallow";
-import { Container, Ledge, LedgeButton, RoundButton, Text } from "../../src/components";
+import { Container, LedgeButton, RoundButton, Text } from "../../src/components";
+import { ReviewButton } from "../../src/components/ReviewButton";
 import { NotificationHistorySheet } from "../../src/components/home/NotificationHistorySheet";
 import { WordStage } from "../../src/components/home/WordStage";
 import { WordTab } from "../../src/components/home/WordTab";
-import { radius, tones, type } from "../../src/constants/design";
+import { radius, type } from "../../src/constants/design";
 import { useTheme } from "../../src/context/ThemeContext";
 import { localDateKey } from "../../src/utils/date";
 import { goalHeadline } from "../../src/utils/progressStats";
@@ -76,7 +77,6 @@ export default function HomeScreen() {
     (w) => w.lastReviewed && localDateKey(new Date(w.lastReviewed)) === todayKey,
   ).length;
   const goal = Math.max(1, dailyGoal);
-  const canReview = learnedWords.length >= 4;
 
   const learnedSet = useMemo(
     () => new Set(learnedWords.map((l) => l.wordId.toLowerCase())),
@@ -288,24 +288,7 @@ export default function HomeScreen() {
         </View>
 
         {/* Review: always in the same place */}
-        <Pressable
-          onPress={() => router.push("/quiz")}
-          accessibilityRole="button"
-          accessibilityLabel={canReview ? `Review ${learnedWords.length} learned words` : "Try a quick quiz"}
-        >
-          {({ pressed }) => (
-            <Ledge tone="reward" pressed={pressed} faceStyle={styles.reviewFace}>
-              <Ionicons name="play" size={18} color={tones.reward.text} />
-              <Text variant="plain" style={[styles.reviewTitle, { color: tones.reward.text }]} numberOfLines={1}>
-                {canReview ? `Review ${learnedWords.length} learned words` : "Try a quick quiz"}
-              </Text>
-              <Text variant="plain" style={[styles.reviewMeta, { color: tones.reward.text }]}>
-                5 questions
-              </Text>
-              <Ionicons name="chevron-forward" size={18} color={tones.reward.text} />
-            </Ledge>
-          )}
-        </Pressable>
+        <ReviewButton />
       </View>
 
 
@@ -361,7 +344,4 @@ const styles = StyleSheet.create({
   centerText: { textAlign: "center" },
   retry: { marginTop: 8, minWidth: 160 },
 
-  reviewFace: { height: 48, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 16 },
-  reviewTitle: { flex: 1, fontSize: 16, fontWeight: "800" },
-  reviewMeta: { fontSize: 14, fontWeight: "700" },
 });

@@ -1,16 +1,18 @@
 import { Word, WordProgress } from '../types';
 import { localDateKey } from './date';
+import { dueWords } from './spacedRepetition';
 
 const leastPractised = (a: WordProgress, b: WordProgress) =>
   a.timesReviewed - b.timesReviewed || a.lastReviewed.localeCompare(b.lastReviewed);
 
 /**
- * Learned words to quiz on, least practised first (oldest breaks ties).
- * With `dayKey`, that day's words come first and the rest top them up.
+ * Learned words to quiz on. Words due for review come first, most overdue
+ * first; least practised words (oldest breaks ties) top them up.
+ * With `dayKey`, that day's learned words come first instead.
  */
 export function pickReviewWords(learned: WordProgress[], count: number, dayKey?: string): string[] {
   const sorted = [...learned].sort(leastPractised);
-  const first = dayKey ? sorted.filter(w => localDateKey(new Date(w.lastReviewed)) === dayKey) : [];
+  const first = dayKey ? sorted.filter(w => localDateKey(new Date(w.lastReviewed)) === dayKey) : dueWords(learned);
   const ids = new Set([...first, ...sorted].map(w => w.wordId));
   return [...ids].slice(0, count);
 }

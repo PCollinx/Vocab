@@ -37,6 +37,7 @@ import { db } from './firebase';
 import { useAppStore } from '../store/appStore';
 import type { Word, WordProgress } from '../types';
 import type { PendingSync } from '../store/types';
+import { newerProgress } from '../utils/spacedRepetition';
 
 const QUIZ_HISTORY_LIMIT = 50;
 const STATS_DEBOUNCE_MS = 1500;
@@ -112,10 +113,6 @@ function confirmBookmark(uid: string, id: string, op: 'add' | 'remove') {
 function unionQuizHistory(a: State['quizHistory'], b: State['quizHistory']) {
   const byDate = new Map([...a, ...b].map(q => [q.date, q]));
   return [...byDate.values()].sort((x, y) => x.date.localeCompare(y.date)).slice(-QUIZ_HISTORY_LIMIT);
-}
-
-function newerProgress(a: WordProgress, b: WordProgress): WordProgress {
-  return (a.lastReviewed ?? '') >= (b.lastReviewed ?? '') ? a : b;
 }
 
 // ─── Live push of local changes ─────────────────────────────────────────────

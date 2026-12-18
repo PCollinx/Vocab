@@ -12,6 +12,7 @@ import { getWord } from "../../src/services/dictionaryApi";
 import { amber } from "../../src/constants";
 import { Word, WordMeaning } from "../../src/types";
 import { cleanRelated } from "../../src/utils/wordFilter";
+import { StrengthBars, strengthLine } from "../../src/components/Memory";
 
 const MAX_DEFINITIONS = 3;
 const MAX_RELATED = 8;
@@ -82,7 +83,8 @@ export default function WordScreen() {
   }, [key, known, attempt]);
 
   const saved = bookmarkedWords.find((w) => w.word.toLowerCase() === key);
-  const isLearned = learnedWords.some((w) => w.wordId === key);
+  const progress = learnedWords.find((w) => w.wordId === key);
+  const isLearned = !!progress;
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace("/(tabs)"));
   const openWord = (next: string) => router.push(`/word/${encodeURIComponent(next.toLowerCase())}`);
@@ -155,6 +157,24 @@ export default function WordScreen() {
             <Text style={styles.tag}>{word.category}</Text>
           </View>
         </HeroCard>
+
+        {progress && (() => {
+          const line = strengthLine(progress);
+          return (
+            <View
+              style={[styles.card, styles.strength, { backgroundColor: colors.surface }]}
+              accessible
+              accessibilityLabel={`${line.title}, ${line.detail}`}
+              testID="word-strength"
+            >
+              <StrengthBars word={progress} size="large" />
+              <View style={styles.strengthText}>
+                <Text style={[styles.strengthTitle, { color: colors.textHeading }]}>{line.title}</Text>
+                <Text style={[styles.strengthDetail, { color: colors.textBody }]}>{line.detail}</Text>
+              </View>
+            </View>
+          );
+        })()}
 
         <View style={[styles.card, { backgroundColor: colors.surface }]}>
           {meanings.map((meaning, i) => (
@@ -311,6 +331,10 @@ const styles = StyleSheet.create({
   difficultyTag: { backgroundColor: amber[100], color: amber[800] },
 
   card: { borderRadius: 20, paddingHorizontal: 18, paddingVertical: 16, gap: 14 },
+  strength: { flexDirection: "row", alignItems: "center" },
+  strengthText: { flex: 1, gap: 2 },
+  strengthTitle: { fontSize: 18, lineHeight: 24, fontWeight: "900" },
+  strengthDetail: { fontSize: 15, lineHeight: 20, fontWeight: "600" },
   meaning: { gap: 12 },
   divider: { height: 1, marginBottom: 2 },
   sectionLabel: { fontSize: 12, fontWeight: "800", letterSpacing: 1 },

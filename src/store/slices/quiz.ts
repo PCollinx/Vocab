@@ -5,6 +5,7 @@ import { getRandomWords } from "../../data/wordList";
 import { generateQuizQuestions } from "../../utils/quizGenerator";
 import { pickReviewWords, pickSavedWords } from "../../utils/reviewPicker";
 import { localDateKey } from "../../utils/date";
+import { afterAnswer } from "../../utils/spacedRepetition";
 import { wordsToLearn } from "../../utils/reminderHistory";
 
 export const createQuizSlice: StoreSlice<QuizActions> = (set, get) => ({
@@ -88,15 +89,12 @@ export const createQuizSlice: StoreSlice<QuizActions> = (set, get) => ({
         },
       });
 
-      // Count the practice on learned words (lastReviewed stays the day it was learned).
+      // Count the practice on learned words and move their review schedule
+      // (lastReviewed stays the day the word was learned).
       if (currentQuiz.fromLearned) {
         const id = currentQuestion.word.word.toLowerCase();
         set({
-          learnedWords: get().learnedWords.map(w =>
-            w.wordId === id
-              ? { ...w, timesReviewed: w.timesReviewed + 1, timesCorrect: w.timesCorrect + (isCorrect ? 1 : 0) }
-              : w,
-          ),
+          learnedWords: get().learnedWords.map(w => (w.wordId === id ? afterAnswer(w, isCorrect) : w)),
         });
       }
     },

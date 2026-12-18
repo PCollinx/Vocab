@@ -15,6 +15,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../src/services/firebase';
 import { startSync, stopSync } from '../src/services/userSync';
 import { startReminderSync } from '../src/store/reminderSync';
+import { startReviewPlanning } from '../src/store/reviewPlan';
 import { registerBackgroundRefresh } from '../src/services/backgroundRefresh';
 import { reminderId } from '../src/utils/reminderHistory';
 import type { Notification } from 'expo-notifications';
@@ -132,6 +133,7 @@ export default function RootLayout() {
       });
       // Then keep the week of reminders matched to the day's words.
       const onHydrated = () => {
+        startReviewPlanning();
         syncReminderSetting().finally(() => {
           startReminderSync();
           registerBackgroundRefresh();

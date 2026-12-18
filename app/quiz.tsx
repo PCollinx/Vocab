@@ -16,7 +16,8 @@ import { useTheme } from '../src/context/ThemeContext';
 import { useAppStore } from '../src/store/appStore';
 import { announce } from '../src/utils/announce';
 import { localDateKey } from '../src/utils/date';
-import { QuizQuestion, QuizScope } from '../src/types';
+import { QuizQuestion, QuizScope, WordProgress } from '../src/types';
+import { daysUntilReview, nextReviewDay, reviewLabel } from '../src/utils/spacedRepetition';
 
 /** Space kept free under the options for the result sheet. */
 const SHEET_SPACE = 200;
@@ -108,6 +109,7 @@ export default function QuizScreen() {
     const missed = currentQuiz.questions.filter((q) => q.isCorrect === false).map((q) => q.word);
     return (
       <Results
+        reviews={currentQuiz.fromLearned ? learnedWords : null}
         score={currentQuiz.score}
         total={currentQuiz.totalQuestions}
         questions={currentQuiz.questions}
@@ -301,8 +303,10 @@ function Option({ text, state, onPress, testID }: { text: string; state: OptionS
 }
 
 function Results({
-  score, total, questions, onOpen, onPractiseMissed, onDone,
+  reviews, score, total, questions, onOpen, onPractiseMissed, onDone,
 }: {
+  /** The learned words, when this round moved their review schedule. */
+  reviews: WordProgress[] | null;
   score: number;
   total: number;
   questions: QuizQuestion[];
@@ -316,6 +320,9 @@ function Results({
   const title = pct === 1 ? 'Perfect round!' : pct >= 0.8 ? 'Strong round!' : pct >= 0.6 ? 'Good practice' : 'Keep at it';
   const best = bestRun(questions);
   const missedCount = questions.filter((q) => q.isCorrect === false).length;
+  const today = localDateKey();
+  const progressOf = (q: QuizQuestion) => reviews?.find((w) => w.wordId === q.word.word.toLowerCase());
+  const next = reviews ? nextReviewDay(reviews, today) : null;
 
   return (
     <Container padded={false}>
@@ -329,6 +336,11 @@ function Results({
               {score}/{total}
             </Text>
             <Text variant="plain" style={[type.cardTitle, styles.white]} accessibilityRole="header">{title}</Text>
+            {next && (
+              <Text variant="plain" style={styles.nextReview}>
+                Next review: {next.inDays === 1 ? 'tomorrow' : `in ${next.inDays} days`}, {next.count} {next.count === 1 ? 'word' : 'words'}
+              </Text>
+            )}
             {best >= 2 && (
               <Chip
                 tone="difficulty"
@@ -338,23 +350,29 @@ function Results({
             )}
           </HeroCard>
 
-          <SectionLabel>This round</SectionLabel>
+          <SectionLabel>{reviews ? 'When each word comes back' : 'This round'}</SectionLabel>
           <View style={[styles.list, { backgroundColor: colors.surface }]}>
             {questions.map((q, i) => {
               const ok = q.isCorrect === true;
+              const p = progressOf(q);
+              const when = p?.nextReview ? reviewLabel(p, today) : null;
               return (
                 <Pressable
                   key={q.id}
                   onPress={() => onOpen(q.word.word)}
                   accessibilityRole="button"
-                  accessibilityLabel={`${q.word.word}, ${ok ? 'right' : 'missed'}. Open word`}
+                  accessibilityLabel={`${q.word.word}, ${ok ? 'right' : 'missed'}${when ? `, back ${when.toLowerCase()}` : ''}. Open word`}
                   style={({ pressed }) => [styles.listRow, i > 0 && { borderTopWidth: 1.5, borderTopColor: colors.border }, pressed && styles.pressed]}
                 >
                   <View style={[styles.listMark, { backgroundColor: ok ? tones.success.face : tones.wrong.face }]}>
                     <Ionicons name={ok ? 'checkmark' : 'close'} size={14} color="#FFFFFF" />
                   </View>
                   <Text variant="plain" style={[styles.listWord, { color: colors.textHeading }]} numberOfLines={1}>{q.word.word}</Text>
-                  {!ok && <Text variant="plain" style={[styles.listMeta, { color: colors.wrongLightText }]}>Missed</Text>}
+                  {when ? (
+                    <Chip tone={ok ? 'correct' : 'wrong'} label={when} />
+                  ) : (
+                    !ok && <Text variant="plain" style={[styles.listMeta, { color: colors.wrongLightText }]}>Missed</Text>
+                  )}
                   <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
                 </Pressable>
               );
@@ -398,22 +416,25 @@ function bestRun(questions: QuizQuestion[]) {
   return best;
 }
 
-/** The day a quiz word was learned, if it's one of the person's words. */
-function learnedOn(learned: { wordId: string; lastReviewed: string }[], q: QuizQuestion) {
-  const entry = learned.find(w => w.wordId === q.word.word.toLowerCase());
-  return entry ? new Date(entry.lastReviewed) : null;
+/** The person's progress on a quiz word, if it's one of their learned words. */
+function learnedOn(learned: WordProgress[], q: QuizQuestion) {
+  return learned.find(w => w.wordId === q.word.word.toLowerCase()) ?? null;
 }
 
-function feedbackLine(q: QuizQuestion, learnedDate: Date | null) {
+function feedbackLine(q: QuizQuestion, progress: WordProgress | null) {
+  const again = progress?.nextReview ? ` It comes back ${reviewLabel(progress).toLowerCase()}.` : ' You’ll see it again soon.';
   if (!q.isCorrect) {
     return q.type === 'match-synonym'
-      ? `“${q.word.word}” means much the same as “${q.correctAnswer}”. You’ll see it again soon.`
-      : `“${q.word.word}” means: ${q.word.definition} You’ll see it again soon.`;
+      ? `“${q.word.word}” means much the same as “${q.correctAnswer}”.${again}`
+      : `“${q.word.word}” means: ${q.word.definition}${again}`;
   }
-  if (!learnedDate) return 'Another word for your collection.';
-  if (localDateKey(learnedDate) === localDateKey()) return 'You learned this today. It’s sticking.';
-  const day = learnedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  return `You learned this on ${day}. It’s sticking.`;
+  if (!progress) return 'Another word for your collection.';
+  const learnedDate = new Date(progress.lastReviewed);
+  const when = localDateKey(learnedDate) === localDateKey()
+    ? 'You learned this today.'
+    : `You learned this on ${learnedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}.`;
+  const d = progress.nextReview ? daysUntilReview(progress) : 0;
+  return d > 1 ? `${when} It’s sticking: next review in ${d} days.` : `${when} It’s sticking.`;
 }
 
 const styles = StyleSheet.create({
@@ -460,6 +481,7 @@ const styles = StyleSheet.create({
 
   resultHero: { padding: 22, alignItems: 'center', gap: 6 },
   score: { fontSize: 56, lineHeight: 66, fontWeight: '900' },
+  nextReview: { color: heroText.muted, fontSize: 15, fontWeight: '700', textAlign: 'center' },
   list: { borderRadius: radius.card, paddingHorizontal: 16, paddingVertical: 2, marginTop: -6 },
   listRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12 },
   listMark: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },

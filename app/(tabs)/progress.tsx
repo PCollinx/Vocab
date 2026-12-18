@@ -2,6 +2,8 @@
  * Progress (design pass 2026-12-13, option A): today's goal and this week in
  * the hero, three tiles that each say something new, the month against the
  * goal, and the words you've learned, newest first, each opening its page.
+ * Memory (spaced repetition, 2026-12-18, option C): words by strength, the
+ * review button, and the words that come back soonest.
  */
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
@@ -12,7 +14,10 @@ import { amber, blue, green } from "../../src/constants";
 import { heroText, ledge, radius, type } from "../../src/constants/design";
 import { useTheme } from "../../src/context/ThemeContext";
 import { useAppStore } from "../../src/store/appStore";
+import { MemoryCard, StrengthBars } from "../../src/components/Memory";
+import { ReviewButton } from "../../src/components/ReviewButton";
 import { localDateKey } from "../../src/utils/date";
+import { fadingSoonest, reviewLabel, strengthOf } from "../../src/utils/spacedRepetition";
 import {
   countsByDay,
   currentWeekKeys,
@@ -26,6 +31,7 @@ import {
 
 const WEEK_LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 const RECENT = 5;
+const FADING = 4;
 const CELL = 36;
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -78,6 +84,8 @@ export default function ProgressScreen() {
     () => recentlyLearned(learnedWords, showAll ? learnedWords.length : RECENT),
     [learnedWords, showAll],
   );
+
+  const fading = useMemo(() => fadingSoonest(learnedWords, FADING), [learnedWords]);
 
   // Calendar colours: goal days are raised green tiles; quiet days stay plain.
   const someBg = isDark ? colors.primaryLight : blue[50];
@@ -155,6 +163,46 @@ export default function ProgressScreen() {
             label="Goal days"
           />
         </View>
+
+        {/* Memory: how strong the learned words are, and which fade first */}
+        {learnedWords.length > 0 && (
+          <View style={styles.recent}>
+            <SectionLabel>Memory</SectionLabel>
+            <MemoryCard learned={learnedWords} />
+            <ReviewButton testID="progress-review-button" />
+            {fading.length > 0 && (
+              <>
+                <SectionLabel>Fading soonest</SectionLabel>
+                <View style={[styles.card, styles.listCard, { backgroundColor: colors.surface }]}>
+                  {fading.map((w, i) => {
+                    const when = reviewLabel(w, todayKey);
+                    const whenText = when === "Today" ? "due today" : when.toLowerCase();
+                    return (
+                      <Pressable
+                        key={w.wordId}
+                        onPress={() => router.push(`/word/${encodeURIComponent(w.wordId)}`)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${w.wordId}, ${strengthOf(w).toLowerCase()}, ${whenText}. Open word`}
+                        style={({ pressed }) => [
+                          styles.recentRow,
+                          i > 0 && { borderTopWidth: 1.5, borderTopColor: colors.border },
+                          pressed && styles.pressed,
+                        ]}
+                      >
+                        <StrengthBars word={w} />
+                        <Text variant="plain" style={[styles.recentWord, { color: colors.textHeading }]} numberOfLines={1}>
+                          {w.wordId}
+                        </Text>
+                        <Text variant="plain" style={[styles.recentDay, { color: colors.textBody }]}>{whenText}</Text>
+                        <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </>
+            )}
+          </View>
+        )}
 
         {/* This month against the daily goal */}
         <View style={[styles.card, { backgroundColor: colors.surface }]}>

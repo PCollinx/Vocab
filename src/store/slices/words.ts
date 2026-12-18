@@ -4,6 +4,7 @@ import { getWords } from "../../services/dictionaryApi";
 import { getRandomWords } from "../../data/wordList";
 import { localDateKey } from "../../utils/date";
 import { planDailyEntries } from "../../utils/wordPlan";
+import { firstSchedule } from "../../utils/spacedRepetition";
 
 // Guards appendDailyWords against overlapping calls — it's triggered from two
 // separate effects (all-learned, near-end-of-carousel) that can fire close
@@ -80,14 +81,13 @@ export const createWordSlice: StoreSlice<WordActions> = (set, get) => ({
           ...updated[existingIndex],
           timesReviewed: updated[existingIndex].timesReviewed + 1,
           lastReviewed: new Date().toISOString(),
-          masteryLevel: Math.min(updated[existingIndex].masteryLevel + 1, 5),
         };
         set({ learnedWords: updated });
       } else {
         const newProgress: WordProgress = {
           wordId,
           learned: true,
-          masteryLevel: 1,
+          ...firstSchedule(),
           lastReviewed: new Date().toISOString(),
           timesReviewed: 1,
           timesCorrect: 1,

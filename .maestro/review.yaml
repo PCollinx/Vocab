@@ -1,0 +1,68 @@
+appId: ${APP_ID || "com.wordwise.app"}
+name: Learned words come back for review the next day and get a new date
+tags: [smoke]
+# Uses the dev-only link wordwise:///dev/time-travel?days=N (dev builds only).
+---
+- runFlow: subflows/launch.yaml
+- runFlow: subflows/onboarding.yaml
+- extendedWaitUntil:
+    visible:
+      id: "learn-button"
+    timeout: 30000
+# Onboarding learned one word; three more make enough for a review.
+- runFlow:
+    file: subflows/learn-from-word-page.yaml
+    env: { WORD: happy }
+- runFlow:
+    file: subflows/learn-from-word-page.yaml
+    env: { WORD: brave }
+- runFlow:
+    file: subflows/learn-from-word-page.yaml
+    env: { WORD: calm }
+# Words learned today come back tomorrow, so nothing is due yet.
+- assertVisible:
+    id: "review-button"
+    text: "All caught up, next review tomorrow.*"
+
+# Next day: all four are due.
+- openLink: wordwise:///dev/time-travel?days=1
+- extendedWaitUntil:
+    visible:
+      id: "review-button"
+      text: "Review 4 words due.*"
+    timeout: 30000
+- tapOn:
+    id: "review-button"
+- extendedWaitUntil:
+    visible: ".*[Ff]rom your words.*"
+    timeout: 30000
+- repeat:
+    while:
+      notVisible:
+        id: "quiz-score"
+    commands:
+      - tapOn:
+          id: "quiz-option-0"
+      - tapOn:
+          id: "quiz-continue"
+- assertVisible: "When each word comes back"
+- tapOn:
+    id: "quiz-done"
+# Every word got a new date: right ones in 3 days, missed ones tomorrow.
+- extendedWaitUntil:
+    visible:
+      id: "review-button"
+      text: "All caught up, next review.*"
+    timeout: 10000
+
+# Progress shows memory strength; a word page shows its own.
+- tapOn:
+    id: "tab-progress"
+- assertVisible:
+    id: "memory-card"
+- assertVisible: "Fading soonest"
+- openLink: wordwise:///word/happy
+- extendedWaitUntil:
+    visible:
+      id: "word-strength"
+    timeout: 20000
