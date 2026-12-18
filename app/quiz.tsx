@@ -4,7 +4,7 @@
  * sheet over the footer so nothing above it moves. The results screen lists
  * the round's words and offers to practise the ones you missed.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Easing, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -33,26 +33,29 @@ export default function QuizScreen() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
-  const sheet = useRef(new Animated.Value(0)).current; // 0 hidden, 1 shown
+  const [sheet] = useState(() => new Animated.Value(0)); // 0 hidden, 1 shown
 
-  const initQuiz = async () => {
-    setIsLoading(true);
-    setHasError(false);
-    try {
-      if (!currentQuiz) {
-        const quiz = await startQuiz(scope);
-        if (!quiz) throw new Error('Quiz failed to start');
-      }
-    } catch {
-      setHasError(true);
-    } finally {
-      setIsLoading(false);
+  // Start a quiz unless one is already running. State changes only after the
+  // promise settles, so the effect never sets state synchronously.
+  const loadQuiz = useCallback(() => {
+    if (useAppStore.getState().currentQuiz) {
+      return Promise.resolve().then(() => setIsLoading(false));
     }
-  };
+    return startQuiz(scope)
+      .then((quiz) => setHasError(!quiz))
+      .catch(() => setHasError(true))
+      .finally(() => setIsLoading(false));
+  }, [startQuiz, scope]);
 
   useEffect(() => {
-    initQuiz();
-  }, []);
+    loadQuiz();
+  }, [loadQuiz]);
+
+  const retry = () => {
+    setIsLoading(true);
+    setHasError(false);
+    loadQuiz();
+  };
 
   const question = currentQuiz && !currentQuiz.isComplete ? currentQuiz.questions[currentQuiz.currentIndex] : null;
   const answered = question?.userAnswer !== undefined;
@@ -110,7 +113,7 @@ export default function QuizScreen() {
           <Ionicons name="cloud-offline-outline" size={48} color={colors.textMuted} />
           <Text variant="plain" style={[type.cardTitle, styles.centerText, { color: colors.textHeading }]}>Couldn’t load the quiz</Text>
           <Text variant="plain" style={[type.body, styles.centerText, { color: colors.textBody }]}>Check your connection and try again.</Text>
-          <LedgeButton title="Try again" onPress={initQuiz} style={styles.retry} />
+          <LedgeButton title="Try again" onPress={retry} style={styles.retry} />
           <LedgeButton title="Close" tone="neutral" onPress={handleFinish} style={styles.retry} />
         </View>
       </Container>
@@ -289,13 +292,12 @@ function Option({ text, state, chosen, onPress, testID }: { text: string; state:
   // Your answer reacts: a pop and sparkles when right, a shake when wrong.
   const { style: popStyle, pop } = usePop(1.05);
   const { style: shakeStyle, shake } = useShake(7);
-  const [sparkle, setSparkle] = useState(0);
+  // Sparkles fire when this becomes the chosen right answer.
+  const sparkle = chosen && state === 'right' ? 1 : 0;
   useEffect(() => {
     if (!chosen) return;
-    if (state === 'right') {
-      pop();
-      setSparkle((n) => n + 1);
-    } else if (state === 'wrong') shake();
+    if (state === 'right') pop();
+    else if (state === 'wrong') shake();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, chosen]);
   const look = {

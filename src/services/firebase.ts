@@ -15,6 +15,7 @@ const firebaseConfig = {
 
 // getReactNativePersistence is exported by the RN build of firebase/auth
 // (resolved via metro.config.js custom resolver) but not in TS types, so use require.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const { getReactNativePersistence } = require("firebase/auth");
 
 const isNew = getApps().length === 0;

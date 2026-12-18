@@ -3,7 +3,7 @@ import { localDateKey, shiftDateKey } from '../utils/date';
 
 jest.mock('../services/firebase', () => ({ auth: { currentUser: null }, db: {} }));
 jest.mock('firebase/auth', () => ({}));
-jest.mock('@react-native-google-signin/google-signin', () => ({ GoogleSignin: {} }));
+jest.mock('@react-native-google-signin/google-signin', () => ({ GoogleSignin: { configure: jest.fn() } }));
 jest.mock('../services/appleAuth', () => ({}));
 jest.mock('../services/dictionaryApi', () => ({ getWord: jest.fn(), getWords: jest.fn() }));
 jest.mock('../services/notificationService', () => ({

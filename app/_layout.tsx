@@ -3,7 +3,7 @@
  * Wraps the entire app with providers
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useEffectEvent, useRef } from 'react';
 import { Stack, useRouter, useRootNavigationState } from 'expo-router';
 import '../src/components/iconDefaults';
 import { initSentry } from '../src/services/sentry';
@@ -24,6 +24,7 @@ import { useAppStore } from '../src/store/appStore';
 import { ThemeProvider, useTheme } from '../src/context/ThemeContext';
 import { ErrorBoundary, GoalCelebration, ScreenErrorBoundary } from '../src/components';
 import {
+  getLastNotificationResponse,
   getNotificationPermissionStatus,
   setupNotificationHandlers,
 } from '../src/services/notificationService';
@@ -37,7 +38,6 @@ function AppStatusBar() {
 
 export default function RootLayout() {
   const router = useRouter();
-  const { loadUserData } = useAppStore();
   const cleanupNotifications = useRef<(() => void) | null>(null);
   // Nunito is the app's only typeface; hold the first frame until it loads
   // (on error, carry on with the system font rather than a blank screen).
@@ -81,7 +81,8 @@ export default function RootLayout() {
   };
 
   // A tapped reminder: log it and open Home on its word, once per tap.
-  const handleReminderTap = (notification: Notification) => {
+  // An effect event: the mount-only effect below always calls the latest one.
+  const handleReminderTap = useEffectEvent((notification: Notification) => {
     const run = () => {
       const data = notification.request.content.data as Record<string, string> | undefined;
       if (!data?.word) return;
@@ -100,7 +101,7 @@ export default function RootLayout() {
     };
     if (useAppStore.persist.hasHydrated()) run();
     else useAppStore.persist.onFinishHydration(run);
-  };
+  });
 
   useEffect(() => {
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
@@ -118,7 +119,7 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    loadUserData();
+    useAppStore.getState().loadUserData();
 
     try {
       // Reminders are offered once, in onboarding (or from Profile). Here we only
@@ -166,8 +167,7 @@ export default function RootLayout() {
       // it was already acted on (the last response stays around).
       (async () => {
         try {
-          const Notifications = require('expo-notifications');
-          const lastResponse = await Notifications.getLastNotificationResponseAsync();
+          const lastResponse = await getLastNotificationResponse();
           if (lastResponse) handleReminderTap(lastResponse.notification);
         } catch (error) {
           if (__DEV__) console.error('Error handling cold-start notification:', error);

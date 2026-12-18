@@ -9,13 +9,18 @@ module.exports = defineConfig([
     ignores: ['dist/*', 'ios/*', 'android/*', 'coverage/*'],
   },
   {
-    // React Compiler rules. The app doesn't use the compiler, and
-    // `useRef(new Animated.Value(0)).current` is React Native's documented
-    // Animated pattern, so these stay visible as warnings rather than errors.
+    // React Compiler rules, kept as warnings. Hold Animated values in
+    // `useState(() => new Animated.Value(0))` rather than reading a ref during
+    // render, and set state from callbacks rather than directly in an effect.
     rules: {
       'react-hooks/refs': 'warn',
       'react-hooks/set-state-in-effect': 'warn',
     },
+  },
+  {
+    // Jest's mock factories have to require() inside the factory.
+    files: ['jest.setup.ts', '**/__tests__/**'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
     files: ['scripts/**', '*.config.js', 'tests/**/*.js'],

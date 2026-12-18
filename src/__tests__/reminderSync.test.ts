@@ -5,7 +5,7 @@ import type { ReminderSlot } from '../utils/wordPlan';
 
 jest.mock('../services/firebase', () => ({ auth: { currentUser: null }, db: {} }));
 jest.mock('firebase/auth', () => ({}));
-jest.mock('@react-native-google-signin/google-signin', () => ({ GoogleSignin: {} }));
+jest.mock('@react-native-google-signin/google-signin', () => ({ GoogleSignin: { configure: jest.fn() } }));
 jest.mock('../services/appleAuth', () => ({}));
 jest.mock('expo-file-system/legacy', () => ({ deleteAsync: jest.fn(() => Promise.resolve()) }));
 jest.mock('../services/notificationService', () => ({

@@ -4,7 +4,7 @@
  * a ledge with its name, and inactive tabs show only their icon. Icons are
  * drawn for the app (TabIcons.tsx): outlined at rest, filled when active.
  */
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Animated, Easing, Platform, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../context/ThemeContext";
@@ -27,7 +27,7 @@ const TAB_LABEL_MAX_SCALE = 1.2;
 
 function TabPill({ label, focused, icon, barColor }: { label: string; focused: boolean; icon: TabIconName; barColor: string }) {
   const { colors } = useTheme();
-  const grow = useRef(new Animated.Value(focused ? 1 : 0)).current;
+  const [grow] = useState(() => new Animated.Value(focused ? 1 : 0));
   // The label's natural width, measured once from an invisible copy.
   const [labelW, setLabelW] = useState(0);
 

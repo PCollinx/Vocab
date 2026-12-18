@@ -4,20 +4,11 @@
  * false when they cancelled or it failed (the error is in `error`).
  */
 import { useEffect, useState } from "react";
-import { GoogleSignin } from "@react-native-google-signin/google-signin";
 import { GoogleAuthProvider, signInWithCredential, updateProfile } from "firebase/auth";
 import { auth } from "./firebase";
+import { GOOGLE_UNAVAILABLE, GoogleSignin } from "./googleSignin";
 import { getAppleCredential, isAppleCancel, isAppleSignInAvailable } from "./appleAuth";
 import { useAppStore } from "../store/appStore";
-
-const IOS_CLIENT_ID = "549372255118-io53ijmjimaon0d5831nbf5fe7loh6ss.apps.googleusercontent.com";
-const WEB_CLIENT_ID = "549372255118-d1um0k07t0gn4442n4iakg6afe7vs02e.apps.googleusercontent.com";
-
-GoogleSignin.configure({
-  webClientId: WEB_CLIENT_ID,
-  iosClientId: IOS_CLIENT_ID,
-  offlineAccess: false,
-});
 
 export function useSocialSignIn() {
   const [appleAvailable, setAppleAvailable] = useState(false);
@@ -59,6 +50,10 @@ export function useSocialSignIn() {
 
   const signInWithGoogle = async (): Promise<boolean> => {
     if (googleLoading) return false;
+    if (!GoogleSignin) {
+      setError(GOOGLE_UNAVAILABLE);
+      return false;
+    }
     setGoogleLoading(true);
     setError("");
     try {

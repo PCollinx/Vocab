@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { feedback } from "../utils/feedback";
 import { Burst } from "./Motion";
 import { AccessibilityInfo, Animated, Dimensions, Modal, Pressable, StyleSheet, View } from "react-native";
@@ -37,8 +37,8 @@ export function GoalCelebration() {
   const todayCount = counts.get(todayKey) ?? 0;
   const visible = hasCompletedOnboarding && todayCount >= goal && goalCelebratedDate !== todayKey;
 
-  const fall = useRef(new Animated.Value(0)).current;
-  const pop = useRef(new Animated.Value(0)).current;
+  const [fall] = useState(() => new Animated.Value(0));
+  const [pop] = useState(() => new Animated.Value(0));
   const [reduceMotion, setReduceMotion] = useState(false);
   const [sparkle, setSparkle] = useState(0);
 

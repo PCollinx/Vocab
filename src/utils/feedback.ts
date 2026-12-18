@@ -13,9 +13,24 @@
  * stay quiet when the phone is on silent, and can be turned off in Profile.
  * Haptics follow the phone's own setting. Every call is fire-and-forget.
  */
-import * as Haptics from 'expo-haptics';
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import type * as HapticsModule from 'expo-haptics';
+import type * as AudioModule from 'expo-audio';
 import { useAppStore } from '../store/appStore';
+
+// Both are native modules added after the first store builds. A build made
+// before them (an old dev client, or a store build that an update reaches)
+// would crash on import, so load them only if the build has them.
+function optional<T>(load: () => T): T | null {
+  try {
+    return load();
+  } catch {
+    return null;
+  }
+}
+/* eslint-disable @typescript-eslint/no-require-imports */
+const Haptics = optional<typeof HapticsModule>(() => require('expo-haptics'));
+const Audio = optional<typeof AudioModule>(() => require('expo-audio'));
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 const SOURCES = {
   learn: require('../../assets/sounds/learn.wav'),
@@ -29,21 +44,23 @@ const SOURCES = {
 type Sound = keyof typeof SOURCES;
 
 const quiet = () => {};
-const players: Partial<Record<Sound, AudioPlayer>> = {};
+const players: Partial<Record<Sound, AudioModule.AudioPlayer>> = {};
 let audioReady = false;
 
 function player(name: Sound) {
+  if (!Audio) return null;
   if (!audioReady) {
     audioReady = true;
-    setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(quiet);
+    Audio.setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(quiet);
   }
-  return (players[name] ??= createAudioPlayer(SOURCES[name]));
+  return (players[name] ??= Audio.createAudioPlayer(SOURCES[name]));
 }
 
 function play(name: Sound) {
   if (!useAppStore.getState().soundEnabled) return;
   try {
     const p = player(name);
+    if (!p) return;
     p.seekTo(0).catch(quiet);
     p.play();
   } catch {
@@ -60,17 +77,25 @@ export function preloadSounds() {
   }
 }
 
-const success = () => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(quiet);
+const buzz = (fire: (h: typeof HapticsModule) => Promise<void>) => {
+  if (!Haptics) return;
+  try {
+    fire(Haptics).catch(quiet);
+  } catch {
+    // No haptic engine.
+  }
+};
+const success = () => buzz((h) => h.notificationAsync(h.NotificationFeedbackType.Success));
 
 export const feedback = {
   learn: () => { success(); play('learn'); },
   correct: () => { success(); play('correct'); },
-  wrong: () => { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(quiet); play('wrong'); },
+  wrong: () => { buzz((h) => h.notificationAsync(h.NotificationFeedbackType.Error)); play('wrong'); },
   save: (saving: boolean) => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(quiet);
+    buzz((h) => h.impactAsync(h.ImpactFeedbackStyle.Light));
     if (saving) play('save');
   },
-  select: () => { Haptics.selectionAsync().catch(quiet); play('select'); },
+  select: () => { buzz((h) => h.selectionAsync()); play('select'); },
   results: () => { success(); play('results'); },
   goal: () => { success(); play('goal'); },
 };

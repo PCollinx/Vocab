@@ -12,7 +12,10 @@ export default function Index() {
   // before the navigator has finished mounting this screen. Waiting for our
   // own mount effect guarantees the Redirect never fires ahead of it.
   const [hasMounted, setHasMounted] = useState(false);
-  useEffect(() => setHasMounted(true), []);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setHasMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   if (!hasMounted || isLoading) {
     return (

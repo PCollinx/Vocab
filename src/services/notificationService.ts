@@ -20,6 +20,8 @@ let SchedulableTriggerInputTypes: typeof NotificationsType.SchedulableTriggerInp
 let notificationsAvailable = false;
 
 try {
+  // Optional native module: Expo Go on Android doesn't include it.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const mod = require('expo-notifications') as typeof NotificationsType;
   Notifications = mod;
   SchedulableTriggerInputTypes = mod.SchedulableTriggerInputTypes;
@@ -49,6 +51,12 @@ try {
 }
 
 // ─── Public API ──────────────────────────────────────────────────────────────
+
+/** The reminder tap that opened the app, if any (null when notifications are unavailable). */
+export async function getLastNotificationResponse(): Promise<NotificationsType.NotificationResponse | null> {
+  if (!Notifications) return null;
+  return Notifications.getLastNotificationResponseAsync();
+}
 
 export async function getNotificationPermissionStatus(): Promise<string | null> {
   if (!notificationsAvailable || !Notifications) return null;

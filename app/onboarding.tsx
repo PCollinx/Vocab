@@ -4,7 +4,7 @@
  * who aren't signed in yet) offer to save progress. Steps slide in; the
  * layout of each step is fixed, so nothing jumps between them.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -58,7 +58,7 @@ export default function OnboardingScreen() {
   const word = useMemo(() => getFallbackWord(FIRST_WORD)!, []);
 
   // Each step slides in from the side it comes from.
-  const enter = useRef(new Animated.Value(1)).current;
+  const [enter] = useState(() => new Animated.Value(1));
   const [direction, setDirection] = useState(1);
   useEffect(() => {
     AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {

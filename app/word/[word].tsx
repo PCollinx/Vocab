@@ -69,10 +69,23 @@ export default function WordScreen() {
   const [attempt, setAttempt] = useState(0);
   const [justLearned, setJustLearned] = useState(0);
 
+  // A new word in the same screen starts over (React's "adjust state when a
+  // prop changes" pattern, done during render rather than in an effect).
+  const [shownKey, setShownKey] = useState(key);
+  if (shownKey !== key) {
+    setShownKey(key);
+    setWord(known);
+    setStatus(known ? "ready" : "loading");
+  }
+
+  const retry = () => {
+    setStatus("loading");
+    setAttempt((n) => n + 1);
+  };
+
   useEffect(() => {
     if (known) return;
     let cancelled = false;
-    setStatus("loading");
     getWord(key)
       .then((result) => {
         if (cancelled) return;
@@ -130,7 +143,7 @@ export default function WordScreen() {
                   ? "Your daily words work offline, but this one isn’t stored on your phone. Connect to the internet and try again."
                   : "It isn’t in our dictionary yet. Head back to your words, or try again later."}
               </Text>
-              <LedgeButton title="Try again" onPress={() => setAttempt((n) => n + 1)} style={styles.retry} />
+              <LedgeButton title="Try again" onPress={retry} style={styles.retry} />
             </>
           )}
         </View>

@@ -11,7 +11,7 @@ import {
   deleteUser,
   revokeAccessToken,
 } from "firebase/auth";
-import { GoogleSignin } from "@react-native-google-signin/google-signin";
+import { GOOGLE_UNAVAILABLE, GoogleSignin } from "../../services/googleSignin";
 import * as FileSystem from "expo-file-system/legacy";
 import { auth } from "../../services/firebase";
 import { getAppleCredential } from "../../services/appleAuth";
@@ -19,6 +19,7 @@ import { cancelAllNotifications } from "../../services/notificationService";
 import { initialState, USER_DATA_RESET } from "../initialState";
 
 // userSync imports this store, so load it lazily to avoid a require cycle.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const userSync = () => require('../../services/userSync') as typeof import('../../services/userSync');
 
 export function firebaseAuthError(code: string): string {
@@ -111,6 +112,7 @@ export const createAccountSlice: StoreSlice<AccountActions> = (set, get) => ({
           await reauthenticateWithCredential(user, credential);
           if (authorizationCode) await revokeAccessToken(auth, authorizationCode);
         } else if (provider === 'google.com') {
+          if (!GoogleSignin) throw new Error(GOOGLE_UNAVAILABLE);
           await GoogleSignin.hasPlayServices();
           await GoogleSignin.signIn();
           const { idToken } = await GoogleSignin.getTokens();

@@ -2,7 +2,7 @@
  * Welcome (design pass 2026-12-13, option A): no login wall. New people
  * start learning straight away; returning people log in from here.
  */
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
@@ -26,7 +26,7 @@ export default function WelcomeScreen() {
     }, [isDark]),
   );
   const insets = useSafeAreaInsets();
-  const rise = useRef(new Animated.Value(0)).current;
+  const [rise] = useState(() => new Animated.Value(0));
 
   // The logo pops in, then the words float up after it.
   useEffect(() => {
