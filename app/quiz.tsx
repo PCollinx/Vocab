@@ -15,6 +15,7 @@ import { headwordSize, heroText, ledge, radius, tones, type } from '../src/const
 import { useTheme } from '../src/context/ThemeContext';
 import { useAppStore } from '../src/store/appStore';
 import { announce } from '../src/utils/announce';
+import { haptics } from '../src/utils/haptics';
 import { localDateKey } from '../src/utils/date';
 import { QuizQuestion, QuizScope, WordProgress } from '../src/types';
 import { daysUntilReview, nextReviewDay, reviewLabel } from '../src/utils/spacedRepetition';
@@ -211,7 +212,11 @@ export default function QuizScreen() {
                   : option === question.userAnswer ? 'wrong'
                   : 'dim'
                 }
-                onPress={() => answerQuestion(option)}
+                onPress={() => {
+                  if (option === question.correctAnswer) haptics.success();
+                  else haptics.error();
+                  answerQuestion(option);
+                }}
               />
             ))}
           </View>

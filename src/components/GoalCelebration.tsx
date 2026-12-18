@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { haptics } from "../utils/haptics";
 import { AccessibilityInfo, Animated, Dimensions, Modal, Pressable, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
@@ -41,6 +42,8 @@ export function GoalCelebration() {
 
   useEffect(() => {
     if (!visible) return;
+    // A second buzz after the learn-word one, as the trophy lands.
+    const buzz = setTimeout(haptics.success, 350);
     AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion);
     fall.setValue(0);
     pop.setValue(0);
@@ -48,6 +51,7 @@ export function GoalCelebration() {
       Animated.timing(fall, { toValue: 1, duration: 2600, useNativeDriver: true }),
       Animated.spring(pop, { toValue: 1, friction: 5, tension: 80, useNativeDriver: true }),
     ]).start();
+    return () => clearTimeout(buzz);
   }, [visible, fall, pop]);
 
   const close = (quiz: boolean) => {

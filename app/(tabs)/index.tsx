@@ -22,6 +22,7 @@ import { localDateKey } from "../../src/utils/date";
 import { goalHeadline } from "../../src/utils/progressStats";
 import { useAppStore } from "../../src/store/appStore";
 import { announce } from "../../src/utils/announce";
+import { haptics } from "../../src/utils/haptics";
 import { Word } from "../../src/types";
 
 // ─── Home Screen ──────────────────────────────────────────────────────────────
@@ -145,6 +146,7 @@ export default function HomeScreen() {
 
   const learnCurrent = () => {
     if (!current) return;
+    haptics.success();
     markWordLearned(current.word);
     // Move on to the next word still to learn, looking after this one first.
     const next = Array.from({ length: N - 1 }, (_, k) => (index + 1 + k) % N).find(
@@ -228,7 +230,10 @@ export default function HomeScreen() {
                   index={i}
                   active={i === index}
                   learned={isLearned(w)}
-                  onPress={() => goTo(i)}
+                  onPress={() => {
+                    if (i !== index) haptics.select();
+                    goTo(i);
+                  }}
                   onLayout={(e) => {
                     const first = !tabX.current[i];
                     tabX.current[i] = { x: e.nativeEvent.layout.x, width: e.nativeEvent.layout.width };
@@ -281,7 +286,10 @@ export default function HomeScreen() {
               saved={isWordBookmarked(current.id)}
               onLearn={learnCurrent}
               onNext={nextWord}
-              onSave={() => toggleBookmark(current)}
+              onSave={() => {
+                haptics.tap();
+                toggleBookmark(current);
+              }}
               onOpen={openWord}
             />
           ) : null}

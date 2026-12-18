@@ -12,6 +12,7 @@ import { getWord } from "../../src/services/dictionaryApi";
 import { amber } from "../../src/constants";
 import { Word, WordMeaning } from "../../src/types";
 import { cleanRelated } from "../../src/utils/wordFilter";
+import { haptics } from "../../src/utils/haptics";
 import { StrengthBars, strengthLine } from "../../src/components/Memory";
 
 const MAX_DEFINITIONS = 3;
@@ -96,6 +97,7 @@ export default function WordScreen() {
   };
 
   const toggleSaved = () => {
+    haptics.tap();
     // Remove the stored copy so its id matches; save the loaded word otherwise.
     if (saved) toggleBookmark(saved);
     else if (word) toggleBookmark(word);
@@ -242,7 +244,10 @@ export default function WordScreen() {
             title="I know this word"
             icon="checkmark"
             tone="success"
-            onPress={() => markWordLearned(word.word)}
+            onPress={() => {
+              haptics.success();
+              markWordLearned(word.word);
+            }}
             style={styles.learnButton}
           />
         )}

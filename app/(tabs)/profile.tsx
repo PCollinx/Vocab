@@ -25,6 +25,7 @@ import { requestNotificationPermission } from "../../src/services/notificationSe
 import { useAppStore } from "../../src/store/appStore";
 import { badges as badgeList } from "../../src/utils/badges";
 import { reminderTimes, REMINDERS_PER_DAY } from "../../src/utils/wordPlan";
+import { haptics } from "../../src/utils/haptics";
 
 export default function ProfileScreen() {
   const router = useRouter();
@@ -147,11 +148,11 @@ export default function ProfileScreen() {
             sub={`${dailyGoal} ${dailyGoal === 1 ? "word" : "words"} a day`}
             right={
               <View style={styles.stepper}>
-                <StepButton icon="remove" label="Fewer words a day" disabled={dailyGoal <= 1} onPress={() => setDailyGoal(dailyGoal - 1)} />
+                <StepButton icon="remove" label="Fewer words a day" disabled={dailyGoal <= 1} onPress={() => { haptics.select(); setDailyGoal(dailyGoal - 1); }} />
                 <Text variant="plain" style={[styles.stepValue, { color: colors.textHeading }]} accessibilityLabel={`Daily goal ${dailyGoal} words`}>
                   {dailyGoal}
                 </Text>
-                <StepButton icon="add" label="More words a day" disabled={dailyGoal >= 10} onPress={() => setDailyGoal(dailyGoal + 1)} />
+                <StepButton icon="add" label="More words a day" disabled={dailyGoal >= 10} onPress={() => { haptics.select(); setDailyGoal(dailyGoal + 1); }} />
               </View>
             }
           />
@@ -215,7 +216,10 @@ export default function ProfileScreen() {
           <Segmented
             label="Appearance"
             value={theme}
-            onChange={(v) => setDarkMode(v === "system" ? null : v === "dark")}
+            onChange={(v) => {
+              haptics.select();
+              setDarkMode(v === "system" ? null : v === "dark");
+            }}
             options={[
               { value: "system", label: "System" },
               { value: "light", label: "Light" },
