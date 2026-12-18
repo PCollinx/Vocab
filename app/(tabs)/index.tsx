@@ -241,7 +241,7 @@ export default function HomeScreen() {
                   active={i === index}
                   learned={isLearned(w)}
                   onPress={() => {
-                    if (i !== index) feedback.select();
+                    if (i !== index) feedback.page();
                     goTo(i);
                   }}
                   onLayout={(e) => {

@@ -5,8 +5,8 @@
  * - learn:   a word learned (Home, word page, onboarding)
  * - correct / wrong: a quiz answer
  * - save:    saving a word (unsaving only taps)
- * - select:  word tabs and settings choices
- * - page:    switching bottom tabs (a tap only, no sound)
+ * - select:  settings choices
+ * - page:    switching bottom tabs and Home's word tabs (a tap only, no sound)
  * - results: a quiz round finished
  * - goal:    the daily goal celebration
  *
